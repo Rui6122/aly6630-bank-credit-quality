@@ -53,20 +53,4 @@ python code/step6_figures.py .
 
 ## Use of AI tools
 
-This is the one statement on AI use for the code and data in this repository; the files themselves do not
-repeat it. The report has its own section, "Contributions and Use of AI Tools".
-
-- **Team (all four authors).** The research questions, the choice of data sources, the target variable, the
-  persistence benchmark, and the comparison of financial-only and financial-plus-text models come from our
-  project proposal and our November 20 exploratory report.
-- **Claude (Anthropic), an AI assistant, used by Rui Zhang.** Claude downloaded the data, wrote and ran all of
-  the Python code in `code/`, produced the figures and tables, drafted the report text, built the review
-  packets, and wrote this README.
-- **Sentence labels.** The 60 labels in `data/labels/dictionary_review_labels.csv` (also in
-  `data/processed/dictionary_review_labeled.csv` and in the `first_check_label` column of
-  `data/labels/human_review_key.csv`) were assigned by Claude and have not been checked by a team member.
-  Claude also helped write the word lists, so these labels are not an independent check.
-- **Human review.** The sentences in `review_packets/` are labeled by two team members, independently and
-  without AI tools.
-- FinBERT (`ProsusAI/finbert`) is a pretrained language model that we use as one of the text measures. It is
-  part of the analysis, not an assistant.
+We used Claude (Anthropic), an AI assistant, to download the data, write and run the code, make the figures and tables, draft the report, and label the 60 sentences in `data/labels/dictionary_review_labels.csv` (not checked by a team member); details are in the report's section "Contributions and Use of AI Tools".
