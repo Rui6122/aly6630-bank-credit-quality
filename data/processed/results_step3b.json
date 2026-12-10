@@ -1,0 +1,81 @@
+{
+ "precision": [
+  {
+   "list": "uncertainty",
+   "sampled": 20,
+   "real": 18,
+   "false": 1,
+   "negated": 1,
+   "precision_before_rules": 0.9,
+   "removed_by_rules": 0,
+   "removed_that_were_real": 0,
+   "kept": 20,
+   "real_kept": 18,
+   "precision": 0.9,
+   "ci_low": 0.699,
+   "ci_high": 0.9721,
+   "borderline": 0,
+   "precision_borderline_flipped": 0.9
+  },
+  {
+   "list": "economic weakening",
+   "sampled": 20,
+   "real": 10,
+   "false": 10,
+   "negated": 0,
+   "precision_before_rules": 0.5,
+   "removed_by_rules": 6,
+   "removed_that_were_real": 0,
+   "kept": 14,
+   "real_kept": 10,
+   "precision": 0.7143,
+   "ci_low": 0.4535,
+   "ci_high": 0.8828,
+   "borderline": 1,
+   "precision_borderline_flipped": 0.6429
+  },
+  {
+   "list": "credit constraint",
+   "sampled": 20,
+   "real": 18,
+   "false": 1,
+   "negated": 1,
+   "precision_before_rules": 0.9,
+   "removed_by_rules": 0,
+   "removed_that_were_real": 0,
+   "kept": 20,
+   "real_kept": 18,
+   "precision": 0.9,
+   "ci_low": 0.699,
+   "ci_high": 0.9721,
+   "borderline": 1,
+   "precision_borderline_flipped": 0.95
+  }
+ ],
+ "sensitivity": {
+  "matches_kept_original": 445,
+  "matches_kept_revised": 405,
+  "extra_matches_removed": 40,
+  "original_recount_equals_step2": true,
+  "spearman_original_vs_revised_22q": 0.9819311123658953,
+  "mean_rho_lags_1_4_by_group": {
+   "$1B-$10B": {
+    "rho_original": 0.496,
+    "rho_revised": 0.527
+   },
+   "All banks": {
+    "rho_original": 0.5,
+    "rho_revised": 0.496
+   },
+   "Over $10B": {
+    "rho_original": 0.501,
+    "rho_revised": 0.494
+   },
+   "Under $1B": {
+    "rho_original": 0.494,
+    "rho_revised": 0.472
+   }
+  },
+  "max_abs_change_in_lag_rho": 0.05454545454545445
+ }
+}

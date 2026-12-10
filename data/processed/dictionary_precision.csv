@@ -1,0 +1,4 @@
+list,sampled,real,false,negated,precision_before_rules,removed_by_rules,removed_that_were_real,kept,real_kept,precision,ci_low,ci_high,borderline,precision_borderline_flipped
+uncertainty,20,18,1,1,0.9,0,0,20,18,0.9,0.6989617935882066,0.9721341060158468,0,0.9
+economic weakening,20,10,10,0,0.5,6,0,14,10,0.7142857142857143,0.4535045882751561,0.882788120898909,1,0.6428571428571429
+credit constraint,20,18,1,1,0.9,0,0,20,18,0.9,0.6989617935882066,0.9721341060158468,1,0.95

@@ -1,0 +1,498 @@
+{
+ "timing_min_days_minutes_before_point": 61,
+ "timing_all_minutes_before_qend": true,
+ "lag_tests": 80,
+ "lag_tests_p_below_05": 43,
+ "lag_strongest": [
+  {
+   "group": "All banks",
+   "lag": 4,
+   "measure": "tfidf_svd2",
+   "n_quarters": 19,
+   "spearman": -0.902,
+   "perm_p": 0.0
+  },
+  {
+   "group": "Over $10B",
+   "lag": 4,
+   "measure": "tfidf_svd2",
+   "n_quarters": 19,
+   "spearman": -0.898,
+   "perm_p": 0.0
+  },
+  {
+   "group": "Over $10B",
+   "lag": 2,
+   "measure": "tfidf_svd2",
+   "n_quarters": 21,
+   "spearman": -0.897,
+   "perm_p": 0.0
+  },
+  {
+   "group": "All banks",
+   "lag": 3,
+   "measure": "tfidf_svd2",
+   "n_quarters": 20,
+   "spearman": -0.887,
+   "perm_p": 0.0
+  },
+  {
+   "group": "All banks",
+   "lag": 2,
+   "measure": "tfidf_svd2",
+   "n_quarters": 21,
+   "spearman": -0.886,
+   "perm_p": 0.0
+  },
+  {
+   "group": "Over $10B",
+   "lag": 3,
+   "measure": "tfidf_svd2",
+   "n_quarters": 20,
+   "spearman": -0.88,
+   "perm_p": 0.0
+  },
+  {
+   "group": "Over $10B",
+   "lag": 1,
+   "measure": "tfidf_svd2",
+   "n_quarters": 22,
+   "spearman": -0.814,
+   "perm_p": 0.0
+  },
+  {
+   "group": "All banks",
+   "lag": 1,
+   "measure": "tfidf_svd2",
+   "n_quarters": 22,
+   "spearman": -0.805,
+   "perm_p": 0.0
+  }
+ ],
+ "text_missing_in_pairs": 0,
+ "leaf_choice_val_mae": {
+  "50": 0.27565008584835976,
+  "200": 0.27503705275755913
+ },
+ "leaf_chosen": 200,
+ "model_overall": [
+  {
+   "stage": "test",
+   "model": "Current ratio only (RF)",
+   "MAE": 0.2977,
+   "RMSE": 0.9599,
+   "n": 12664
+  },
+  {
+   "stage": "test",
+   "model": "Financial (RF)",
+   "MAE": 0.296,
+   "RMSE": 0.9533,
+   "n": 12664
+  },
+  {
+   "stage": "test",
+   "model": "Financial + text (RF)",
+   "MAE": 0.3009,
+   "RMSE": 0.9525,
+   "n": 12664
+  },
+  {
+   "stage": "test",
+   "model": "Persistence",
+   "MAE": 0.2819,
+   "RMSE": 0.9585,
+   "n": 12664
+  },
+  {
+   "stage": "validation",
+   "model": "Current ratio only (RF)",
+   "MAE": 0.2763,
+   "RMSE": 0.6937,
+   "n": 17514
+  },
+  {
+   "stage": "validation",
+   "model": "Financial (RF)",
+   "MAE": 0.275,
+   "RMSE": 0.6894,
+   "n": 17514
+  },
+  {
+   "stage": "validation",
+   "model": "Financial + text (RF)",
+   "MAE": 0.273,
+   "RMSE": 0.6922,
+   "n": 17514
+  },
+  {
+   "stage": "validation",
+   "model": "Persistence",
+   "MAE": 0.2633,
+   "RMSE": 0.6998,
+   "n": 17514
+  }
+ ],
+ "model_by_quarter": [
+  {
+   "outcome_q": "2025Q1",
+   "MAE": 0.2299,
+   "RMSE": 0.5488,
+   "n": 4439,
+   "model": "Persistence",
+   "stage": "validation"
+  },
+  {
+   "outcome_q": "2025Q2",
+   "MAE": 0.2666,
+   "RMSE": 0.6316,
+   "n": 4398,
+   "model": "Persistence",
+   "stage": "validation"
+  },
+  {
+   "outcome_q": "2025Q3",
+   "MAE": 0.268,
+   "RMSE": 0.7461,
+   "n": 4359,
+   "model": "Persistence",
+   "stage": "validation"
+  },
+  {
+   "outcome_q": "2025Q4",
+   "MAE": 0.2896,
+   "RMSE": 0.8416,
+   "n": 4318,
+   "model": "Persistence",
+   "stage": "validation"
+  },
+  {
+   "outcome_q": "2025Q1",
+   "MAE": 0.2473,
+   "RMSE": 0.5495,
+   "n": 4439,
+   "model": "Current ratio only (RF)",
+   "stage": "validation"
+  },
+  {
+   "outcome_q": "2025Q2",
+   "MAE": 0.2778,
+   "RMSE": 0.6275,
+   "n": 4398,
+   "model": "Current ratio only (RF)",
+   "stage": "validation"
+  },
+  {
+   "outcome_q": "2025Q3",
+   "MAE": 0.2813,
+   "RMSE": 0.7336,
+   "n": 4359,
+   "model": "Current ratio only (RF)",
+   "stage": "validation"
+  },
+  {
+   "outcome_q": "2025Q4",
+   "MAE": 0.2993,
+   "RMSE": 0.8352,
+   "n": 4318,
+   "model": "Current ratio only (RF)",
+   "stage": "validation"
+  },
+  {
+   "outcome_q": "2025Q1",
+   "MAE": 0.2466,
+   "RMSE": 0.5459,
+   "n": 4439,
+   "model": "Financial (RF)",
+   "stage": "validation"
+  },
+  {
+   "outcome_q": "2025Q2",
+   "MAE": 0.2765,
+   "RMSE": 0.6255,
+   "n": 4398,
+   "model": "Financial (RF)",
+   "stage": "validation"
+  },
+  {
+   "outcome_q": "2025Q3",
+   "MAE": 0.2788,
+   "RMSE": 0.7279,
+   "n": 4359,
+   "model": "Financial (RF)",
+   "stage": "validation"
+  },
+  {
+   "outcome_q": "2025Q4",
+   "MAE": 0.2989,
+   "RMSE": 0.8295,
+   "n": 4318,
+   "model": "Financial (RF)",
+   "stage": "validation"
+  },
+  {
+   "outcome_q": "2025Q1",
+   "MAE": 0.2456,
+   "RMSE": 0.5497,
+   "n": 4439,
+   "model": "Financial + text (RF)",
+   "stage": "validation"
+  },
+  {
+   "outcome_q": "2025Q2",
+   "MAE": 0.2746,
+   "RMSE": 0.6281,
+   "n": 4398,
+   "model": "Financial + text (RF)",
+   "stage": "validation"
+  },
+  {
+   "outcome_q": "2025Q3",
+   "MAE": 0.2772,
+   "RMSE": 0.7311,
+   "n": 4359,
+   "model": "Financial + text (RF)",
+   "stage": "validation"
+  },
+  {
+   "outcome_q": "2025Q4",
+   "MAE": 0.2954,
+   "RMSE": 0.8315,
+   "n": 4318,
+   "model": "Financial + text (RF)",
+   "stage": "validation"
+  },
+  {
+   "outcome_q": "2026Q1",
+   "MAE": 0.2648,
+   "RMSE": 0.7246,
+   "n": 4259,
+   "model": "Persistence",
+   "stage": "test"
+  },
+  {
+   "outcome_q": "2026Q2",
+   "MAE": 0.2929,
+   "RMSE": 0.8089,
+   "n": 4217,
+   "model": "Persistence",
+   "stage": "test"
+  },
+  {
+   "outcome_q": "2026Q3",
+   "MAE": 0.2882,
+   "RMSE": 1.2592,
+   "n": 4188,
+   "model": "Persistence",
+   "stage": "test"
+  },
+  {
+   "outcome_q": "2026Q1",
+   "MAE": 0.2862,
+   "RMSE": 0.7424,
+   "n": 4259,
+   "model": "Current ratio only (RF)",
+   "stage": "test"
+  },
+  {
+   "outcome_q": "2026Q2",
+   "MAE": 0.3071,
+   "RMSE": 0.8131,
+   "n": 4217,
+   "model": "Current ratio only (RF)",
+   "stage": "test"
+  },
+  {
+   "outcome_q": "2026Q3",
+   "MAE": 0.3,
+   "RMSE": 1.2489,
+   "n": 4188,
+   "model": "Current ratio only (RF)",
+   "stage": "test"
+  },
+  {
+   "outcome_q": "2026Q1",
+   "MAE": 0.2842,
+   "RMSE": 0.7306,
+   "n": 4259,
+   "model": "Financial (RF)",
+   "stage": "test"
+  },
+  {
+   "outcome_q": "2026Q2",
+   "MAE": 0.3037,
+   "RMSE": 0.8023,
+   "n": 4217,
+   "model": "Financial (RF)",
+   "stage": "test"
+  },
+  {
+   "outcome_q": "2026Q3",
+   "MAE": 0.3001,
+   "RMSE": 1.2478,
+   "n": 4188,
+   "model": "Financial (RF)",
+   "stage": "test"
+  },
+  {
+   "outcome_q": "2026Q1",
+   "MAE": 0.2879,
+   "RMSE": 0.7286,
+   "n": 4259,
+   "model": "Financial + text (RF)",
+   "stage": "test"
+  },
+  {
+   "outcome_q": "2026Q2",
+   "MAE": 0.3093,
+   "RMSE": 0.8015,
+   "n": 4217,
+   "model": "Financial + text (RF)",
+   "stage": "test"
+  },
+  {
+   "outcome_q": "2026Q3",
+   "MAE": 0.3057,
+   "RMSE": 1.2478,
+   "n": 4188,
+   "model": "Financial + text (RF)",
+   "stage": "test"
+  }
+ ],
+ "model_test_by_size": {
+  "$100M-$1B": {
+   "Current ratio only (RF)": 0.2848,
+   "Financial (RF)": 0.2831,
+   "Financial + text (RF)": 0.288,
+   "Persistence": 0.2687
+  },
+  "$10B-$250B": {
+   "Current ratio only (RF)": 0.1347,
+   "Financial (RF)": 0.1261,
+   "Financial + text (RF)": 0.1288,
+   "Persistence": 0.1183
+  },
+  "$1B-$10B": {
+   "Current ratio only (RF)": 0.2372,
+   "Financial (RF)": 0.2334,
+   "Financial + text (RF)": 0.2373,
+   "Persistence": 0.2269
+  },
+  "<$100M": {
+   "Current ratio only (RF)": 0.5149,
+   "Financial (RF)": 0.5184,
+   "Financial + text (RF)": 0.5255,
+   "Persistence": 0.4912
+  },
+  ">$250B": {
+   "Current ratio only (RF)": 0.074,
+   "Financial (RF)": 0.0657,
+   "Financial + text (RF)": 0.0769,
+   "Persistence": 0.0673
+  }
+ },
+ "relevance": {
+  "ncl_ratio": {
+   "spearman_next_change": -0.2957,
+   "spearman_beyond_current_ratio": 0.1481,
+   "mutual_info": 0.5666,
+   "rf_permutation_importance_val": 0.0227
+  },
+  "ncl_change": {
+   "spearman_next_change": -0.0696,
+   "spearman_beyond_current_ratio": -0.0816,
+   "mutual_info": 0.2883,
+   "rf_permutation_importance_val": 0.0055
+  },
+  "ncl_vol4": {
+   "spearman_next_change": -0.1692,
+   "spearman_beyond_current_ratio": 0.111,
+   "mutual_info": 0.2391,
+   "rf_permutation_importance_val": 0.004
+  },
+  "worse_streak": {
+   "spearman_next_change": -0.1034,
+   "spearman_beyond_current_ratio": -0.0087,
+   "mutual_info": 0.0567,
+   "rf_permutation_importance_val": -0.0004
+  },
+  "ROA": {
+   "spearman_next_change": -0.0004,
+   "spearman_beyond_current_ratio": -0.0076,
+   "mutual_info": 0.0199,
+   "rf_permutation_importance_val": 0.0
+  },
+  "asset_growth": {
+   "spearman_next_change": 0.0112,
+   "spearman_beyond_current_ratio": -0.0008,
+   "mutual_info": 0.0103,
+   "rf_permutation_importance_val": -0.0
+  },
+  "deposit_growth": {
+   "spearman_next_change": 0.0035,
+   "spearman_beyond_current_ratio": -0.0014,
+   "mutual_info": 0.0084,
+   "rf_permutation_importance_val": 0.0
+  },
+  "loan_growth": {
+   "spearman_next_change": 0.0116,
+   "spearman_beyond_current_ratio": -0.0181,
+   "mutual_info": 0.0088,
+   "rf_permutation_importance_val": 0.0001
+  },
+  "equity_to_assets": {
+   "spearman_next_change": -0.0056,
+   "spearman_beyond_current_ratio": 0.0124,
+   "mutual_info": 0.004,
+   "rf_permutation_importance_val": 0.0
+  },
+  "loans_to_assets": {
+   "spearman_next_change": 0.04,
+   "spearman_beyond_current_ratio": 0.0585,
+   "mutual_info": 0.0141,
+   "rf_permutation_importance_val": 0.0002
+  },
+  "deposits_to_assets": {
+   "spearman_next_change": -0.0319,
+   "spearman_beyond_current_ratio": -0.0485,
+   "mutual_info": 0.0,
+   "rf_permutation_importance_val": 0.0
+  },
+  "log_assets": {
+   "spearman_next_change": -0.0018,
+   "spearman_beyond_current_ratio": 0.0522,
+   "mutual_info": 0.0352,
+   "rf_permutation_importance_val": -0.0
+  },
+  "unc_per1k": {
+   "spearman_next_change": 0.0603,
+   "spearman_beyond_current_ratio": 0.0423,
+   "mutual_info": 0.0096,
+   "rf_permutation_importance_val": -0.0
+  },
+  "weak_adj_per1k": {
+   "spearman_next_change": 0.0631,
+   "spearman_beyond_current_ratio": 0.037,
+   "mutual_info": 0.0088,
+   "rf_permutation_importance_val": -0.0
+  },
+  "credit_per1k": {
+   "spearman_next_change": 0.0723,
+   "spearman_beyond_current_ratio": 0.0633,
+   "mutual_info": 0.0052,
+   "rf_permutation_importance_val": 0.0001
+  },
+  "fb_neg_share": {
+   "spearman_next_change": 0.0361,
+   "spearman_beyond_current_ratio": 0.0058,
+   "mutual_info": 0.0087,
+   "rf_permutation_importance_val": 0.0
+  },
+  "tfidf_svd2": {
+   "spearman_next_change": -0.1031,
+   "spearman_beyond_current_ratio": -0.0657,
+   "mutual_info": 0.0072,
+   "rf_permutation_importance_val": 0.0
+  }
+ }
+}

@@ -1,0 +1,435 @@
+{
+ "records_main": 102984,
+ "records_2026q3": 4284,
+ "institutions_main": 5102,
+ "data_quality": {
+  "zero_den": {
+   "records": 2004,
+   "banks": 130,
+   "banks_flagged_every_quarter": 99,
+   "share_records_from_top10_banks": 0.10978043912175649,
+   "by_size": {
+    "<$100M": 1285,
+    "$100M-$1B": 509,
+    "$1B-$10B": 188,
+    "$10B-$250B": 22,
+    ">$250B": 0
+   },
+   "rate_by_size_pct": {
+    "<$100M": 7.78,
+    "$100M-$1B": 0.8,
+    "$1B-$10B": 0.99,
+    "$10B-$250B": 0.67,
+    ">$250B": 0.0
+   },
+   "by_specgrp": {
+    "OTHER SPECIALIZED UNDER 1 BILLION": 1647,
+    "MORTGAGE LENDING SPECIALIZATION": 189,
+    "ALL OTHER OVER 1 BILLION": 168
+   },
+   "by_quarter_min_max": [
+    85,
+    97
+   ],
+   "ncl_ratio_values": {
+    "count": 2004.0,
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 0.0,
+    "max": 0.0
+   },
+   "median_assets_k": 39405.5
+  },
+  "neg_equity": {
+   "records": 211,
+   "banks": 42,
+   "banks_flagged_every_quarter": 0,
+   "share_records_from_top10_banks": 0.5829383886255924,
+   "by_size": {
+    "<$100M": 36,
+    "$100M-$1B": 144,
+    "$1B-$10B": 31,
+    "$10B-$250B": 0,
+    ">$250B": 0
+   },
+   "rate_by_size_pct": {
+    "<$100M": 0.22,
+    "$100M-$1B": 0.23,
+    "$1B-$10B": 0.16,
+    "$10B-$250B": 0.0,
+    ">$250B": 0.0
+   },
+   "by_specgrp": {
+    "OTHER SPECIALIZED UNDER 1 BILLION": 91,
+    "AGRICULTURAL SPECIALIZATION": 67,
+    "ALL OTHER OVER 1 BILLION": 22,
+    "ALL OTHER UNDER 1 BILLION": 15,
+    "MORTGAGE LENDING SPECIALIZATION": 9,
+    "COMMERCIAL LENDING SPECIALIZATION": 7
+   },
+   "by_quarter_min_max": [
+    0,
+    33
+   ]
+  },
+  "miss_equity": {
+   "records": 374,
+   "banks": 17,
+   "banks_flagged_every_quarter": 17,
+   "share_records_from_top10_banks": 0.5882352941176471,
+   "by_size": {
+    "<$100M": 18,
+    "$100M-$1B": 72,
+    "$1B-$10B": 178,
+    "$10B-$250B": 106,
+    ">$250B": 0
+   },
+   "rate_by_size_pct": {
+    "<$100M": 0.11,
+    "$100M-$1B": 0.11,
+    "$1B-$10B": 0.94,
+    "$10B-$250B": 3.25,
+    ">$250B": 0.0
+   },
+   "by_specgrp": {
+    "COMMERCIAL LENDING SPECIALIZATION": 226,
+    "ALL OTHER OVER 1 BILLION": 98,
+    "OTHER SPECIALIZED UNDER 1 BILLION": 46,
+    "INTERNATIONAL SPECIALIZATION": 4
+   },
+   "by_quarter_min_max": [
+    17,
+    17
+   ]
+  },
+  "miss_roe": {
+   "records": 518,
+   "banks": 38,
+   "banks_flagged_every_quarter": 17,
+   "share_records_from_top10_banks": 0.4247104247104247,
+   "by_size": {
+    "<$100M": 37,
+    "$100M-$1B": 174,
+    "$1B-$10B": 201,
+    "$10B-$250B": 106,
+    ">$250B": 0
+   },
+   "rate_by_size_pct": {
+    "<$100M": 0.22,
+    "$100M-$1B": 0.27,
+    "$1B-$10B": 1.06,
+    "$10B-$250B": 3.25,
+    ">$250B": 0.0
+   },
+   "by_specgrp": {
+    "COMMERCIAL LENDING SPECIALIZATION": 227,
+    "ALL OTHER OVER 1 BILLION": 117,
+    "OTHER SPECIALIZED UNDER 1 BILLION": 106,
+    "AGRICULTURAL SPECIALIZATION": 46,
+    "ALL OTHER UNDER 1 BILLION": 12,
+    "MORTGAGE LENDING SPECIALIZATION": 6
+   },
+   "by_quarter_min_max": [
+    17,
+    37
+   ],
+   "also_neg_equity": 127,
+   "also_miss_equity": 374,
+   "also_neg_roa": 64,
+   "also_zero_den": 4
+  },
+  "neg_roa": {
+   "records": 5103,
+   "banks": 1050,
+   "banks_flagged_every_quarter": 57,
+   "share_records_from_top10_banks": 0.042915931804820694,
+   "by_size": {
+    "<$100M": 2122,
+    "$100M-$1B": 2433,
+    "$1B-$10B": 460,
+    "$10B-$250B": 82,
+    ">$250B": 6
+   },
+   "rate_by_size_pct": {
+    "<$100M": 12.85,
+    "$100M-$1B": 3.81,
+    "$1B-$10B": 2.42,
+    "$10B-$250B": 2.51,
+    ">$250B": 1.97
+   },
+   "by_specgrp": {
+    "COMMERCIAL LENDING SPECIALIZATION": 2144,
+    "MORTGAGE LENDING SPECIALIZATION": 1003,
+    "OTHER SPECIALIZED UNDER 1 BILLION": 712,
+    "AGRICULTURAL SPECIALIZATION": 591,
+    "ALL OTHER UNDER 1 BILLION": 492,
+    "CONSUMER LENDING SPECIALIZATION": 78
+   },
+   "by_quarter_min_max": [
+    150,
+    321
+   ]
+  }
+ },
+ "ratio_recompute_max_abs_diff": 3.552713678800501e-15,
+ "target_level": {
+  "n": 100980,
+  "zero_share_pct": 13.716577540106952,
+  "mean": 0.7412252363720383,
+  "median": 0.3355166450431698,
+  "p90": 1.822050747041681,
+  "p99": 6.013451866911358,
+  "max": 61.713419257012895,
+  "skewness": 7.818481989125311,
+  "above_5pct": 1511,
+  "above_10pct": 325
+ },
+ "target_by_size": {
+  "<$100M": {
+   "banks_quarters": 15231,
+   "zero_share": 29.624,
+   "mean": 1.038,
+   "median": 0.306,
+   "p90": 2.865,
+   "skew": 6.637
+  },
+  "$100M-$1B": {
+   "banks_quarters": 63400,
+   "zero_share": 13.525,
+   "mean": 0.681,
+   "median": 0.306,
+   "p90": 1.753,
+   "skew": 5.867
+  },
+  "$1B-$10B": {
+   "banks_quarters": 18802,
+   "zero_share": 3.686,
+   "mean": 0.677,
+   "median": 0.384,
+   "p90": 1.474,
+   "skew": 10.724
+  },
+  "$10B-$250B": {
+   "banks_quarters": 3242,
+   "zero_share": 1.943,
+   "mean": 0.898,
+   "median": 0.534,
+   "p90": 1.648,
+   "skew": 9.43
+  },
+  ">$250B": {
+   "banks_quarters": 305,
+   "zero_share": 2.623,
+   "mean": 0.837,
+   "median": 0.782,
+   "p90": 1.411,
+   "skew": 0.327
+  }
+ },
+ "pairs_by_split": {
+  "train": 69984,
+  "validation": 17514,
+  "test": 8476,
+  "extra_2026Q3": 4188
+ },
+ "target_change": {
+  "n": 95974,
+  "zero_change_share_pct": 10.970679559047241,
+  "mean": 0.0028087978190253363,
+  "median": -0.000680074735911293,
+  "sd": 0.6237428392605934,
+  "p1": -1.570931757293758,
+  "p99": 1.8682111266235233,
+  "skewness": 4.252423895203194,
+  "up_share_pct": 37.982161835497116,
+  "down_share_pct": 51.04715860545564,
+  "abs_above_2pp": 1450
+ },
+ "change_by_size": {
+  "<$100M": {
+   "sd": 1.018,
+   "p1": -3.018,
+   "p99": 3.09,
+   "zero_share": 21.428
+  },
+  "$100M-$1B": {
+   "sd": 0.526,
+   "p1": -1.426,
+   "p99": 1.761,
+   "zero_share": 9.995
+  },
+  "$1B-$10B": {
+   "sd": 0.543,
+   "p1": -0.987,
+   "p99": 1.165,
+   "zero_share": 2.838
+  },
+  "$10B-$250B": {
+   "sd": 0.396,
+   "p1": -0.862,
+   "p99": 0.67,
+   "zero_share": 1.716
+  },
+  ">$250B": {
+   "sd": 0.128,
+   "p1": -0.431,
+   "p99": 0.538,
+   "zero_share": 2.295
+  }
+ },
+ "worse_streak_dist_pct": {
+  "0": 64.6,
+  "1": 22.31,
+  "2": 8.29,
+  "3": 3.03,
+  "4": 1.77
+ },
+ "sector_ratio": {
+  "2021Q1": {
+   "$1B-$10B": 0.825,
+   "All banks": 1.136,
+   "Over $10B": 1.216,
+   "Under $1B": 0.772
+  },
+  "2021Q2": {
+   "$1B-$10B": 0.753,
+   "All banks": 1.009,
+   "Over $10B": 1.074,
+   "Under $1B": 0.716
+  },
+  "2021Q3": {
+   "$1B-$10B": 0.713,
+   "All banks": 0.94,
+   "Over $10B": 0.996,
+   "Under $1B": 0.676
+  },
+  "2021Q4": {
+   "$1B-$10B": 0.651,
+   "All banks": 0.887,
+   "Over $10B": 0.943,
+   "Under $1B": 0.622
+  },
+  "2022Q1": {
+   "$1B-$10B": 0.664,
+   "All banks": 0.838,
+   "Over $10B": 0.882,
+   "Under $1B": 0.588
+  },
+  "2022Q2": {
+   "$1B-$10B": 0.612,
+   "All banks": 0.748,
+   "Over $10B": 0.783,
+   "Under $1B": 0.537
+  },
+  "2022Q3": {
+   "$1B-$10B": 0.575,
+   "All banks": 0.72,
+   "Over $10B": 0.758,
+   "Under $1B": 0.507
+  },
+  "2022Q4": {
+   "$1B-$10B": 0.654,
+   "All banks": 0.735,
+   "Over $10B": 0.765,
+   "Under $1B": 0.491
+  },
+  "2023Q1": {
+   "$1B-$10B": 0.594,
+   "All banks": 0.755,
+   "Over $10B": 0.799,
+   "Under $1B": 0.487
+  },
+  "2023Q2": {
+   "$1B-$10B": 0.58,
+   "All banks": 0.755,
+   "Over $10B": 0.802,
+   "Under $1B": 0.502
+  },
+  "2023Q3": {
+   "$1B-$10B": 0.632,
+   "All banks": 0.821,
+   "Over $10B": 0.872,
+   "Under $1B": 0.545
+  },
+  "2023Q4": {
+   "$1B-$10B": 0.663,
+   "All banks": 0.861,
+   "Over $10B": 0.916,
+   "Under $1B": 0.546
+  },
+  "2024Q1": {
+   "$1B-$10B": 0.693,
+   "All banks": 0.913,
+   "Over $10B": 0.973,
+   "Under $1B": 0.602
+  },
+  "2024Q2": {
+   "$1B-$10B": 0.705,
+   "All banks": 0.906,
+   "Over $10B": 0.959,
+   "Under $1B": 0.64
+  },
+  "2024Q3": {
+   "$1B-$10B": 0.726,
+   "All banks": 0.954,
+   "Over $10B": 1.012,
+   "Under $1B": 0.686
+  },
+  "2024Q4": {
+   "$1B-$10B": 0.752,
+   "All banks": 0.982,
+   "Over $10B": 1.043,
+   "Under $1B": 0.669
+  },
+  "2025Q1": {
+   "$1B-$10B": 0.783,
+   "All banks": 0.982,
+   "Over $10B": 1.034,
+   "Under $1B": 0.733
+  },
+  "2025Q2": {
+   "$1B-$10B": 0.785,
+   "All banks": 0.956,
+   "Over $10B": 0.997,
+   "Under $1B": 0.784
+  },
+  "2025Q3": {
+   "$1B-$10B": 0.812,
+   "All banks": 0.951,
+   "Over $10B": 0.983,
+   "Under $1B": 0.814
+  },
+  "2025Q4": {
+   "$1B-$10B": 0.826,
+   "All banks": 0.963,
+   "Over $10B": 0.994,
+   "Under $1B": 0.835
+  },
+  "2026Q1": {
+   "$1B-$10B": 0.885,
+   "All banks": 0.98,
+   "Over $10B": 1.002,
+   "Under $1B": 0.88
+  },
+  "2026Q2": {
+   "$1B-$10B": 0.88,
+   "All banks": 0.93,
+   "Over $10B": 0.94,
+   "Under $1B": 0.896
+  },
+  "2026Q3": {
+   "$1B-$10B": 1.041,
+   "All banks": 0.933,
+   "Over $10B": 0.918,
+   "Under $1B": 0.903
+  }
+ },
+ "banks_per_size3_2026Q2": {
+  "Under $1B": 3247,
+  "$1B-$10B": 902,
+  "Over $10B": 165
+ }
+}

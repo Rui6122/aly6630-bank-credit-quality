@@ -1,0 +1,152 @@
+{
+ "tests": 80,
+ "naive_shuffle_p_below_05": 43,
+ "rotation_p_below_05": 5,
+ "rotation_p_at_or_below_10": 20,
+ "diff_rotation_p_below_05": 0,
+ "diff_abs_rho_above_044": 2,
+ "best_rotation": [
+  {
+   "group": "Under $1B",
+   "lag": 1,
+   "measure": "unc_per1k",
+   "n_quarters": 22,
+   "spearman": 0.49,
+   "perm_p": 0.025,
+   "rotation_p": 0.045,
+   "diff_spearman": 0.123,
+   "diff_rotation_p": 0.476
+  },
+  {
+   "group": "All banks",
+   "lag": 1,
+   "measure": "tfidf_svd2",
+   "n_quarters": 22,
+   "spearman": -0.805,
+   "perm_p": 0.0,
+   "rotation_p": 0.045,
+   "diff_spearman": 0.058,
+   "diff_rotation_p": 0.952
+  },
+  {
+   "group": "Under $1B",
+   "lag": 2,
+   "measure": "weak_adj_per1k",
+   "n_quarters": 21,
+   "spearman": 0.61,
+   "perm_p": 0.004,
+   "rotation_p": 0.048,
+   "diff_spearman": 0.107,
+   "diff_rotation_p": 0.45
+  },
+  {
+   "group": "$1B-$10B",
+   "lag": 2,
+   "measure": "unc_per1k",
+   "n_quarters": 21,
+   "spearman": 0.66,
+   "perm_p": 0.001,
+   "rotation_p": 0.048,
+   "diff_spearman": -0.017,
+   "diff_rotation_p": 0.9
+  },
+  {
+   "group": "$1B-$10B",
+   "lag": 2,
+   "measure": "tfidf_svd2",
+   "n_quarters": 21,
+   "spearman": -0.553,
+   "perm_p": 0.011,
+   "rotation_p": 0.048,
+   "diff_spearman": 0.087,
+   "diff_rotation_p": 0.75
+  },
+  {
+   "group": "Under $1B",
+   "lag": 3,
+   "measure": "unc_per1k",
+   "n_quarters": 20,
+   "spearman": 0.489,
+   "perm_p": 0.032,
+   "rotation_p": 0.05,
+   "diff_spearman": 0.091,
+   "diff_rotation_p": 0.474
+  },
+  {
+   "group": "$1B-$10B",
+   "lag": 3,
+   "measure": "unc_per1k",
+   "n_quarters": 20,
+   "spearman": 0.559,
+   "perm_p": 0.014,
+   "rotation_p": 0.05,
+   "diff_spearman": -0.004,
+   "diff_rotation_p": 1.0
+  },
+  {
+   "group": "$1B-$10B",
+   "lag": 3,
+   "measure": "tfidf_svd2",
+   "n_quarters": 20,
+   "spearman": -0.641,
+   "perm_p": 0.003,
+   "rotation_p": 0.05,
+   "diff_spearman": 0.184,
+   "diff_rotation_p": 0.737
+  },
+  {
+   "group": "$1B-$10B",
+   "lag": 4,
+   "measure": "tfidf_svd2",
+   "n_quarters": 19,
+   "spearman": -0.653,
+   "perm_p": 0.002,
+   "rotation_p": 0.053,
+   "diff_spearman": 0.16,
+   "diff_rotation_p": 0.722
+  },
+  {
+   "group": "$1B-$10B",
+   "lag": 4,
+   "measure": "weak_adj_per1k",
+   "n_quarters": 19,
+   "spearman": 0.668,
+   "perm_p": 0.003,
+   "rotation_p": 0.053,
+   "diff_spearman": 0.172,
+   "diff_rotation_p": 0.389
+  }
+ ],
+ "mean_rho_over_lags": {
+  "credit_per1k": {
+   "$1B-$10B": 0.318,
+   "All banks": 0.444,
+   "Over $10B": 0.437,
+   "Under $1B": 0.305
+  },
+  "fb_neg_share": {
+   "$1B-$10B": 0.243,
+   "All banks": 0.421,
+   "Over $10B": 0.423,
+   "Under $1B": 0.082
+  },
+  "tfidf_svd2": {
+   "$1B-$10B": -0.578,
+   "All banks": -0.87,
+   "Over $10B": -0.872,
+   "Under $1B": -0.662
+  },
+  "unc_per1k": {
+   "$1B-$10B": 0.522,
+   "All banks": 0.336,
+   "Over $10B": 0.318,
+   "Under $1B": 0.446
+  },
+  "weak_adj_per1k": {
+   "$1B-$10B": 0.496,
+   "All banks": 0.5,
+   "Over $10B": 0.501,
+   "Under $1B": 0.494
+  }
+ }
+}

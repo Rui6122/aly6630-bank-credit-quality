@@ -1,0 +1,18 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# LaTeX build files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# duplicate of the LaTeX source folder
+report/*_LaTeX_source.zip
+
+# working copy of the first-check labels (same labels as data/labels/dictionary_review_labels.csv)
+report/dictionary_review_sheet_AI_labels.xlsx

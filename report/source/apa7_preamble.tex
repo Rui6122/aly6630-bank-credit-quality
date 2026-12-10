@@ -1,0 +1,46 @@
+% ALY 6630 Final Project Draft -- LaTeX version (apa7 class, student paper).
+% Compile with pdfLaTeX (for example: latexmk -pdf main.tex, or upload the folder to Overleaf).
+\documentclass[stu,12pt,floatsintext]{apa7}
+\usepackage[american]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{csquotes}
+\usepackage{newtxtext,newtxmath}
+\usepackage{textcomp}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{ragged2e}
+\usepackage{indentfirst}   % APA: indent the first paragraph after a heading too
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\urlstyle{same}
+\usepackage{xurl}
+
+\DeclareUnicodeCharacter{2212}{\textminus}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% APA: left aligned, ragged right, no hyphenation at line ends; student papers have no running head
+\setlength{\RaggedRightParindent}{0.5in}
+\setlength{\RaggedRightRightskip}{0pt plus 1fil}
+
+% Appendix A code: single-spaced, wrapped, curly quotes in the source shown as typed
+\lstset{basicstyle=\linespread{1}\ttfamily\footnotesize, breaklines=true, columns=fullflexible,
+  keepspaces=true, showstringspaces=false, upquote=true, aboveskip=6pt, belowskip=6pt,
+  literate={’}{{\textquoteright}}1 {‘}{{\textquoteleft}}1 {“}{{\textquotedblleft}}1 {”}{{\textquotedblright}}1}
+
+% APA reference list: hanging indent of 0.5 in, left aligned
+\newenvironment{apareferences}{\par\raggedright\setlength{\leftskip}{0.5in}\setlength{\parindent}{-0.5in}}{\par}
+
+\title{Bank Financial Health, FOMC Minutes, and Next-Quarter Credit Asset Quality: Exploratory and Targeted Analyses}
+\authorsnames{Shiyue Qiu, Minh Tung Nguyen, Mehak Agrawal, Rui Zhang}
+\authorsaffiliations{{College of Professional Studies, Northeastern University}}
+\course{ALY 6630}
+\professor{Edwin, Vivian Clements}
+\duedate{December 5, 2026}
+
+\abstract{%%ABSTRACT%%}
+\keywords{%%KEYWORDS%%}
