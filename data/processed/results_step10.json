@@ -1,0 +1,202 @@
+{
+ "bootstrap_vs_persistence": {
+  "test | Ridge": {
+   "MAE_reduction_pct": -7.210592657887546,
+   "MAE_ci": [
+    -8.390008808473892,
+    -6.14571692867062
+   ],
+   "RMSE_reduction_pct": 0.45139141161276736,
+   "RMSE_ci": [
+    -0.4046358213569294,
+    2.1533910435511476
+   ]
+  },
+  "test | Lasso": {
+   "MAE_reduction_pct": -7.346376823228883,
+   "MAE_ci": [
+    -8.541873383862246,
+    -6.268435023177923
+   ],
+   "RMSE_reduction_pct": 0.4388703420284354,
+   "RMSE_ci": [
+    -0.4341533833697322,
+    2.133489173772885
+   ]
+  },
+  "test | Random forest": {
+   "MAE_reduction_pct": -5.615596285919219,
+   "MAE_ci": [
+    -6.761691212426559,
+    -4.603731232693335
+   ],
+   "RMSE_reduction_pct": 0.36295593116259567,
+   "RMSE_ci": [
+    -0.8820868006077328,
+    2.4464940125862817
+   ]
+  },
+  "test | Boosting (squared error)": {
+   "MAE_reduction_pct": -4.829034406526647,
+   "MAE_ci": [
+    -5.968329916719909,
+    -3.783853743573635
+   ],
+   "RMSE_reduction_pct": 0.4368435459576378,
+   "RMSE_ci": [
+    -0.8763431242031925,
+    2.3523628813939528
+   ]
+  },
+  "test | Boosting (absolute error)": {
+   "MAE_reduction_pct": 1.193149745160923,
+   "MAE_ci": [
+    0.7350873863380326,
+    1.6649559556601934
+   ],
+   "RMSE_reduction_pct": 0.22880549860868463,
+   "RMSE_ci": [
+    -0.3341087473500572,
+    1.2817607025588142
+   ]
+  },
+  "test | Log target (boosting)": {
+   "MAE_reduction_pct": -11.151641646150122,
+   "MAE_ci": [
+    -15.274256921999406,
+    -7.480213512391778
+   ],
+   "RMSE_reduction_pct": -16.910627510949872,
+   "RMSE_ci": [
+    -40.474554318718184,
+    -2.4256515720606386
+   ]
+  },
+  "test | Two-part (zero? then size)": {
+   "MAE_reduction_pct": -11.864301797459913,
+   "MAE_ci": [
+    -16.03945622709703,
+    -7.932254110037223
+   ],
+   "RMSE_reduction_pct": -19.01968292786384,
+   "RMSE_ci": [
+    -43.364624283729434,
+    -4.203956571483546
+   ]
+  },
+  "validation | Ridge": {
+   "MAE_reduction_pct": -6.713692589331139,
+   "MAE_ci": [
+    -7.797771086187544,
+    -5.752293105064434
+   ],
+   "RMSE_reduction_pct": 1.4062555626387034,
+   "RMSE_ci": [
+    0.39619683560496083,
+    2.483740976164759
+   ]
+  },
+  "validation | Lasso": {
+   "MAE_reduction_pct": -6.879218525938419,
+   "MAE_ci": [
+    -7.9792898830861265,
+    -5.9040752747285
+   ],
+   "RMSE_reduction_pct": 1.394486182006827,
+   "RMSE_ci": [
+    0.38252452387255975,
+    2.477638819661312
+   ]
+  },
+  "validation | Random forest": {
+   "MAE_reduction_pct": -4.536843367827313,
+   "MAE_ci": [
+    -5.540257550877056,
+    -3.611071214061739
+   ],
+   "RMSE_reduction_pct": 2.058216000677064,
+   "RMSE_ci": [
+    0.6487479836959954,
+    3.5242688801527167
+   ]
+  },
+  "validation | Boosting (squared error)": {
+   "MAE_reduction_pct": -3.702692707811438,
+   "MAE_ci": [
+    -4.654108054789478,
+    -2.7653365536176238
+   ],
+   "RMSE_reduction_pct": 2.3358062539304063,
+   "RMSE_ci": [
+    0.6266485918822557,
+    3.941378912613208
+   ]
+  },
+  "validation | Boosting (absolute error)": {
+   "MAE_reduction_pct": 1.2650948678377931,
+   "MAE_ci": [
+    0.8257650525301247,
+    1.7017564212348362
+   ],
+   "RMSE_reduction_pct": 0.9006912348546038,
+   "RMSE_ci": [
+    0.3726557152068747,
+    1.4831734624073811
+   ]
+  },
+  "validation | Log target (boosting)": {
+   "MAE_reduction_pct": -7.330214207586367,
+   "MAE_ci": [
+    -9.6712539826131,
+    -5.254242417571935
+   ],
+   "RMSE_reduction_pct": -1.3286234544453002,
+   "RMSE_ci": [
+    -7.5538391008900625,
+    4.167525861699441
+   ]
+  },
+  "validation | Two-part (zero? then size)": {
+   "MAE_reduction_pct": -7.564679807957071,
+   "MAE_ci": [
+    -9.875841898764085,
+    -5.457655808719217
+   ],
+   "RMSE_reduction_pct": -3.3598422002070416,
+   "RMSE_ci": [
+    -10.14327081071714,
+    2.270249909770316
+   ]
+  }
+ },
+ "bootstrap_banks": {
+  "test": 4266,
+  "validation": 4444
+ },
+ "ranking_quarters": 7,
+ "classifier_beats_current_ratio_AP": 7,
+ "classifier_beats_current_ratio_p100": 2,
+ "regression_auc_below_half": {
+  "Random forest: predicted change": 7,
+  "Ridge: predicted change": 7,
+  "Boosting (squared error): predicted change": 7
+ },
+ "base_rate": {
+  "test": 0.08224458591096698,
+  "validation": 0.07661950211691582
+ },
+ "mae_gap_contributions": {
+  "Random forest": {
+   "Improved (fell 0.1 pp or more)": -0.01701279388448676,
+   "Stable (within 0.1 pp)": 0.024726979753540077,
+   "Worsened 0.1-0.5 pp": 0.0018819595297798052,
+   "Worsened 0.5 pp or more": 0.003980691783968564
+  },
+  "Boosting (absolute error)": {
+   "Improved (fell 0.1 pp or more)": -0.018283612906320985,
+   "Stable (within 0.1 pp)": 0.0032785674240752762,
+   "Worsened 0.1-0.5 pp": 0.006101971517141977,
+   "Worsened 0.5 pp or more": 0.005558168592170808
+  }
+ }
+}

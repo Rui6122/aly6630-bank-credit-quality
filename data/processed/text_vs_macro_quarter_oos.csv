@@ -1,0 +1,65 @@
+group,horizon_q,model,forecasts,MAE_pp
+All banks,1,Average change so far,11,0.02522675452966838
+All banks,1,Sector trend,11,0.027834634404155036
+All banks,1,Sector trend + macro,11,0.02142779581767431
+All banks,1,Sector trend + macro + unc_per1k,11,0.024312449056134278
+All banks,1,Sector trend + macro + weak_adj_per1k,11,0.02202229791617383
+All banks,1,Sector trend + macro + credit_per1k,11,0.022518956931543554
+All banks,1,Sector trend + macro + fb_neg_share,11,0.022953766223567925
+All banks,1,Sector trend + macro + tfidf_svd2,11,0.021479135902519486
+All banks,4,Average change so far,5,0.023108071229118225
+All banks,4,Sector trend,5,0.09050987614058775
+All banks,4,Sector trend + macro,5,0.05363355559400401
+All banks,4,Sector trend + macro + unc_per1k,5,0.06902363734684598
+All banks,4,Sector trend + macro + weak_adj_per1k,5,0.06300106754524318
+All banks,4,Sector trend + macro + credit_per1k,5,0.05299161846274496
+All banks,4,Sector trend + macro + fb_neg_share,5,0.06193760587261643
+All banks,4,Sector trend + macro + tfidf_svd2,5,0.03434073415793112
+Under $1B,1,Average change so far,11,0.03594864614000273
+Under $1B,1,Sector trend,11,0.026373032413093654
+Under $1B,1,Sector trend + macro,11,0.022617425751100838
+Under $1B,1,Sector trend + macro + unc_per1k,11,0.022509604464140725
+Under $1B,1,Sector trend + macro + weak_adj_per1k,11,0.023460036155916297
+Under $1B,1,Sector trend + macro + credit_per1k,11,0.02621865004824508
+Under $1B,1,Sector trend + macro + fb_neg_share,11,0.02283166588572312
+Under $1B,1,Sector trend + macro + tfidf_svd2,11,0.02326333660515696
+Under $1B,4,Average change so far,5,0.11903209146004964
+Under $1B,4,Sector trend,5,0.09032866122786924
+Under $1B,4,Sector trend + macro,5,0.04588243932987591
+Under $1B,4,Sector trend + macro + unc_per1k,5,0.05170956106431011
+Under $1B,4,Sector trend + macro + weak_adj_per1k,5,0.04682401217743726
+Under $1B,4,Sector trend + macro + credit_per1k,5,0.0410576773975135
+Under $1B,4,Sector trend + macro + fb_neg_share,5,0.04981136420135631
+Under $1B,4,Sector trend + macro + tfidf_svd2,5,0.052184517057047776
+$1B-$10B,1,Average change so far,11,0.03617053225248515
+$1B-$10B,1,Sector trend,11,0.036839683374806885
+$1B-$10B,1,Sector trend + macro,11,0.026648867865800032
+$1B-$10B,1,Sector trend + macro + unc_per1k,11,0.02745086679994554
+$1B-$10B,1,Sector trend + macro + weak_adj_per1k,11,0.032900404495737806
+$1B-$10B,1,Sector trend + macro + credit_per1k,11,0.037221485565431985
+$1B-$10B,1,Sector trend + macro + fb_neg_share,11,0.02615043240433693
+$1B-$10B,1,Sector trend + macro + tfidf_svd2,11,0.02742982749797848
+$1B-$10B,4,Average change so far,5,0.10332837236798909
+$1B-$10B,4,Sector trend,5,0.08170619623121578
+$1B-$10B,4,Sector trend + macro,5,0.05776414284664372
+$1B-$10B,4,Sector trend + macro + unc_per1k,5,0.057321630232206655
+$1B-$10B,4,Sector trend + macro + weak_adj_per1k,5,0.04927002632649256
+$1B-$10B,4,Sector trend + macro + credit_per1k,5,0.060021081009066744
+$1B-$10B,4,Sector trend + macro + fb_neg_share,5,0.06989147351308127
+$1B-$10B,4,Sector trend + macro + tfidf_svd2,5,0.0639797161253795
+Over $10B,1,Average change so far,11,0.029603721222313882
+Over $10B,1,Sector trend,11,0.029435784621221414
+Over $10B,1,Sector trend + macro,11,0.025882293302621595
+Over $10B,1,Sector trend + macro + unc_per1k,11,0.029374359050047875
+Over $10B,1,Sector trend + macro + weak_adj_per1k,11,0.025743965135995552
+Over $10B,1,Sector trend + macro + credit_per1k,11,0.027382871007665767
+Over $10B,1,Sector trend + macro + fb_neg_share,11,0.02792271224280982
+Over $10B,1,Sector trend + macro + tfidf_svd2,11,0.026631925896480182
+Over $10B,4,Average change so far,5,0.05528316957036221
+Over $10B,4,Sector trend,5,0.11868695078188854
+Over $10B,4,Sector trend + macro,5,0.06813793530573237
+Over $10B,4,Sector trend + macro + unc_per1k,5,0.08780329325748829
+Over $10B,4,Sector trend + macro + weak_adj_per1k,5,0.08432638148480609
+Over $10B,4,Sector trend + macro + credit_per1k,5,0.06783088162586755
+Over $10B,4,Sector trend + macro + fb_neg_share,5,0.07467542265552804
+Over $10B,4,Sector trend + macro + tfidf_svd2,5,0.047874935364280294

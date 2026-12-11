@@ -1,0 +1,124 @@
+{
+ "rows": {
+  "train": 69984,
+  "validation": 17514,
+  "test": 12664
+ },
+ "big_worse_rate": {
+  "train": 0.048096707818930044,
+  "validation": 0.07662441475391116,
+  "test": 0.08228048010107392
+ },
+ "missing_after_merge": {
+  "sec_ratio": 0,
+  "sec_change1": 4926,
+  "sec_change4": 19401,
+  "unc_per1k": 0,
+  "weak_adj_per1k": 0,
+  "credit_per1k": 0,
+  "fb_neg_share": 0,
+  "tfidf_svd2": 0,
+  "unemp": 0,
+  "unemp_change": 0,
+  "gdp_growth": 0,
+  "fedfunds": 0,
+  "term_spread": 0,
+  "credit_spread": 0
+ },
+ "chosen": {
+  "Boosting (absolute error)": "max_leaf_nodes=15, min_samples_leaf=200",
+  "Boosting (squared error)": "max_leaf_nodes=15, min_samples_leaf=50",
+  "Lasso": "alpha=0.0001",
+  "Random forest": "leaf=20, max_features=0.33",
+  "Ridge": "alpha=1000"
+ },
+ "lasso_coefficients": {
+  "ncl_ratio": -0.12562,
+  "ncl_change": -0.06219,
+  "ncl_vol4": 0.01117,
+  "worse_streak": 0.01115,
+  "ROA": -0.00305,
+  "asset_growth": -0.00311,
+  "deposit_growth": 0.00434,
+  "loan_growth": -0.01649,
+  "equity_to_assets": 0.01063,
+  "loans_to_assets": 0.01064,
+  "deposits_to_assets": -0.00746,
+  "log_assets": -0.00695,
+  "missing_ncl_change": -0.0,
+  "missing_ncl_vol4": -0.02197,
+  "missing_asset_growth": 0.00382,
+  "missing_deposit_growth": 0.0,
+  "missing_loan_growth": -0.0,
+  "missing_equity_to_assets": 0.00171
+ },
+ "lasso_nonzero": 15,
+ "two_part_zero_auc_test": 0.9638451991061485,
+ "two_part_predicted_zero_share_test": 0.11615603284902085,
+ "actual_zero_share_test": 0.11552432090966519,
+ "quarters_where_beats_persistence_MAE": {
+  "Boosting (absolute error)": 6,
+  "Boosting (squared error)": 0,
+  "Lasso": 0,
+  "Log target (boosting)": 0,
+  "Random forest": 0,
+  "Ridge": 0,
+  "Two-part (zero? then size)": 0
+ },
+ "quarters_where_beats_persistence_RMSE": {
+  "Boosting (absolute error)": 6,
+  "Boosting (squared error)": 5,
+  "Lasso": 6,
+  "Log target (boosting)": 1,
+  "Random forest": 6,
+  "Ridge": 6,
+  "Two-part (zero? then size)": 1
+ },
+ "change_distribution_heldout": {
+  "exactly_zero_pct": 9.649413480018557,
+  "abs_below_0.1_pct": 55.901650208761346,
+  "median": 0.0,
+  "mean": 0.033876961417938084
+ },
+ "predicted_change": {
+  "rf_abs_mean": 0.09071288910182708,
+  "rf_abs_below_0.01_pct": 7.621446086553119,
+  "abs_loss_abs_mean": 0.042267851904009036,
+  "abs_loss_abs_below_0.01_pct": 45.924183179799854
+ },
+ "abs_error_quantiles": {
+  "Persistence": [
+   0.0149,
+   0.075,
+   0.2566,
+   0.6817,
+   2.7622
+  ],
+  "Random forest": [
+   0.0471,
+   0.1012,
+   0.2654,
+   0.6694,
+   2.6464
+  ],
+  "Boosting (absolute error)": [
+   0.0147,
+   0.0739,
+   0.2541,
+   0.6683,
+   2.7213
+  ],
+  "Ridge": [
+   0.0595,
+   0.1072,
+   0.2674,
+   0.6645,
+   2.675
+  ]
+ },
+ "bank_level_text_beyond_macro": {
+  "quarters_text_lowers_RMSE_vs_sector_macro": 4,
+  "quarters_text_lowers_RMSE_vs_financial": 1,
+  "quarters": 7
+ }
+}

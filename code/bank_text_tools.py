@@ -202,6 +202,26 @@ def add_bank_features(panel):
     return df
 
 
+def macro_quarterly(macro_dir):
+    """Quarterly macroeconomic features from the five FRED files in `macro_dir`.
+    Each value for quarter t uses data up to the end of quarter t only (quarterly
+    averages of monthly and daily series; GDP growth from quarter t-1 to t, annualized)."""
+    def q_avg(sid):
+        s = pd.read_csv(f"{macro_dir}/{sid}.csv", parse_dates=["observation_date"])
+        s[sid] = pd.to_numeric(s[sid], errors="coerce")           # empty cells = holidays
+        return s.groupby(s["observation_date"].dt.to_period("Q"))[sid].mean()
+    m = pd.concat([q_avg(s) for s in ["UNRATE", "GDPC1", "FEDFUNDS", "T10Y2Y", "BAA10Y"]], axis=1)
+    out = pd.DataFrame(index=m.index)
+    out["unemp"] = m["UNRATE"]
+    out["unemp_change"] = m["UNRATE"].diff()
+    out["gdp_growth"] = ((m["GDPC1"] / m["GDPC1"].shift(1)) ** 4 - 1) * 100
+    out["fedfunds"] = m["FEDFUNDS"]
+    out["term_spread"] = m["T10Y2Y"]
+    out["credit_spread"] = m["BAA10Y"]
+    out.index = out.index.astype(str)
+    return out
+
+
 def sector_ratio(df, by=None):
     """Industry noncurrent ratio = total noncurrent loans / total adjusted loans
     x 100. Summing balances weights each bank by the size of its loan book."""

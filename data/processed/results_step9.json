@@ -1,0 +1,12 @@
+{
+ "partial_tests": 40,
+ "partial_p_below_05": 1,
+ "raw_p_below_05": 2,
+ "expected_false_positives_at_05": 2.0,
+ "oos_cells": 40,
+ "oos_text_beats_trend_macro": 10,
+ "oos_text_beats_trend_macro_by_10pct": 4,
+ "oos_macro_beats_trend": 8,
+ "oos_trend_beats_average": 4,
+ "oos_cells_base": 8
+}

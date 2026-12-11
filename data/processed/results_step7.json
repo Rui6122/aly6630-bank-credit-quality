@@ -1,0 +1,84 @@
+{
+ "vol_missing": {
+  "pairs": 14752,
+  "pct_of_pairs": 14.728140412531697,
+  "pct_in_first_three_quarters": 99.17299349240781,
+  "after_2021Q3": 122,
+  "after_2021Q3_pct_of_those_pairs": 0.14263667399335922,
+  "train_pct": 21.03195016003658,
+  "validation_pct": 0.09706520497887404,
+  "test_pct": 0.12634238787113075,
+  "after_2021Q3_banks_new_since_2021Q2": 122,
+  "after_2021Q3_median_assets_k": 48278.5,
+  "all_pairs_median_assets_k": 343513.5,
+  "alt_equals_vol4_when_4_quarters": true,
+  "alt_still_missing_pct": 4.966953535272857,
+  "n_hist_counts": {
+   "1": 4949,
+   "2": 4922,
+   "3": 4848,
+   "4": 85443
+  }
+ },
+ "imputed_vol_summary": {
+  "Observed (no imputation)": {
+   "n": 55265,
+   "median": 0.0887417246150038,
+   "p90": 0.5269006584143712,
+   "share_equal_to_mode": 0.08325341536234507
+  },
+  "Median": {
+   "n": 14719,
+   "median": 0.0887417246150038,
+   "p90": 0.0887417246150038,
+   "share_equal_to_mode": 1.0
+  },
+  "KNN (k = 10)": {
+   "n": 14719,
+   "median": 0.14254691996475283,
+   "p90": 0.4948541535178472,
+   "share_equal_to_mode": 0.004008424485359059
+  },
+  "Iterative (Bayesian ridge)": {
+   "n": 14719,
+   "median": 0.16854728145881095,
+   "p90": 0.54761556705423,
+   "share_equal_to_mode": 0.00020381819417079964
+  }
+ },
+ "multivariate": {
+  "banks": 4224,
+  "iforest": 85,
+  "lof": 85,
+  "both": 50,
+  "either": 120,
+  "reasons": {
+   "Specialized business model": 36,
+   "Credit problems or a volatile ratio": 27,
+   "Balance sheet jumped in one quarter (merger, acquisition, or fast growth)": 20,
+   "Large loss or unusually high profit": 17,
+   "Unusual funding: very high capital or few deposits": 14,
+   "Combination of moderately unusual values": 6
+  },
+  "specialized_share_flagged_pct": 30.0,
+  "specialized_share_all_pct": 4.7585227272727275,
+  "size_flagged": {
+   "$100M-$1B": 50,
+   "<$100M": 38,
+   "$1B-$10B": 23,
+   "$10B-$250B": 9,
+   ">$250B": 0
+  },
+  "size_all": {
+   "$100M-$1B": 2641,
+   "$1B-$10B": 894,
+   "<$100M": 526,
+   "$10B-$250B": 145,
+   ">$250B": 18
+  },
+  "next_abs_change_flagged_vs_other": [
+   0.7904741693336579,
+   0.27379038991570975
+  ]
+ }
+}
