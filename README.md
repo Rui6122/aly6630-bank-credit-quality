@@ -35,6 +35,7 @@ FOMC text added no reliable information beyond sector trends and macroeconomic i
 | `data/macro_raw/` | Downloaded FRED series |
 | `figures/` | Report figures (SVG, PDF, PNG) |
 | `notebooks/` | `final_project_walkthrough.ipynb`: imports the helper functions and walks through the steps |
+| `presentation/` | Slides for the in-class presentation (PowerPoint, with speaker notes) and the script that builds them |
 | `report/` | Draft and final reports (PDF, Word, LaTeX) and the sources used to build them |
 | `review_packets/` | Sentence review sheets for two team members |
 
@@ -59,10 +60,11 @@ python code/step8_models.py .          # model comparison, error analysis, ranki
 python code/step9_text_vs_macro.py .   # quarter-level text vs sector trend and macro indicators
 python code/step10_final_figures.py .  # bootstrap intervals and new figures
 python report/source/build_final_report.py . <build folder>
+python presentation/source/build_deck.py . presentation/ALY6630_Group4_Final_Presentation.pptx   # needs python-pptx
 ```
 
 `step3_finbert_tfidf.py` uses the `ProsusAI/finbert` model from Hugging Face.
 
 ## Use of AI tools
 
-We used Claude (Anthropic), an AI assistant, to download the data, write and run the code, make the figures and tables, draft the report, and label the 60 sentences in `data/labels/dictionary_review_labels.csv` (not checked by a team member); details are in the report's section "Contributions and Use of AI Tools".
+We used Claude (Anthropic), an AI assistant, to download the data, write and run the code, make the figures and tables, draft the report and the presentation slides, and label the 60 sentences in `data/labels/dictionary_review_labels.csv` (not checked by a team member); details are in the report's section "Contributions and Use of AI Tools".
