@@ -214,15 +214,15 @@ T["tRank"] = pipe(["Ranking score", "Validation AP", "Validation AUC", "Test AP"
 
 # ---------------------------------------------------------------- Appendix B: response to feedback on the draft
 fb = [
-    ["1", "Statistics before and after preparation; try KNN and iterative imputation", "Data Preparation; Table 2; Table 3; Figure 2",
+    ["1", "Statistics before and after preparation; try KNN and iterative imputation", "Data Preparation; Table 2; Table 3; Figure 1",
      "Six-stage statistics; KNN and iterative imputation compared with the median on hidden values and in forecasts."],
     ["2", "Missing volatility is not typical volatility", "Missing Volatility and Imputation; Table 3",
      "Traced the cause (start of the data window, new banks); indicators, volatility from 2–4 quarters with history length, complete-history training, boosting's own handling."],
     ["3", "Skewed target with 13.7% zeros: transformations or separate occurrence and size", "Why Persistence Wins; Ranking Banks for Review",
      "Log target and two-part model tested; a classifier for the occurrence of deterioration used for ranking."],
-    ["4", "Why persistence wins: residuals, error distributions, stable versus deteriorating banks", "Why Persistence Wins; Figure 7",
+    ["4", "Why persistence wins: residuals, error distributions, stable versus deteriorating banks", "Why Persistence Wins; Figure 6",
      "Errors by type of change and by current ratio, error quantiles, size of predicted changes; all models predict the change."],
-    ["5", "Regularized linear model, boosting, wider search", "Forecasting and Ranking Banks; Table 8; Figure 6; Table D2",
+    ["5", "Regularized linear model, boosting, wider search", "Forecasting and Ranking Banks; Table 8; Figure 5; Table D2",
      "Ridge, lasso, boosting with two losses, 15 random forest settings; bootstrap intervals for the differences."],
     ["6", "FinBERT checked by at least two team members", "How Far Can the Text Measures Be Trusted?",
      "Review packets prepared (60 FinBERT sentences, labels hidden); the team review was not completed at the time of writing."],
@@ -230,7 +230,7 @@ fb = [
      "120 matches and 60 non-matches for false negatives in the same packets; kappa planned; not completed at the time of writing."],
     ["8", "Text beyond macroeconomic indicators and sector trends; caution with 22 observations", "Does Text Add Information at the Quarter Level?; Table 7; Text at the Bank Level",
      "FRED indicators added; partial correlations with a rotation test and out-of-sample quarter-level forecasts; bank-level models with sector and macro features."],
-    ["9", "Precision and recall at K or ranking measures", "Ranking Banks for Review; Table 9; Figure 8",
+    ["9", "Precision and recall at K or ranking measures", "Ranking Banks for Review; Table 9; Figure 7",
      "Precision and recall at 50, 100, and 200 banks, average precision, and AUC for a rise of 0.5 pp or more."],
     ["10", "Outliers in all features with IQR, Isolation Forest, or LOF, and their causes", "Outliers and Their Causes; Tables 4 and 5",
      "IQR fences for 11 features; Isolation Forest and LOF on 2026 Q2; a reason for every flagged bank."],
