@@ -228,3 +228,16 @@ def sector_ratio(df, by=None):
     keys = ["REPDTE"] + ([by] if by else [])
     sums = df.groupby(keys, observed=True)[["NCLNLS", "LNLSGRJ"]].sum()
     return (sums["NCLNLS"] / sums["LNLSGRJ"] * 100).rename("sector_ratio").reset_index()
+
+
+# ---------------------------------------------------------------------------
+# Quick self-check. Runs only when this file is executed directly
+# (python code/bank_text_tools.py); importing the module skips it.
+# ---------------------------------------------------------------------------
+if __name__ == "__main__":
+    s = "The U.S. outlook was uncertain. Banks tightened lending standards. Ok."
+    sentences = split_sentences(s)
+    assert sentences == ["The US outlook was uncertain.", "Banks tightened lending standards."]
+    assert find_term_matches("less uncertainty than before", {"uncertainty"}) == [("uncertainty", True)]
+    assert is_credit_constraint_sentence(sentences[1])
+    print("bank_text_tools self-check passed:", sentences)

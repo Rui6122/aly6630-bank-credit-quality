@@ -16,3 +16,7 @@ report/*_LaTeX_source.zip
 
 # working copy of the first-check labels (same labels as data/labels/dictionary_review_labels.csv)
 report/dictionary_review_sheet_AI_labels.xlsx
+
+# virtual environment and test cache
+.venv/
+.pytest_cache/
