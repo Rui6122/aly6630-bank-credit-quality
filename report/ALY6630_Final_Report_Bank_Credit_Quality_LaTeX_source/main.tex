@@ -602,17 +602,27 @@ at all. FinBERT was trained on financial news, so it may, for example,
 label a sentence about rising inflation negative even though it says
 nothing about loan quality.
 
-To address this, we prepared review packets for two team members, who
-label the same 240 sentences independently: 60 sentences for checking
-FinBERT (20 per FinBERT label, with the label hidden), 120 dictionary
-matches (40 per list, including sentences from 2024 Q4--2026 Q2), and 60
-sentences without any match, to find false negatives. Agreement between
-the reviewers will be measured with Cohen's (1960) kappa. At the time of
-writing, this review had not been completed, so the dictionary precision
-figures above remain rough estimates from one labeling pass, and
-FinBERT's labels remain unvalidated. These limits affect the description
-of the text in RQ2 but not the main findings below, which hold for all
-five text measures.
+To address this, we labeled 240 further sentences with written label
+definitions: 60 sentences for checking FinBERT (20 per FinBERT label,
+with the label hidden), 120 dictionary matches (40 per list, including
+sentences from 2024 Q4--2026 Q2), and 60 sentences without any match, to
+find false negatives. The labels come from one labeling pass, so we
+could not measure agreement between labelers (Cohen's kappa); a second,
+independent review remains open. Precision was 92\% for the uncertainty
+list (95\% CI 80\%--97\%), 97\% for credit constraints (87\%--99\%), and
+59\% for economic weakening (43\%--73\%); weakening precision was 50\%
+in the training period and 68\% in 2024 Q4--2026 Q2, so the
+price-context problem is worst in the period we train on. FinBERT's
+label matched ours for 63\% of the 60 sentences: 90\% of its neutral
+labels and 60\% of its negative labels, but only 40\% of its positive
+labels, which it often gives to sentences that only report a fact. Among
+the 60 sentences without a match, 8 expressed economic weakening in
+words outside our list (for example, ``moderating'' or ``continued to
+weaken''), 1 expressed uncertainty, and none described tighter credit.
+These checks show that the uncertainty and credit lists are precise, the
+weakening list is noisy, and FinBERT is a rough measure. They affect the
+description of the text in RQ2 but not the main findings below, which
+hold for all five text measures.
 
 \section{Does Text Add Information at the Quarter
 Level?}\label{does-text-add-information-at-the-quarter-level}
@@ -1039,22 +1049,22 @@ sentences from the minutes behind the text measures.
 Our study has several limitations. The period is short: 22 text quarters
 cover roughly one credit cycle after the pandemic, and the quarter-level
 forecasts rest on 5 to 11 predictions each. The text is the same for
-every bank. The dictionary check rests on 20 sentences per list from a
-single labeling pass, the independent review by two team members was not
-completed in time for this report, and FinBERT's labels are unvalidated.
-Our FDIC and FRED data are the versions available in December 2026, not
-those that existed at each past prediction point, so they may include
-later revisions; real GDP in particular is revised after its first
-release. We forecast only one quarter ahead and only point values. We
-did not add bank-specific text such as annual reports, management
-discussion, or enforcement actions, which would give the bank-level
-variation that the minutes lack. SEC filings exist mainly for banks with
-publicly traded holding companies, must be matched to FDIC certificate
-numbers through the holding-company structure, and are published once a
-year, and enforcement actions concern few banks each year; we judged
-this beyond the scope of the course, and it is the most promising
-extension. Finally, our analysis describes associations in public data
-and cannot identify why credit quality changes.
+every bank. The text checks (60 and 240 sentences) rest on single
+labeling passes without a second, independent labeler; the weakening
+list is only 59\% precise, and FinBERT matched our labels on only 63\%
+of sentences. Our FDIC and FRED data are the versions available in
+December 2026, not those that existed at each past prediction point, so
+they may include later revisions; real GDP in particular is revised
+after its first release. We forecast only one quarter ahead and only
+point values. We did not add bank-specific text such as annual reports,
+management discussion, or enforcement actions, which would give the
+bank-level variation that the minutes lack. SEC filings exist mainly for
+banks with publicly traded holding companies, must be matched to FDIC
+certificate numbers through the holding-company structure, and are
+published once a year, and enforcement actions concern few banks each
+year; we judged this beyond the scope of the course, and it is the most
+promising extension. Finally, our analysis describes associations in
+public data and cannot identify why credit quality changes.
 
 \section{Conclusion}\label{conclusion}
 
@@ -1264,8 +1274,8 @@ def download_fdic_quarter(repdte, fields, page_size=10000):
 3 & Skewed target with 13.7\% zeros: transformations or separate occurrence and size & Why Persistence Wins; Ranking Banks for Review & Log target and two-part model tested; occurrence of deterioration modeled with a classifier and its size with a second model. \\
 4 & Why persistence wins: residuals, error distributions, stable versus deteriorating banks; model the change & Why Persistence Wins; Figure 6 & Errors by type of change and by current ratio, error quantiles, size of predicted changes; all models predict the change. \\
 5 & Regularized linear model, boosting, wider search & Forecasting and Ranking Banks; Table 8; Figure 5; Table D2 & Ridge, lasso, boosting with two losses, 15 random forest settings; bootstrap intervals; rolling backtest over 18 quarters. \\
-6 & FinBERT checked by at least two team members & How Far Can the Text Measures Be Trusted? & Review packets prepared (60 FinBERT sentences, labels hidden) and a scoring script written; the team review was not completed at the time of writing. \\
-7 & Wider dictionary validation with reviewer agreement & How Far Can the Text Measures Be Trusted?; Appendix C & 120 matches and 60 non-matches for false negatives in the same packets; kappa computed by the scoring script; not completed at the time of writing. \\
+6 & FinBERT checked by at least two team members & How Far Can the Text Measures Be Trusted? & 60 FinBERT sentences labeled with the label hidden and scored: FinBERT matched the labels on 63\% of sentences, but on only 40\% of its positive labels. \\
+7 & Wider dictionary validation with reviewer agreement & How Far Can the Text Measures Be Trusted?; Appendix C & 120 matches and 60 non-matches labeled: precision 92\% (uncertainty), 97\% (credit), 59\% (weakening); 8 of 60 non-matches were missed weakening; one labeler, so no kappa. \\
 8 & Text beyond macroeconomic indicators and sector trends; caution with 22 observations & Does Text Add Information at the Quarter Level?; Table 7; Text at the Bank Level & FRED indicators added; partial correlations with a rotation test and out-of-sample quarter-level forecasts; bank-level models with sector and macro features. \\
 9 & Precision and recall at K or ranking measures & Ranking Banks for Review; Table 9; Figure 7; Table D3 & Precision and recall at 50, 100, and 200 banks, average precision, AUC, and decision thresholds. \\
 10 & Outliers in all features with IQR, Isolation Forest, or LOF, and their causes & Outliers and Their Causes; Tables 4–5; Appendix E & IQR fences for 11 features; Isolation Forest, LOF, KNN distance, and DBSCAN on 2026 Q2; a reason for every flagged bank. \\
@@ -1289,7 +1299,7 @@ def download_fdic_quarter(repdte, fields, page_size=10000):
 6 & Temporal availability and prediction point & Data, Prediction point; Figure E6 & Prediction 60 days after quarter end; timeline of filing and release dates; results limited to retrospective prediction. \\
 7 & Only 22 quarterly text observations & Does Text Add Information at the Quarter Level? & Text tested at the quarter level with rotation tests and the smallest attainable p value reported. \\
 8 & Go beyond dictionaries: TF-IDF, embeddings, or transformers & FOMC Language Follows the Policy Cycle & Dictionaries compared with FinBERT (a transformer) and TF-IDF with dimension reduction. \\
-9 & Validate the dictionaries with a manual review & How Far Can the Text Measures Be Trusted? & First check of 60 sentences; two-person review of 240 sentences prepared, not completed. \\
+9 & Validate the dictionaries with a manual review & How Far Can the Text Measures Be Trusted? & First check of 60 sentences and a second check of 240 sentences (dictionary precision, FinBERT accuracy, false negatives). \\
 10 & Lagged text against sector credit quality by bank size & Does Text Add Information at the Quarter Level?; Appendix E & Correlations at lags of one to four quarters for all banks and three size groups. \\
 11 & Feature relevance using training data only & Appendix E, Figure E7 & Spearman correlation, correlation beyond the current ratio, and mutual information on training pairs. \\
 12 & Extensive foundational EDA: distributions, missing-value patterns, systematic outlier detection & Appendix E & Numeric and categorical distributions, correlation and association, missing-value patterns, four outlier methods compared. \\

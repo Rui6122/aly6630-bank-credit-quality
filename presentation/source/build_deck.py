@@ -876,7 +876,7 @@ FinBERT, a Hugging Face model trained on financial text, labels each sentence, a
 TF-IDF gives one "tightening score", fitted on the 15 training quarters only.
 The measures clearly follow events. Credit-constraint language is almost zero, except right after the March 2023 meeting, which discussed Silicon Valley Bank, Signature Bank, and Credit Suisse. Uncertainty peaked in 2025 Q2 and Q3, when the word "tariff" appears 34 and 48 times.
 So the minutes describe the cycle well. The question is whether they predict anything.
-If asked about validation: the first dictionary check was 60 sentences labeled in a single pass (precision 90% for uncertainty and credit, 71% for weakening). A human review of 240 sentences by two team members was prepared but not finished when we wrote the report, and FinBERT's labels are not validated yet.
+If asked about validation: the first dictionary check was 60 sentences labeled in a single pass (precision 90% for uncertainty and credit, 71% for weakening). A second check labeled 240 more sentences in one further labeling pass: precision 92% for uncertainty, 97% for credit, but 59% for weakening; FinBERT matched the labels on 63% of sentences, and only 40% of its positive labels. There was one labeler, so we could not measure agreement.
 """)
 
 # ===== 12. Quarter-level test =======================================
@@ -1174,7 +1174,7 @@ box(s, LM, 1.55, 5.95, 5.1, C["mist"], r=0.15)
 text(s, LM + 0.3, 1.75, 5.4, 0.4, "Limitations", size=18, bold=True, color=C["teal"], m=(0, 0, 0, 0))
 lim = ["Short history: 22 text quarters, about one credit cycle",
        "The FOMC text is the same for every bank",
-       "Text checks incomplete: dictionary labels come from a single pass; the two-person review was not finished; FinBERT is unvalidated",
+       "Text checks: one labeling pass (300 sentences); weakening list only 59% precise; FinBERT matched 63%",
        "Retrospective: today’s data versions, not those first published",
        "No bank-specific text (annual reports, enforcement actions) yet",
        "One quarter ahead, point forecasts; associations, not causes"]
@@ -1184,15 +1184,15 @@ box(s, 6.78, 1.55, 5.95, 5.1, C["tint"], r=0.15)
 text(s, 7.08, 1.75, 5.4, 0.4, "Next steps", size=18, bold=True, color=C["teal"], m=(0, 0, 0, 0))
 nxt = [[("Longer history: ", {"bold": True}), ("more credit cycles and the data versions first published at each date", {})],
        [("Bank-specific text: ", {"bold": True}), ("annual reports and enforcement actions, which vary by bank", {})],
-       [("Validate the text: ", {"bold": True}), ("finish the two-person review and check FinBERT's labels", {})],
+       [("Validate the text: ", {"bold": True}), ("a second, independent labeler; a better weakening list", {})],
        [("Run it each quarter: ", {"bold": True}), ("retrain and recalibrate as the rate of sharp rises changes", {})]]
 text(s, 7.08, 2.25, 5.4, 4.3, [{"runs": r, "bullet": True, "space_after": 8} for r in nxt], size=16, m=(0, 0, 0, 0))
 footer(s, 18)
 notes(s, """
 [Part 4 · about 1 minute]
-Our limitations. The period is short: 22 quarters, about one credit cycle, and the quarter-level forecasts rest on 5 to 11 predictions each. The text is the same for every bank. The dictionary check rests on a single labeling pass, the independent review by two team members was not finished for the report, and FinBERT's labels are not validated. We used today's data versions, which may include later revisions. We forecast only one quarter ahead and only point values, and we describe associations, not causes.
+Our limitations. The period is short: 22 quarters, about one credit cycle, and the quarter-level forecasts rest on 5 to 11 predictions each. The text is the same for every bank. Our text checks rest on one labeling pass of 300 sentences: the uncertainty and credit lists are precise, but the weakening list is only 59% precise, and FinBERT matched our labels on only 63% of sentences. We used today's data versions, which may include later revisions. We forecast only one quarter ahead and only point values, and we describe associations, not causes.
 We also did not use the data versions first published at each date, so our results are retrospective, and we have no bank-specific text yet; annual reports or enforcement actions would be the next step.
-Next steps: a longer history with the data versions first published at each date; bank-specific text such as annual reports or enforcement actions; finishing the two-person review and validating FinBERT; and retraining and recalibrating every quarter as the rate of sharp rises changes. Every number comes from the code in our project folder.
+Next steps: a longer history with the data versions first published at each date; bank-specific text such as annual reports or enforcement actions; a second, independent labeler and a better weakening list; and retraining and recalibrating every quarter as the rate of sharp rises changes. Every number comes from the code in our project folder.
 """)
 
 # ===== 19. Questions ================================================
@@ -1219,7 +1219,7 @@ Quick answers to likely questions:
 - "Is 1.2% worth it?" It is real (interval 0.7% to 1.7%, 6 of 7 quarters) but small. The useful part is the lesson: train on the loss you are judged on.
 - "Why did squared-error models lose?" Squared error rewards fixing the few large errors, so the models predict some change for every bank. MAE rewards being exactly right for the many stable banks.
 - "Only 22 quarters, can you conclude anything?" We can say the text added nothing reliable in this period. We cannot say it never helps; that needs a longer history.
-- "FinBERT was not validated?" Correct. Our main text result holds for all five measures, including the dictionaries and TF-IDF.
+- "Is FinBERT reliable?" Only roughly: it matched our labels on 63% of 60 sentences, and only 40% of its positive labels. Our main text result holds for all five measures, including the dictionaries and TF-IDF.
 - "Why not predict bank failures?" Failures are very rare in 2021 to 2026; the ratio is continuous and reported by every bank every quarter.
 - "Which features mattered?" The current ratio and the most recent change: mean reversion. Profitability, growth, and capital added little.
 - "Did you try advanced imputation?" Yes, nine methods: KNN was most accurate on hidden values, but forecasts barely changed because the test data have almost no missing values.

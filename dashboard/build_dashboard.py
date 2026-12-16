@@ -371,8 +371,8 @@ about what chance alone would give.</div>
 <p>Pick a release quarter: <select class="esel">{esel}</select></p>
 {''.join(evid)}
 {note("Up to three sentences that pair a credit word with a tightness word, and the three sentences FinBERT finds most negative among "
-      "those that also contain an uncertainty or weakening term. These are what an analyst would read; they have not yet been "
-      "checked by the two-person human review.")}
+      "those that also contain an uncertainty or weakening term. These are what an analyst would read; FinBERT matched our "
+      "sentence labels on 63% of a 60-sentence check, so read them with care.")}
 <p><b>Use the minutes as context for the analyst, not as a model input</b>, until there is a longer history or text about
 individual banks.</p>
 """
@@ -397,8 +397,8 @@ calm years under-states today's risk.</li>
 <div class="cols2">
 <div class="card"><b>Confident</b><ul><li>"No change" beats complex forecasts for typical banks (all 7 held-out quarters).</li>
 <li>A targeted list finds about 3× more problem banks than chance.</li><li>Small banks are far more volatile.</li></ul></div>
-<div class="card"><b>Less certain</b><ul><li>One post-pandemic credit cycle (22 quarters).</li><li>The text measures were checked on only
-60 sentences in a single pass; the two-person check is prepared but not finished.</li>
+<div class="card"><b>Less certain</b><ul><li>One post-pandemic credit cycle (22 quarters).</li><li>The text measures were checked in one
+labeling pass of 300 sentences; the weakening list is only 59% precise.</li>
 <li>Data are today's versions, which may include later revisions.</li></ul></div>
 </div>
 """
@@ -647,16 +647,16 @@ def tab_textdetail(d):
 weakening, credit + tightness in one sentence; counts per 1,000 words. A negation rule ("less uncertainty") and a price rule
 ("inflation slowed" is not weakening) removed 74 of 519 weakening matches. Most interpretable.</div>
 <div class="card"><b>2. FinBERT</b> (a BERT transformer fine-tuned on financial news): labels each sentence positive, negative, or
-neutral using context, through self-attention; we use the share of negative sentences. Unvalidated: it may call "inflation rose" negative
+neutral using context, through self-attention; we use the share of negative sentences. It matched our labels on 63% of 60 sentences: it may call "inflation rose" negative
 although it says nothing about loans.</div>
 <div class="card"><b>3. TF-IDF + SVD</b>: words and two-word phrases weighted by how distinctive they are in a quarter, fitted on the 15
 training quarters only and reduced to one "tightening score", so the 22-quarter dataset is not flooded with thousands of columns.</div>
 </div>
 <h2>Dictionary check (60 sentences from a single labeling pass; not yet checked independently)</h2>
 <table><tr><th>List</th><th>Sentences</th><th>Removed by rules</th><th>Precision before rules</th><th>Precision after rules (95% CI)</th></tr>{drows}</table>
-{note("Two team members are labelling the same 240 sentences independently in review_packets/ (60 FinBERT sentences with the label "
-      "hidden, 120 dictionary matches, 60 non-matches for missed cases); code/step3d_score_human_review.py computes FinBERT accuracy, "
-      "dictionary precision and Cohen's kappa once both packets are filled in.")}
+{note("A second check labeled 240 more sentences in one further labeling pass (code/step3e_score_single_pass_review.py): precision 92% for "
+      "uncertainty, 97% for credit constraints, 59% for weakening (50% in the training period); FinBERT matched the labels on 63% of 60 "
+      "sentences (40% of its positive labels); 8 of 60 sentences without a match expressed weakening. One labeler, so no kappa.")}
 <h2>Text level against later change in sector credit quality, by bank size</h2>
 {d.fig(f, 420)}
 {note("Spearman correlations between each quarter's text measure and the change in the group's ratio k quarters later, with rotation-test "
@@ -736,8 +736,8 @@ def tab_limits(d):
 <h2>Limitations</h2>
 <ul><li>22 text quarters cover roughly one post-pandemic credit cycle; quarter-level tests rest on 5–21 observations.</li>
 <li>The text is identical for every bank in a quarter; bank-level models cannot separate it from everything else in that quarter.</li>
-<li>Dictionary precision rests on 60 sentences from a single labeling pass, not an independent check; FinBERT is unvalidated
-until the two-person review is completed.</li>
+<li>The text checks (300 sentences) come from single labeling passes without a second, independent labeler; the weakening list
+is 59% precise and FinBERT matched the labels on 63% of sentences.</li>
 <li>FDIC and FRED data are the December 2026 versions, not the vintages available at each past prediction point (GDP is revised).</li>
 <li>One quarter ahead, point forecasts only; associations, not causes.</li></ul>
 <h2>Who did what</h2>

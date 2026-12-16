@@ -1,0 +1,35 @@
+{
+ "finbert": {
+  "sentences": 60,
+  "accuracy": 0.6333333333333333,
+  "accuracy_by_finbert_label": {
+   "negative": 0.6,
+   "neutral": 0.9,
+   "positive": 0.4
+  },
+  "confusion_rows_finbert_cols_labeler": {
+   "negative": {
+    "negative": 12,
+    "neutral": 7,
+    "positive": 1
+   },
+   "neutral": {
+    "negative": 1,
+    "neutral": 18,
+    "positive": 1
+   },
+   "positive": {
+    "negative": 6,
+    "neutral": 6,
+    "positive": 8
+   }
+  },
+  "unsure": 6
+ },
+ "false_negatives": {
+  "uncertainty": 1,
+  "weakening": 8,
+  "tighter_credit": 0,
+  "sentences": 60
+ }
+}

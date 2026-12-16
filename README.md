@@ -70,6 +70,7 @@ python code/step12_threshold_drift.py .      # class imbalance, decision thresho
 python code/step14_backtest_subgroups.py .   # rolling backtest, text value by group, threshold choice (about 3 minutes)
 python code/step13_pipeline_diagram.py .     # data layers and script-order diagrams
 python code/step3d_score_human_review.py .   # after both review packets are filled in: kappa, FinBERT accuracy, precision
+python code/step3e_score_single_pass_review.py .   # single labeling pass of the 240 sentences: precision, FinBERT accuracy
 python dashboard/build_dashboard.py .
 python -m pytest tests
 python report/source/build_final_report.py . <build folder>

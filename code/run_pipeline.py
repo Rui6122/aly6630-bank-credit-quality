@@ -21,7 +21,7 @@ CODE = Path(__file__).resolve().parent
 DOWNLOADS = ["step1_download.py", "step1b_download_macro.py"]
 ORDER = [  # every script comes after all the scripts whose files it reads (checked by tests/test_pipeline_order.py)
     "step2_text.py", "step3_finbert_tfidf.py", "step4_fdic_eda.py", "step3b_review_precision.py",
-    "step3d_score_human_review.py", "step5_quarterly_models.py", "step5b_lag_robustness.py", "step6_figures.py",
+    "step3d_score_human_review.py", "step3e_score_single_pass_review.py", "step5_quarterly_models.py", "step5b_lag_robustness.py", "step6_figures.py",
     "step7_prep_checks.py", "step8_models.py", "step9_text_vs_macro.py", "step10_final_figures.py",
     "step11_foundational_eda.py", "step12_threshold_drift.py", "step14_backtest_subgroups.py",
     "step13_pipeline_diagram.py",
