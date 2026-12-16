@@ -17,7 +17,7 @@ December 17, 2026
 # Abstract
 
 ::: noindent
-Credit-risk analysts must decide each quarter which banks deserve a closer review. We asked whether a bank's financial data, and the minutes of the Federal Open Market Committee (FOMC), help forecast a bank's noncurrent loan ratio one quarter ahead and identify the banks whose ratio will rise sharply. We used Federal Deposit Insurance Corporation (FDIC) data for 2021 Q1 to 2026 Q3 (107,268 bank-quarter records), all 44 FOMC minutes released from January 2021 to June 2026, and five macroeconomic series. The target is highly skewed: 13.7% of bank-quarters have no noncurrent loans, and in the held-out quarters 56% of next-quarter changes were smaller than 0.1 percentage point. Persistence, which assumes that the ratio will not change, had a lower mean absolute error (MAE) than ridge and lasso regression, random forests, and boosting trained on squared error in all seven held-out quarters. Only boosting trained on absolute error beat it, by 1.2% (95% interval 0.7% to 1.7%). The models gain on banks whose high ratios fall back but lose on stable and deteriorating banks. For finding banks whose ratio rises by 0.5 percentage point or more, a classifier trained for that event reached 3.2 times the base rate among its top 100 banks, but sorting by the current ratio did almost as well. FOMC language tracks events such as the 2023 banking stress, yet at the quarter level it added no reliable information beyond the sector's own trend and standard macroeconomic indicators, and it did not improve bank-level forecasts or rankings.
+Credit-risk analysts must decide each quarter which banks deserve a closer review. We asked whether a bank's financial data, and the minutes of the Federal Open Market Committee (FOMC), help forecast a bank's noncurrent loan ratio one quarter ahead and identify the banks whose ratio will rise sharply. We used Federal Deposit Insurance Corporation (FDIC) data for 2021 Q1 to 2026 Q3 (107,268 bank-quarter records), all 44 FOMC minutes released from January 2021 to June 2026, and five macroeconomic series. The target is highly skewed: 13.7% of bank-quarters have no noncurrent loans, and in the held-out quarters 56% of next-quarter changes were smaller than 0.1 percentage point. Persistence, which assumes that the ratio will not change, had a lower mean absolute error (MAE) than ridge and lasso regression, random forests, and boosting trained on squared error in all seven held-out quarters. Only boosting trained on absolute error beat it, by 1.2% (95% interval 0.7% to 1.7%); in a rolling backtest over 18 quarters, including the 2023 banking stress, it beat persistence in 15, by 2.0% on average. The models gain on banks whose high ratios fall back but lose on stable and deteriorating banks. For finding banks whose ratio rises by 0.5 percentage point or more, a classifier trained for that event reached 3.2 times the base rate among its top 100 banks, but sorting by the current ratio did almost as well. FOMC language tracks events such as the 2023 banking stress, yet at the quarter level it added no reliable information beyond the sector's own trend and standard macroeconomic indicators, and it did not improve bank-level forecasts or rankings.
 :::
 
 *Keywords:* credit asset quality, noncurrent loans, FDIC, FOMC minutes, persistence benchmark, gradient boosting, precision at K
@@ -32,7 +32,7 @@ Credit-risk analysts must decide each quarter which banks deserve a closer revie
 
 When a bank's borrowers stop paying, their loans first become past due and then noncurrent, which means at least 90 days past due or no longer accruing interest (Federal Deposit Insurance Corporation [FDIC], 2026a). The noncurrent loan ratio, noncurrent loans divided by total loans, is one of the first numbers a credit-risk analyst checks when reviewing a bank. Every FDIC-insured institution reports it each quarter, so it can be compared across thousands of banks.
 
-Bank balance sheets show what has already happened. The FOMC minutes, released about three weeks after each policy meeting, describe how policymakers see the economy, including uncertainty, signs of weakening, and conditions in credit markets (Board of Governors of the Federal Reserve System, n.d.). If that discussion contains information about where loan quality is heading, it might add something that balance sheets do not yet show. Prior work has used machine learning to predict U.S. bank failures (Hu et al., 2025); our question concerns a continuous measure of credit quality and the practical task of choosing banks for review.
+Bank balance sheets show what has already happened. The FOMC minutes, released about three weeks after each policy meeting, describe how policymakers see the economy, including uncertainty, signs of weakening, and conditions in credit markets (Board of Governors of the Federal Reserve System, n.d.). If that discussion contains information about where loan quality is heading, it might add something that balance sheets do not yet show. Neither data source is new: machine learning has been used to predict U.S. bank failures from financial data (Hu et al., 2025), and finance-specific dictionaries were developed for financial text (Loughran & McDonald, 2011). Our contribution lies in how the question is tested. First, we forecast a continuous measure of credit quality one quarter ahead for every insured bank and judge each model against persistence, the forecast an analyst gets for free, rather than only against other models. Second, we evaluate the models for the decision analysts actually make, choosing a limited number of banks to review, with precision and recall at *K* and a rolling backtest that includes the 2023 banking stress, and we show that forecast accuracy and ranking ability can point in opposite directions. Third, we test the FOMC text at the level at which it varies, 22 quarters, against the sector's own trend and standard macroeconomic indicators, instead of counting 100,000 bank records that share the same text as independent evidence.
 
 This final report completes the analysis presented in our December 5 draft and responds to the instructor's feedback on it. Appendix B maps each feedback point to the section that addresses it.
 
@@ -58,7 +58,7 @@ Our November report stated the expected results in advance, and we restate them 
 
 *Macroeconomic indicators.* To answer the instructor's question about conventional indicators, we downloaded five series from Federal Reserve Economic Data (Federal Reserve Bank of St. Louis, n.d.) on December 11, 2026: the unemployment rate (UNRATE), real gross domestic product (GDPC1), the effective federal funds rate (FEDFUNDS), the spread between 10-year and 2-year Treasury yields (T10Y2Y), and the spread between Baa corporate bond yields and the 10-year Treasury yield (BAA10Y). We averaged each series within each quarter and added the change in unemployment and the annualized growth of real GDP.
 
-*Prediction point.* A forecast is useful only if it uses information available when it is made. Banks must file their Call Report within 30 days after the quarter end, or 35 days for banks with more than one foreign office (FDIC, 2026b), so we set the prediction point at 60 days after the quarter end. Text features for quarter *t* use only minutes released during quarter *t*, and the quarterly averages of the macroeconomic series are also published by then. The forecast target, the ratio at the end of the next quarter, becomes public one to two months after that quarter ends, so the forecast gives an analyst about two to three months of lead time.
+*Prediction point.* A forecast is useful only if it uses information available when it is made. Banks must file their Call Report within 30 days after the quarter end, or 35 days for banks with more than one foreign office (FDIC, 2026b), so we set the prediction point at 60 days after the quarter end. Text features for quarter *t* use only minutes released during quarter *t*, and the quarterly averages of the macroeconomic series are also published by then. The forecast target, the ratio at the end of the next quarter, becomes public one to two months after that quarter ends, so the forecast gives an analyst about two to three months of lead time (Appendix E, Figure E6). One limit remains: banks can amend a Call Report after filing, and the API serves the values as currently stored. We did not use the versions first published for each quarter (reporting vintages), so our results are retrospective predictions that assume the stored values were available at the prediction point.
 
 ::: {.tbl .keep}
 **Table 1**
@@ -100,7 +100,7 @@ Table 2 follows the main variables through the preparation steps. Setting undefi
 
 A missing volatility value does not mean typical volatility. Of the 14,752 pairs with missing volatility, 99.2% fall in the first three quarters of our data (2021 Q1–Q3), simply because four quarters of history do not yet exist. The other 122 pairs belong to banks that first reported after 2021 Q2; these are small (median assets of $48 million, against $344 million for all pairs). As a result, 21.0% of training pairs but only about 0.1% of validation and test pairs lack volatility.
 
-We compared seven ways of handling these values (Table 3). To measure imputation accuracy, we took 20,000 complete training rows, hid values using missing-value patterns copied from real incomplete rows, and refilled them. K-nearest-neighbor (KNN) imputation with 10 neighbors (Troyanskaya et al., 2001) recovered the hidden volatility values best (MAE 0.086 points, against 0.182 for the median and 0.155 for iterative imputation with Bayesian ridge regression; van Buuren & Groothuis-Oudshoorn, 2011), and it kept most of the spread of the true values (Figure 1). The median puts every missing bank at one value. Iterative imputation was unreliable for the heavy-tailed growth variables: for loan growth its MAE was 559 percentage points, because a linear model extrapolates far beyond the data. We also tested a missing-value indicator, volatility from two to four available quarters plus the number of quarters (leaving 5.0% missing), training only on banks with full history, and boosting's own handling of missing values.
+We compared nine ways of handling these values (Table 3). To measure imputation accuracy, we took 20,000 complete training rows, hid values using missing-value patterns copied from real incomplete rows, and refilled them. K-nearest-neighbor (KNN) imputation with 10 neighbors (Troyanskaya et al., 2001) recovered the hidden volatility values best (MAE 0.086 points, against 0.182 for the median and 0.155 for iterative imputation with Bayesian ridge regression; van Buuren & Groothuis-Oudshoorn, 2011), and it kept most of the spread of the true values (Figure 1). The median puts every missing bank at one value. Iterative imputation was unreliable for the heavy-tailed growth variables: for loan growth its MAE was 559 percentage points, because a linear model extrapolates far beyond the data. Two group-based methods did not do better: the median of the bank's size and specialization group (peer-group imputation) was almost identical to the overall median (MAE 0.181), and the median of a k-means cluster of similar banks helped for volatility (0.166) but failed for loan growth (MAE 63 percentage points), because a few extreme banks form clusters of their own. We also tested a missing-value indicator, volatility from two to four available quarters plus the number of quarters (leaving 5.0% missing), training only on banks with full history, and boosting's own handling of missing values.
 
 For forecasting, these choices made almost no difference (test MAE 0.2952 to 0.2965 points), because almost all missing values lie in the first training quarters and hardly any in the test data. We therefore kept the simpler methods in the final models: median imputation for the random forest, median imputation with missing-value indicators for the linear models, and native handling of missing values for boosting. KNN imputation is the better choice when the filled values themselves are reported.
 
@@ -126,7 +126,7 @@ For forecasting, these choices made almost no difference (test MAE 0.2952 to 0.2
 
 ## Outliers and Their Causes
 
-We checked every numerical and engineered feature with Tukey's (1977) far-out rule, which flags values more than three interquartile ranges beyond the quartiles (Table 4). Most features have 2% to 5% of records outside the fences. The quarterly change is the exception, at 14.1%: because more than half of all changes are close to zero, the interquartile range is very narrow, and ordinary moves of half a point are flagged, so the rule is not suitable for this feature. Unusual ROA, equity, and deposit values come mainly from "other specialized" institutions under $1 billion, which make up 6.4% of all records but 47% to 59% of these outliers.
+We checked every numerical and engineered feature with Tukey's (1977) far-out rule, which flags values more than three interquartile ranges beyond the quartiles (Table 4). Most features have 2% to 5% of records outside the fences. A rule based on the z-score, by contrast, flags almost nothing in the growth rates (0.004% of loan-growth records), because the extreme values inflate the standard deviation it relies on. The quarterly change is the exception, at 14.1%: because more than half of all changes are close to zero, the interquartile range is very narrow, and ordinary moves of half a point are flagged, so the rule is not suitable for this feature. Unusual ROA, equity, and deposit values come mainly from "other specialized" institutions under $1 billion, which make up 6.4% of all records but 47% to 59% of these outliers.
 
 ::: {.tbl .keep}
 **Table 4**
@@ -138,7 +138,7 @@ We checked every numerical and engineered feature with Tukey's (1977) far-out ru
 *Note.* Fences are the first quartile minus three interquartile ranges and the third quartile plus three. Ratio, change, and volatility in percent or percentage points; growth rates and ROA in percent.
 :::
 
-Single features miss banks that are unusual in combination, so we also applied Isolation Forest (Liu et al., 2008) and the Local Outlier Factor (LOF; Breunig et al., 2000) to all 4,224 banks in 2026 Q2, using the 11 standardized features and flagging 2% of banks with each method. Isolation Forest flagged 85 banks and LOF 85; 50 were flagged by both and 120 by at least one. For each flagged bank, we identified the features furthest from the median and assigned a reason (Table 5). The largest group, 36 banks, has a specialized business model, such as credit-card, consumer, or trust-like institutions, which make up 30% of flagged banks but under 5% of all banks. Others had real credit problems (27), a balance sheet that jumped in one quarter, usually after a merger (20), a large loss or unusually high profit (17), or unusual funding (14). These banks are not data errors, so we kept them. They matter for monitoring: from 2026 Q2 to Q3, the average absolute change in the ratio was 0.79 points for flagged banks and 0.27 for the rest.
+Single features miss banks that are unusual in combination, so we also applied Isolation Forest (Liu et al., 2008) and the Local Outlier Factor (LOF; Breunig et al., 2000) to all 4,224 banks in 2026 Q2, using the 11 standardized features and flagging 2% of banks with each method. Isolation Forest flagged 85 banks and LOF 85; 50 were flagged by both and 120 by at least one. For each flagged bank, we identified the features furthest from the median and assigned a reason (Table 5). The largest group, 36 banks, has a specialized business model, such as credit-card, consumer, or trust-like institutions, which make up 30% of flagged banks but under 5% of all banks. Others had real credit problems (27), a balance sheet that jumped in one quarter, usually after a merger (20), a large loss or unusually high profit (17), or unusual funding (14). Two further methods, distance to the 10 nearest neighbors and DBSCAN, flagged 85 and 43 banks; 35 banks were flagged by all four methods and 80 by at least two, and pairs of methods overlapped only partly (Jaccard index 0.41 to 0.57; Appendix E, Figure E5). These banks are not data errors, so we kept them. They matter for monitoring: from 2026 Q2 to Q3, the average absolute change in the ratio was 0.79 points for flagged banks and 0.27 for the rest.
 
 ::: {.tbl .keep}
 **Table 5**
@@ -151,6 +151,8 @@ Single features miss banks that are unusual in combination, so we also applied I
 :::
 
 # Exploratory Findings
+
+This section reports the findings that shape the models. The complete foundational analysis, with the distributions of all numerical and categorical variables, their correlations and associations, missing-value patterns, the four outlier methods, and the relevance of each feature, is in Appendix E.
 
 ## The Target Is Skewed and Depends on Bank Size
 
@@ -288,6 +290,22 @@ MAE and RMSE do not show whether a model helps analysts choose banks to review. 
 
 The classifiers trained for the event ranked best. In the test period, 27% of the boosting classifier's top 100 banks deteriorated, against 8.2% of all banks, and its average precision (0.170) was higher than that of the current ratio in all seven held-out quarters. However, a list sorted simply by the current ratio did nearly as well at the top (24% of its top 100, and 23.5% of its top 200 against the classifier's 22.7%), and the classifier beat it at the top 100 in only two of seven quarters. Recall was low for every method: the top 100 banks contained only 7.6% of the banks that deteriorated. The regression forecasts ranked worse than random (test AUC 0.43 to 0.45, below 0.5 in all seven quarters), because they expect banks with high ratios to improve, while these banks are also the most likely to jump. A model that is accurate on average can therefore be misleading for monitoring, and the ranking question needs its own model and its own measures.
 
+*Threshold, cut-off, and size of the rise.* A rise of 0.5 point is the 95th percentile of quarterly changes in the training period, more than doubles the ratio of the median bank (0.32%), and gives about 350 banks per quarter, a list a team can still review. Under three alternative definitions the classifier kept a higher average precision than the current ratio, but its small edge in the top 100 disappeared for rarer events (Appendix D, Table D3). Because only 8% of banks deteriorate, the classifier's probabilities rarely exceed 0.5, so the default cut-off flagged no bank; the cut-off has to come from the team's review capacity, and weighting the classes equally inflated the probabilities without improving the ranking. Modeling the size of the rise separately, and ranking banks by probability times expected size, did not improve the list either.
+
+## Backtest Across 18 Quarters and the 2023 Banking Stress
+
+The test year, 2026, was calm. To see how the approach behaves in other conditions, we repeated it as a rolling backtest: for each outcome quarter from 2022 Q2 to 2026 Q3, the absolute-error boosting model and the deterioration classifier were refitted on the pairs whose outcome was known at the prediction point and used once (Figure 8; Appendix D, Table D4). The regression beat persistence in 15 of 18 quarters, by 2.0% on average, with its largest gains in 2022, when high ratios were still falling after the pandemic. During the 2023 banking stress it still beat persistence (by 2.6%), but the classifier was no better than sorting by the current ratio (16% of the top 100 each); the failures of 2023 came from deposit runs and interest-rate losses rather than from bad loans. Over all 18 quarters, the classifier beat the current-ratio list in average precision in every quarter and in the top 100 in 13. For the cases that matter most, no model helped: among the 5,019 bank-quarters whose ratio rose by 0.5 point or more, the regression missed by 1.44 points on average and persistence by 1.37.
+
+::: fig
+**Figure 8**
+
+*Rolling Backtest: Forecast Gain Over Persistence and Precision of the Top 100 Banks, 2022 Q2–2026 Q3*
+
+![](FIGDIR/fig_backtest_by_quarter.svg){width=100%}
+
+*Note.* Each quarter uses models refitted only on outcomes known at its prediction point (4 to 21 training quarters). Shading marks the 2023 banking stress (outcome quarters 2023 Q1–Q2) and the 2025 tariff uncertainty (2025 Q2–Q3).
+:::
+
 ::: fig
 **Figure 7**
 
@@ -311,6 +329,18 @@ The classifiers trained for the event ranked best. In the test period, 27% of th
 ## Text at the Bank Level
 
 Finally, we added the sector features (the group ratio and its one- and four-quarter changes), the six macroeconomic features, and the five text features to the boosting model. Neither helped. In the test quarters, the financial-only model had the lowest MAE in all three quarters; the text features lowered the RMSE relative to the model with sector and macroeconomic features in four of seven quarters, about what chance would give, and relative to the financial-only model in only one. Adding text to the deterioration classifier left its test average precision unchanged (0.170).
+
+The backtest gives 18 quarters in which to compare the financial-only model with the same model plus the five text features, by bank size, loan specialization, and period (Figure 9). In none of the 11 comparisons did text lower the forecast error or raise average precision with a 95% interval that excluded zero. In six, including all banks together, the error was slightly higher with text (by 0.05% to 0.34%), most of all in the 2025 tariff quarters, when uncertainty language peaked. These intervals resample banks, and because every bank in a quarter shares the same text values, they understate the uncertainty about the text: the sample that matters for the text is the number of quarters, not of banks.
+
+::: fig
+**Figure 9**
+
+*Change in Forecast Error and Average Precision From Adding FOMC Text, by Group, 18 Backtest Quarters*
+
+![](FIGDIR/fig_text_increment_subgroups.svg){width=100%}
+
+*Note.* Financial + text minus financial only. Intervals come from 500 resamples of banks, keeping all quarters of a bank together. Loan specialization follows the FDIC specialization group; n = bank-quarters.
+:::
 
 # Discussion
 
@@ -342,9 +372,11 @@ We recommend that credit-risk analysts:
 4. Review multivariate outliers by hand: specialized institutions, recent mergers, and banks with credit problems had about three times the next-quarter change of other banks.
 5. Read FOMC minutes as context about the policy environment rather than as a model input, and revisit text features only when a longer history or bank-specific text becomes available.
 
+To make this repeatable, one script reruns the whole analysis in dependency order after a new FDIC release or new minutes are added, and an interactive dashboard built from the same outputs shows each quarter's watchlist with the banks' supporting indicators and the sentences from the minutes behind the text measures.
+
 # Limitations
 
-Our study has several limitations. The period is short: 22 text quarters cover roughly one credit cycle after the pandemic, and the quarter-level forecasts rest on 5 to 11 predictions each. The text is the same for every bank. The dictionary check rests on 20 sentences per list labeled by an AI assistant, the independent review by two team members was not completed in time for this report, and FinBERT's labels are unvalidated. Our FDIC and FRED data are the versions available in December 2026, not those that existed at each past prediction point, so they may include later revisions; real GDP in particular is revised after its first release. We forecast only one quarter ahead and only point values. Finally, our analysis describes associations in public data and cannot identify why credit quality changes.
+Our study has several limitations. The period is short: 22 text quarters cover roughly one credit cycle after the pandemic, and the quarter-level forecasts rest on 5 to 11 predictions each. The text is the same for every bank. The dictionary check rests on 20 sentences per list labeled by an AI assistant, the independent review by two team members was not completed in time for this report, and FinBERT's labels are unvalidated. Our FDIC and FRED data are the versions available in December 2026, not those that existed at each past prediction point, so they may include later revisions; real GDP in particular is revised after its first release. We forecast only one quarter ahead and only point values. We did not add bank-specific text such as annual reports, management discussion, or enforcement actions, which would give the bank-level variation that the minutes lack. SEC filings exist mainly for banks with publicly traded holding companies, must be matched to FDIC certificate numbers through the holding-company structure, and are published once a year, and enforcement actions concern few banks each year; we judged this beyond the scope of the course, and it is the most promising extension. Finally, our analysis describes associations in public data and cannot identify why credit quality changes.
 
 # Conclusion
 
@@ -356,7 +388,7 @@ This project asked whether bank financial data and FOMC minutes help credit-risk
 
 *External methods.* We used published methods without changing them: ridge and lasso regression, random forests, gradient boosting, KNN and iterative imputation, Isolation Forest, LOF, TF-IDF, and the other scikit-learn tools cited in this report (Pedregosa et al., 2011), and the pretrained FinBERT model (Araci, 2019; ProsusAI, n.d.).
 
-*AI-assisted implementation.* Rui Zhang used Claude (Anthropic), an AI assistant, to download the data, write and run the Python code, produce the figures and tables, and draft the text of both the December 5 draft and this final report. Claude also labeled the 60 sentences of the first dictionary check, and for this final report it carried out the additional analyses requested in the instructor's feedback and prepared the packets for the human review. No team member has checked the 60 AI labels, and because Claude also helped write the word lists, they are not an independent check. Choices made in this process, such as the 60-day prediction point, the matching rules, the model settings, and the definition of substantial deterioration, are described in the method sections so that readers can judge them. All numbers in this report come from the code in our project folder.
+*AI-assisted implementation.* Rui Zhang used Claude (Anthropic), an AI assistant, to download the data, write and run the Python code, produce the figures and tables, and draft the text of both the December 5 draft and this final report. Claude also labeled the 60 sentences of the first dictionary check, and for this final report it carried out the additional analyses requested in the instructor's feedback and prepared the packets for the human review. No team member has checked the 60 AI labels, and because Claude also helped write the word lists, they are not an independent check. Choices made in this process, such as the 60-day prediction point, the matching rules, the model settings, and the definition of substantial deterioration, are described in the method sections so that readers can judge them. For the final submission, Shiyue Qiu used Claude to add the foundational exploratory analysis, the threshold, calibration, and drift checks, the rolling backtest and subgroup comparison, the pipeline diagrams and refresh script, the scoring script for the human review, automated tests, and the interactive dashboard, and to revise this report. All numbers in this report come from the code in our project folder.
 
 {{PB}}
 
@@ -425,15 +457,31 @@ The function below, from our helper module bank_text_tools.py, downloads one FDI
 # Appendix B {.appendix}
 
 ::: apptitle
-**Response to Instructor Feedback on the December 5 Draft**
+**Response to Instructor Feedback**
 :::
 
 ::: tbl
 **Table B1**
 
-*Feedback Points and Where This Report Addresses Them*
+*Feedback on the December 5 Draft and Where This Report Addresses It*
 
 {{TABLE:tB}}
+:::
+
+::: tbl
+**Table B2**
+
+*Feedback on the November 20 Report and Where This Report Addresses It*
+
+{{TABLE:tB2}}
+:::
+
+::: tbl
+**Table B3**
+
+*Feedback on the Project Proposal and Where This Report Addresses It*
+
+{{TABLE:tB3}}
 :::
 
 {{PB}}
@@ -482,4 +530,112 @@ The function below, from our helper module bank_text_tools.py, downloads one FDI
 {{TABLE:tSearch}}
 
 *Note.* All models predict the change in the ratio from the 12 financial features. Ridge and lasso use features limited to their 0.5th–99.5th training percentiles, median imputation with missing-value indicators, and standardization. Boosting uses a learning rate of 0.05 with early stopping.
+:::
+
+::: {.tbl .keep}
+**Table D3**
+
+*Alternative Definitions of Substantial Deterioration, Test Quarters 2026 Q1–Q3*
+
+{{TABLE:tThr}}
+
+*Note.* Classifier refitted on training and validation pairs for each definition. For the 0.5 pp definition its precision at 100 is 25.3% here and 26.7% in Table 9; the run behind Table 9 used a different scikit-learn version. Standard deviations of the quarterly change by size group come from the training period. AP = average precision.
+:::
+
+::: {.tbl .keep}
+**Table D4**
+
+*Rolling Backtest by Period, 2022 Q2–2026 Q3*
+
+{{TABLE:tBack}}
+
+*Note.* Regression: boosting trained on absolute error. Classifier: boosting classifier for a rise of 0.5 pp or more. Values are averages over the quarters in each period.
+:::
+
+{{PB}}
+
+# Appendix E {.appendix}
+
+::: apptitle
+**Foundational Exploratory Analysis**
+:::
+
+::: fig
+**Figure E1**
+
+*Distributions of the Target and the Numerical Features, 2021 Q1–2026 Q2*
+
+![](FIGDIR/fig_eda_numeric_distributions.svg){width=100%}
+
+*Note.* Each panel gives the skewness, share of zeros, and share missing. ROA and all growth rates have extreme tails (skewness above 49), so we use medians, rank correlations, and robust outlier rules throughout.
+:::
+
+::: fig
+**Figure E2**
+
+*Categorical Variables: Bank-Quarters, Median Ratio, Share of Zero Ratios, and Share of Sharp Rises*
+
+![](FIGDIR/fig_eda_categorical.svg){width=78%}
+
+*Note.* Asset-size group, FDIC specialization group, charter class, and community-bank status. Associations, measured on training pairs, with a rise of 0.5 pp or more are weak (Cramér's V at most 0.074, for size), and differences in the ratio between categories explain under 1% of its rank variance (Kruskal–Wallis ε² ≤ 0.009).
+:::
+
+::: fig
+**Figure E3**
+
+*Pearson and Spearman Correlations Between Features, Training Pairs*
+
+![](FIGDIR/fig_eda_correlation.svg){width=78%}
+
+*Note.* Asset and deposit growth are strongly related by rank (Spearman 0.81) but hardly at all linearly, because a few extreme growth rates dominate Pearson's coefficient. With the next change, the current ratio has the strongest rank correlation (−0.30).
+:::
+
+::: fig
+**Figure E4**
+
+*Share Missing by Variable and Quarter (Left) and Combinations of Missing Features in the Modeling Pairs (Right)*
+
+![](FIGDIR/fig_eda_missing_patterns.svg){width=78%}
+
+*Note.* 85.0% of pairs are complete; 9.7% lack only volatility and 4.9% lack all features built from the previous quarter. These gaps sit almost entirely in the first quarters of the data window, so they reflect the window, not the condition of the bank.
+:::
+
+::: fig
+**Figure E5**
+
+*Four Multivariate Outlier Methods Compared, 4,224 Banks in 2026 Q2*
+
+![](FIGDIR/fig_eda_outlier_methods.svg){width=78%}
+
+*Note.* Isolation Forest, LOF, and distance to the 10th nearest neighbor each flag 2% of banks (85); DBSCAN flags the 43 banks outside its dense region (minimum 22 neighbors, radius set at the 98th percentile of the distance to the 22nd neighbor). 35 banks are flagged by all four. Banks flagged by two or more methods moved 0.82 points in the next quarter on average, against 0.28 for the others.
+:::
+
+::: fig
+**Figure E6**
+
+*When Each Input Becomes Public Relative to the Prediction Point*
+
+![](FIGDIR/fig_prediction_timeline.svg){width=78%}
+
+*Note.* Every minutes document used for quarter *t* was released before the end of quarter *t*, at least 61 days before the prediction point. The 41 documents released after a quarter's end but before its prediction point are assigned to the quarter in which they were released, so they are used one quarter later.
+:::
+
+::: fig
+**Figure E7**
+
+*Relevance of Each Feature for the Next-Quarter Change, Training Pairs Only*
+
+![](FIGDIR/fig7_feature_relevance.svg){width=100%}
+
+*Note.* Dark bars: Spearman correlation with the next-quarter change. Light bars: correlation with the part of that change not explained by the current ratio. Credit-history features dominate; profitability, capital, and growth add almost nothing beyond the current ratio. The text measures take only 15 distinct values in the training period.
+:::
+
+::: fig
+**Figure E8**
+
+*Spearman Correlation Between Text Measures and Later Changes in the Sector Noncurrent Ratio, by Bank Size and Lag*
+
+![](FIGDIR/fig6_lag_correlations.svg){width=78%}
+
+*Note.* Each cell is the rank correlation between a text measure in quarter *t* and the change in the group's sector ratio from *t* to *t* + *k* (19 to 22 quarters). An asterisk marks a rotation-test *p* value below .05. Size differences rest mainly on 2025–2026, when uncertainty language peaked and the ratios of small and mid-size banks rose while those of large banks fell.
 :::
