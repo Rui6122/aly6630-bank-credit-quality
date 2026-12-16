@@ -1,0 +1,81 @@
+{
+ "backtest": {
+  "quarters": 18,
+  "first": "2022Q2",
+  "last": "2026Q3",
+  "quarters_model_beats_persistence_MAE": 15,
+  "mean_MAE_gain_pct": 1.9845906854820368,
+  "by_period_MAE_gain_pct": {
+   "Banking stress (2023 Q1-Q2)": 2.63,
+   "Other quarters": 1.96,
+   "Tariff uncertainty (2025 Q2-Q3)": 1.5
+  },
+  "by_period_rise_rate": {
+   "Banking stress (2023 Q1-Q2)": 0.0473,
+   "Other quarters": 0.0626,
+   "Tariff uncertainty (2025 Q2-Q3)": 0.0789
+  },
+  "by_period_P100_classifier": {
+   "Banking stress (2023 Q1-Q2)": 0.16,
+   "Other quarters": 0.199,
+   "Tariff uncertainty (2025 Q2-Q3)": 0.21
+  },
+  "by_period_P100_current_ratio": {
+   "Banking stress (2023 Q1-Q2)": 0.16,
+   "Other quarters": 0.179,
+   "Tariff uncertainty (2025 Q2-Q3)": 0.2
+  },
+  "quarters_classifier_beats_ratio_P100": 13,
+  "quarters_classifier_ties_ratio_P100": 0,
+  "quarters_classifier_beats_ratio_AP": 18,
+  "rising_sector_quarters": 12,
+  "MAE_gain_pct_rising_vs_other": {
+   "false": 2.81,
+   "true": 1.57
+  },
+  "deteriorating_banks_MAE": {
+   "persistence": 1.366032071160431,
+   "model": 1.4351754454914056,
+   "n": 5019
+  }
+ },
+ "text_increment": {
+  "groups": 11,
+  "groups_MAE_lower_with_text_CI_below_0": 0,
+  "groups_MAE_higher_with_text_CI_above_0": 6,
+  "groups_AP_higher_with_text_CI_above_0": 0,
+  "groups_AP_lower_with_text_CI_below_0": 0,
+  "all_banks": {
+   "MAE_change_pct": 0.08,
+   "MAE_lo": 0.0403,
+   "MAE_hi": 0.1183,
+   "AP_change": 0.0004,
+   "AP_lo": -0.001,
+   "AP_hi": 0.0019
+  }
+ },
+ "threshold_context": {
+  "share_train_changes_ge_0.5": 0.05380694415872363,
+  "percentile_of_0.5_in_train_changes": 94.61930558412763,
+  "median_ratio_train": 0.322431742636321
+ },
+ "occurrence_size": {
+  "size_MAE_model_on_test_rises": 0.6804316728004544,
+  "size_MAE_train_median_on_test_rises": 0.7118499723952411,
+  "train_median_rise_size": 0.9169860961538847,
+  "ranking": {
+   "P(rise) only": {
+    "P@100": 0.2533,
+    "share_of_deterioration_volume_in_top100": 0.122
+   },
+   "P(rise) x expected size": {
+    "P@100": 0.2533,
+    "share_of_deterioration_volume_in_top100": 0.1366
+   },
+   "Current ratio": {
+    "P@100": 0.2367,
+    "share_of_deterioration_volume_in_top100": 0.1401
+   }
+  }
+ }
+}
