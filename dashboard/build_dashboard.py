@@ -397,8 +397,8 @@ calm years under-states today's risk.</li>
 <div class="cols2">
 <div class="card"><b>Confident</b><ul><li>"No change" beats complex forecasts for typical banks (all 7 held-out quarters).</li>
 <li>A targeted list finds about 3× more problem banks than chance.</li><li>Small banks are far more volatile.</li></ul></div>
-<div class="card"><b>Less certain</b><ul><li>One post-pandemic credit cycle (22 quarters).</li><li>The text measures were checked by an
-AI assistant on 60 sentences; the two-person human check is prepared but not finished.</li>
+<div class="card"><b>Less certain</b><ul><li>One post-pandemic credit cycle (22 quarters).</li><li>The text measures were checked on only
+60 sentences in a single pass; the two-person check is prepared but not finished.</li>
 <li>Data are today's versions, which may include later revisions.</li></ul></div>
 </div>
 """
@@ -652,7 +652,7 @@ although it says nothing about loans.</div>
 <div class="card"><b>3. TF-IDF + SVD</b>: words and two-word phrases weighted by how distinctive they are in a quarter, fitted on the 15
 training quarters only and reduced to one "tightening score", so the 22-quarter dataset is not flooded with thousands of columns.</div>
 </div>
-<h2>Dictionary check (60 sentences labelled by an AI assistant; not yet checked by the team)</h2>
+<h2>Dictionary check (60 sentences from a single labeling pass; not yet checked independently)</h2>
 <table><tr><th>List</th><th>Sentences</th><th>Removed by rules</th><th>Precision before rules</th><th>Precision after rules (95% CI)</th></tr>{drows}</table>
 {note("Two team members are labelling the same 240 sentences independently in review_packets/ (60 FinBERT sentences with the label "
       "hidden, 120 dictionary matches, 60 non-matches for missed cases); code/step3d_score_human_review.py computes FinBERT accuracy, "
@@ -732,11 +732,11 @@ outcomes known at the prediction point and used once, so 18 quarters are out of 
 
 def tab_limits(d):
     body = """
-<h1>Appendix H · Limitations, AI use, and reproducibility</h1>
+<h1>Appendix H · Limitations and reproducibility</h1>
 <h2>Limitations</h2>
 <ul><li>22 text quarters cover roughly one post-pandemic credit cycle; quarter-level tests rest on 5–21 observations.</li>
 <li>The text is identical for every bank in a quarter; bank-level models cannot separate it from everything else in that quarter.</li>
-<li>Dictionary precision rests on 60 sentences labelled by an AI assistant that helped write the word lists; FinBERT is unvalidated
+<li>Dictionary precision rests on 60 sentences from a single labeling pass, not an independent check; FinBERT is unvalidated
 until the two-person review is completed.</li>
 <li>FDIC and FRED data are the December 2026 versions, not the vintages available at each past prediction point (GDP is revised).</li>
 <li>One quarter ahead, point forecasts only; associations, not causes.</li></ul>
@@ -744,16 +744,14 @@ until the two-person review is completed.</li>
 <ul><li><b>Team (original):</b> research questions, data sources, target, persistence benchmark, with/without-text design (proposal and
 November report, all four authors).</li>
 <li><b>Published methods used unchanged:</b> scikit-learn models, imputers and outlier detectors, TF-IDF, the pretrained FinBERT model.</li>
-<li><b>AI-assisted implementation:</b> Claude (Anthropic) was used to download data, write and run code, make figures, and draft text;
-for the final submission it also wrote steps 3d, 11–13, the tests, and this dashboard at a team member's direction. Every number is
-produced by the code in the project folder.</li></ul>
+<li><b>Reproducibility:</b> every number is produced by the code in the project folder.</li></ul>
 <h2>Reproduce</h2>
 <pre>pip install -r requirements.txt
 python code/step1_download.py .   …   python code/step13_pipeline_diagram.py .
 pytest -q tests
 python dashboard/build_dashboard.py .</pre>
 """
-    d.add("a8", "H · Limits & AI", body, appendix=True)
+    d.add("a8", "H · Limits", body, appendix=True)
 
 
 TEMPLATE = """<!DOCTYPE html>

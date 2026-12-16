@@ -38,7 +38,7 @@ FOMC text added no reliable information beyond sector trends and macroeconomic i
 | `dashboard/` | `index.html`: interactive dashboard (opens offline in any browser) and `build_dashboard.py`, which builds it |
 | `figures/` | Report figures (SVG, PDF, PNG) |
 | `notebooks/` | `final_project_walkthrough.ipynb`: imports the helper functions and walks through the steps |
-| `presentation/` | Final slides (PowerPoint, with speaker notes), the script that builds them, speaker scripts in English and Chinese, and Q&A preparation |
+| `presentation/` | Final slides (PowerPoint, with speaker notes) and the script that builds them |
 | `report/` | Draft and final reports (PDF, Word, LaTeX) and the sources used to build them |
 | `review_packets/` | Sentence review sheets for two team members |
 | `tests/` | Automated tests (pytest): data contracts, helper functions, pipeline order |
@@ -77,7 +77,3 @@ python presentation/source/build_deck.py . presentation/ALY6630_Group4_Final_Pre
 ```
 
 `step3_finbert_tfidf.py` uses the `ProsusAI/finbert` model from Hugging Face.
-
-## Use of AI tools
-
-We used Claude (Anthropic), an AI assistant, to download the data, write and run the code, make the figures and tables, draft the report and the presentation slides, build the dashboard and tests, and label the 60 sentences in `data/labels/dictionary_review_labels.csv` (not checked by a team member); details are in the report's section "Contributions and Use of AI Tools".

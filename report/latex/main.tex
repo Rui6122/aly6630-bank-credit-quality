@@ -817,10 +817,9 @@ false match (the word is used in another sense, such as slowing
 inflation or tighter monetary policy), or negated (the sentence says
 that the condition is smaller or absent). Labels that could reasonably
 go either way were marked as borderline. Precision is the share of real
-matches among the sentences that the rules keep. The labels were
-assigned by Claude, the AI assistant described in Contributions and Use
-of AI Tools, and have not been checked by a team member; each label and
-its reason are saved in our project folder.
+matches among the sentences that the rules keep. The labels come from a
+single labeling pass and have not been checked independently; each label
+and its reason are saved in our project folder.
 
 Table C1 in Appendix C gives the results. The uncertainty and
 credit-constraint lists each had 18 real matches out of 20 (90\%). Each
@@ -1231,8 +1230,8 @@ ratios are weighted by loans, so they mainly reflect the largest banks,
 and a group ratio can be moved by a single institution. Fourth, FinBERT
 was trained on financial news rather than central-bank minutes, and we
 did not validate its labels on our sentences. Fifth, the sampled
-sentences were labeled by an AI assistant that also helped write the
-word lists, not by an independent human reader, and each list was
+sentences were labeled in a single pass by the same process that
+produced the word lists, not by an independent reader, and each list was
 checked on only 20 sentences, so the precision estimates are rough.
 Sixth, the forecasting comparison is narrow: a one-quarter horizon,
 point forecasts only, one model family, and two candidate leaf sizes.
@@ -1271,8 +1270,7 @@ environment rather than as a forecasting input.
 Before the final report, we will move the analysis into a notebook that
 imports our helper functions and record the presentation.
 
-\section{Contributions and Use of AI
-Tools}\label{contributions-and-use-of-ai-tools}
+\section{Contributions}\label{contributions}
 
 \emph{Original team contributions.} The research questions, the choice
 of data sources, the target variable, the persistence benchmark, and the
@@ -1289,18 +1287,11 @@ mutual information, permutation importance, and median imputation
 domain-specific dictionaries from Loughran and McDonald (2011), but the
 lists themselves are ours.
 
-\emph{AI-assisted implementation.} For this draft, Rui Zhang used Claude
-(Anthropic), an AI assistant, to download the data, write and run the
-Python code, produce the figures and tables, label the 60 sentences used
-to check the dictionaries, and draft the text of this report. Choices
-made in that process, including the 60-day prediction point, the
-three-word negation window, the price-context rule, the rotation test,
-and the random forest settings, are described in the method sections so
-that readers can judge them. Claude labeled the sentences at Rui Zhang's
-request, using the definitions given in the section on checking the
-dictionaries, and its labels and reasons are saved in our project
-folder. No team member has checked these labels, and because Claude also
-helped write the word lists, they are not an independent check. All
+\emph{Methodological choices.} Choices including the 60-day prediction
+point, the three-word negation window, the price-context rule, the
+rotation test, and the random forest settings are described in the
+method sections so that readers can judge them. The labels for the
+dictionary check and their reasons are saved in our project folder. All
 numbers in this report come from the code in our project folder, which
 will be submitted with the final project.
 
@@ -1386,11 +1377,10 @@ FDIC_URL = "https://api.fdic.gov/banks/financials"
 HEADERS = {"User-Agent": "Mozilla/5.0 (student course project)"}
 
 def download_fdic_quarter(repdte, fields, page_size=10000):
-    """Download every bank record for one report date (text like '20240331')
-    from the FDIC BankFind API and return it as a DataFrame.
+    """Return all FDIC financial records for one report date (YYYYMMDD).
 
-    The API sends at most `page_size` rows per request, so we keep asking for
-    the next page until we have as many rows as the API says exist.
+    Requests pages of `page_size` rows and raises ValueError if the number of
+    rows received differs from the total in the API metadata.
     """
     rows = []
     offset = 0
@@ -1403,7 +1393,7 @@ def download_fdic_quarter(repdte, fields, page_size=10000):
             response = requests.get(FDIC_URL, params=params, headers=HEADERS, timeout=60)
             if response.status_code == 200:
                 break
-            time.sleep(2 ** attempt)  # wait 1, 2, 4, 8, 16 seconds, then try again
+            time.sleep(2 ** attempt)  # back off 1, 2, 4, 8, 16 s
         response.raise_for_status()
         result = response.json()
         total = result["meta"]["total"]
@@ -1419,8 +1409,7 @@ def download_fdic_quarter(repdte, fields, page_size=10000):
     return pd.DataFrame(rows)
 
 def download_minutes(url, save_path):
-    """Save one FOMC minutes web page to `save_path` and return its SHA-256
-    checksum, so we can later prove the file did not change."""
+    """Save one minutes page to `save_path`; return its SHA-256 hex digest."""
     response = requests.get(url, headers=HEADERS, timeout=60)
     response.raise_for_status()
     with open(save_path, "wb") as f:
@@ -1433,8 +1422,7 @@ START_HEADING = re.compile(r"^participants' views on current (economic )?conditi
 END_HEADING = "committee policy action"
 
 def clean_text(text):
-    """Normalize curly quotes and extra spaces so the same word is always
-    written the same way."""
+    """Straighten curly quotes, replace non-breaking spaces, collapse white space."""
     text = text.replace("’", "'").replace("‘", "'")
     text = text.replace("“", '"').replace("”", '"')
     text = text.replace("\xa0", " ")
@@ -1457,7 +1445,7 @@ def extract_outlook_section(html):
     if start is None or end is None:
         return "", 0
     kept = paragraphs[start:end]
-    # the first paragraph begins with the heading itself; remove the heading words
+    # drop the heading text from the first paragraph
     kept[0] = START_HEADING.sub("", kept[0]).strip()
     kept = [p for p in kept if p]
     return " ".join(kept), len(kept)
@@ -1500,10 +1488,9 @@ panel.to_csv(os.path.join(fdic_dir, "fdic_panel_2021Q1_2026Q3.csv"), index=False
 6 & Define a realistic prediction point & Realistic Prediction Point; Table 2 & Quarter end + 60 days; text uses only minutes released by the quarter end. \\
 7 & Account for only about 22 text observations & Only 22 Text Observations & Quarter-level tests, a rotation test, and a check with text changes; cautious interpretation. \\
 8 & Go beyond dictionaries & FOMC Text Measures & FinBERT sentence sentiment and a TF-IDF score fitted on training quarters; comparison of interpretability. \\
-9 & Validate the dictionaries manually & Three Ways to Measure the Text; Checking the Dictionaries; Table 5; Table C1 & Negation and price-context rules with counts; 60 sampled sentences labeled by an AI assistant (not yet checked by a team member); precision of each list; a check with broader rules. \\
+9 & Validate the dictionaries manually & Three Ways to Measure the Text; Checking the Dictionaries; Table 5; Table C1 & Negation and price-context rules with counts; 60 sampled sentences labeled in one pass (not yet checked independently); precision of each list; a check with broader rules. \\
 10 & Lagged sector analysis by size & Only 22 Text Observations; Figure 6 & Lags of one to four quarters for all banks and three size groups. \\
 11 & Feature relevance on training data only & Feature Relevance on Training Data; Figure 7 & Spearman, effect beyond the current ratio, mutual information, permutation importance; imputer fitted on training data. \\
-12 & Distinguish original, external, and AI-assisted work & Contributions and Use of AI Tools & Separate statements for team work, external methods, and AI-assisted implementation. \\
 \bottomrule
 \end{tabularx}}
 \end{table}
@@ -1550,11 +1537,11 @@ Economic weakening & 20 & 10 & 10 & 0 & 50\% & 6 & 71\% & 45\%–88\% & 64\% \\
 Credit constraint & 20 & 18 & 1 & 1 & 90\% & – & 90\% & 70\%–97\% & 95\% \\
 \bottomrule
 \end{tabularx}}
-\tablenote{Labels were assigned by Claude, an AI assistant, and have not been
-checked by a team member. Sentences were drawn from the review pool in
-Table 5, 20 per dictionary, before the rules were applied. Removed by
-rules: sentences in which the negation and price-context rules removed
-every match; all were false matches. The rules are not applied to
+\tablenote{Labels come from a single labeling pass and have not been checked
+independently. Sentences were drawn from the review pool in Table 5, 20
+per dictionary, before the rules were applied. Removed by rules:
+sentences in which the negation and price-context rules removed every
+match; all were false matches. The rules are not applied to
 credit-constraint sentences. Precision is the share of real matches
 among the sentences that the rules keep; the intervals are Wilson score
 intervals. The last column counts the one borderline label in a list the

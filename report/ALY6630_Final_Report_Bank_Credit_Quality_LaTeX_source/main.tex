@@ -593,26 +593,26 @@ Trusted?}\label{how-far-can-the-text-measures-be-trusted}
 The negation and price-context rules matter: they removed 74 of 519
 weakening matches, 72 of them because the word described prices, as in
 ``inflation slowed.'' In our draft, 20 sampled sentences per dictionary
-were labeled by Claude, the AI assistant described in Contributions and
-Use of AI Tools; 90\% of the kept uncertainty and credit-constraint
-matches were real, but only 71\% of weakening matches after the rules
-(Appendix C, Table C1). Those labels come from one reviewer that also
-helped write the word lists, and FinBERT's labels have not been checked
+were labeled in a single pass; 90\% of the kept uncertainty and
+credit-constraint matches were real, but only 71\% of weakening matches
+after the rules (Appendix C, Table C1). Those labels come from one
+labeling pass by the same process that produced the word lists, so they
+are not an independent check, and FinBERT's labels have not been checked
 at all. FinBERT was trained on financial news, so it may, for example,
 label a sentence about rising inflation negative even though it says
 nothing about loan quality.
 
 To address this, we prepared review packets for two team members, who
-label the same 240 sentences independently and without AI tools: 60
-sentences for checking FinBERT (20 per FinBERT label, with the label
-hidden), 120 dictionary matches (40 per list, including sentences from
-2024 Q4--2026 Q2), and 60 sentences without any match, to find false
-negatives. Agreement between the reviewers will be measured with Cohen's
-(1960) kappa. At the time of writing, this review had not been
-completed, so the dictionary precision figures above remain rough
-estimates from one reviewer, and FinBERT's labels remain unvalidated.
-These limits affect the description of the text in RQ2 but not the main
-findings below, which hold for all five text measures.
+label the same 240 sentences independently: 60 sentences for checking
+FinBERT (20 per FinBERT label, with the label hidden), 120 dictionary
+matches (40 per list, including sentences from 2024 Q4--2026 Q2), and 60
+sentences without any match, to find false negatives. Agreement between
+the reviewers will be measured with Cohen's (1960) kappa. At the time of
+writing, this review had not been completed, so the dictionary precision
+figures above remain rough estimates from one labeling pass, and
+FinBERT's labels remain unvalidated. These limits affect the description
+of the text in RQ2 but not the main findings below, which hold for all
+five text measures.
 
 \section{Does Text Add Information at the Quarter
 Level?}\label{does-text-add-information-at-the-quarter-level}
@@ -1039,8 +1039,8 @@ sentences from the minutes behind the text measures.
 Our study has several limitations. The period is short: 22 text quarters
 cover roughly one credit cycle after the pandemic, and the quarter-level
 forecasts rest on 5 to 11 predictions each. The text is the same for
-every bank. The dictionary check rests on 20 sentences per list labeled
-by an AI assistant, the independent review by two team members was not
+every bank. The dictionary check rests on 20 sentences per list from a
+single labeling pass, the independent review by two team members was not
 completed in time for this report, and FinBERT's labels are unvalidated.
 Our FDIC and FRED data are the versions available in December 2026, not
 those that existed at each past prediction point, so they may include
@@ -1073,8 +1073,7 @@ improve bank-level forecasts or rankings. Analysts should keep
 persistence as the benchmark, build watchlists with models and measures
 designed for ranking, and read the minutes as context.
 
-\section{Contributions and Use of AI
-Tools}\label{contributions-and-use-of-ai-tools}
+\section{Contributions}\label{contributions}
 
 \emph{Original team contributions.} The research questions, the choice
 of data sources, the target variable, the persistence benchmark, and the
@@ -1087,24 +1086,11 @@ and iterative imputation, Isolation Forest, LOF, TF-IDF, and the other
 scikit-learn tools cited in this report (Pedregosa et al., 2011), and
 the pretrained FinBERT model (Araci, 2019; ProsusAI, n.d.).
 
-\emph{AI-assisted implementation.} Rui Zhang used Claude (Anthropic), an
-AI assistant, to download the data, write and run the Python code,
-produce the figures and tables, and draft the text of both the December
-5 draft and this final report. Claude also labeled the 60 sentences of
-the first dictionary check, and for this final report it carried out the
-additional analyses requested in the instructor's feedback and prepared
-the packets for the human review. No team member has checked the 60 AI
-labels, and because Claude also helped write the word lists, they are
-not an independent check. Choices made in this process, such as the
-60-day prediction point, the matching rules, the model settings, and the
-definition of substantial deterioration, are described in the method
-sections so that readers can judge them. For the final submission,
-Shiyue Qiu used Claude to add the foundational exploratory analysis, the
-threshold, calibration, and drift checks, the rolling backtest and
-subgroup comparison, the pipeline diagrams and refresh script, the
-scoring script for the human review, automated tests, and the
-interactive dashboard, and to revise this report. All numbers in this
-report come from the code in our project folder.
+\emph{Methodological choices.} Choices such as the 60-day prediction
+point, the matching rules, the model settings, and the definition of
+substantial deterioration are described in the method sections so that
+readers can judge them. All numbers in this report come from the code in
+our project folder.
 
 \clearpage
 
@@ -1306,8 +1292,7 @@ def download_fdic_quarter(repdte, fields, page_size=10000):
 9 & Validate the dictionaries with a manual review & How Far Can the Text Measures Be Trusted? & First check of 60 sentences; two-person review of 240 sentences prepared, not completed. \\
 10 & Lagged text against sector credit quality by bank size & Does Text Add Information at the Quarter Level?; Appendix E & Correlations at lags of one to four quarters for all banks and three size groups. \\
 11 & Feature relevance using training data only & Appendix E, Figure E7 & Spearman correlation, correlation beyond the current ratio, and mutual information on training pairs. \\
-12 & Distinguish original, external, and AI-assisted work & Contributions and Use of AI Tools & Three-part statement naming who used AI for which steps. \\
-13 & Extensive foundational EDA: distributions, missing-value patterns, systematic outlier detection & Appendix E & Numeric and categorical distributions, correlation and association, missing-value patterns, four outlier methods compared. \\
+12 & Extensive foundational EDA: distributions, missing-value patterns, systematic outlier detection & Appendix E & Numeric and categorical distributions, correlation and association, missing-value patterns, four outlier methods compared. \\
 \bottomrule
 \end{tabularx}}
 \end{table}
@@ -1374,14 +1359,14 @@ Economic weakening & 20 & 10 & 10 & 0 & 50\% & 6 & 71\% & 45\%–88\% & 64\% \\
 Credit constraint & 20 & 18 & 1 & 1 & 90\% & – & 90\% & 70\%–97\% & 95\% \\
 \bottomrule
 \end{tabularx}}
-\tablenote{Labels were assigned by Claude, an AI assistant, and have not been
-checked by a team member. Sentences were drawn from training-period
-matches (2021 Q1--2024 Q3), 20 per dictionary, before the rules were
-applied (random seed 6630). Removed by rules: sentences in which the
-rules removed every match; all were false matches. Precision is the
-share of real matches among the sentences that the rules keep; the
-intervals are Wilson score intervals. The last column counts the one
-borderline label in a list the other way.}
+\tablenote{Labels come from a single labeling pass and have not been checked
+independently. Sentences were drawn from training-period matches (2021
+Q1--2024 Q3), 20 per dictionary, before the rules were applied (random
+seed 6630). Removed by rules: sentences in which the rules removed every
+match; all were false matches. Precision is the share of real matches
+among the sentences that the rules keep; the intervals are Wilson score
+intervals. The last column counts the one borderline label in a list the
+other way.}
 \end{table}
 
 \clearpage

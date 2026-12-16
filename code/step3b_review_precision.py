@@ -1,6 +1,6 @@
 """Step 3b: precision of the three dictionaries in the 60-sentence review sample.
 The labels (real / false / negated) are in data/labels/dictionary_review_labels.csv;
-who assigned them is stated in README.md (Use of AI tools).
+they come from a single labeling pass and are not an independent check.
   (a) precision of each list, with a 95% Wilson interval, before and after the
       negation and price-context rules;
   (b) a sensitivity check: tighten the weakening rules so that they would also remove

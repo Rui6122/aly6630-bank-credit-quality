@@ -1,7 +1,7 @@
 """Step 3d: score the human review of the text measures (instructor feedback, points 6-7 on
 the draft and point 9 on the November report).
 Two team members label the same 240 sentences independently in
-review_packets/review_packet_reviewer_A.xlsx and ..._B.xlsx (no AI tools). This script
+review_packets/review_packet_reviewer_A.xlsx and ..._B.xlsx. This script
 reads both packets and the answer key (data/labels/human_review_key.csv) and reports:
   - agreement between the two reviewers (Cohen's kappa) for each sheet;
   - FinBERT accuracy against each reviewer and against the sentences both agree on;

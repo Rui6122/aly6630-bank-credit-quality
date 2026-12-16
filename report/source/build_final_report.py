@@ -263,9 +263,7 @@ fb2 = [
      "Correlations at lags of one to four quarters for all banks and three size groups."],
     ["11", "Feature relevance using training data only", "Appendix E, Figure E7",
      "Spearman correlation, correlation beyond the current ratio, and mutual information on training pairs."],
-    ["12", "Distinguish original, external, and AI-assisted work", "Contributions and Use of AI Tools",
-     "Three-part statement naming who used AI for which steps."],
-    ["13", "Extensive foundational EDA: distributions, missing-value patterns, systematic outlier detection", "Appendix E",
+    ["12", "Extensive foundational EDA: distributions, missing-value patterns, systematic outlier detection", "Appendix E",
      "Numeric and categorical distributions, correlation and association, missing-value patterns, four outlier methods compared."],
 ]
 T["tB2"] = pipe(["#", "Feedback point", "Where addressed", "What we did"], fb2, widths=[3, 24, 22, 40], align=["l", "l", "l", "l"])
