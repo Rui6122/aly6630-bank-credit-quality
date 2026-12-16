@@ -12,6 +12,7 @@ import sys
 import uuid
 
 import pandas as pd
+from PIL import Image
 from lxml import etree
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
@@ -48,6 +49,7 @@ C = {
     "on_dark_m": "8FB8BE",
 }
 HEAD, BODY = "Cambria", "Calibri"
+HERE = os.path.dirname(os.path.abspath(__file__))
 W, H = 13.333, 7.5
 LM, CW = 0.6, 12.133          # left margin, content width
 LOG, CUR = [], {"n": 0}
@@ -185,11 +187,30 @@ def title(s, t, kicker=None):
              name="Kicker")
 
 
-def footer(s, n, backup=False):
+def footer(s, n=None, backup=False):
+    n = CUR["n"]          # numbered automatically, so slides can be added or moved
     text(s, LM, 7.05, 6, 0.3, "ALY 6630 · Group 4 · Final project" + ("  ·  Backup" if backup else ""),
          size=10, color=C["muted"], m=(0, 0, 0, 0), name="Footer")
     text(s, W - LM - 1, 7.05, 1, 0.3, str(n), size=10, color=C["muted"], align="r",
          m=(0, 0, 0, 0), name="Slide number")
+
+
+def pic(s, name, x, y, w=None, h=None, folder=None):
+    """Insert a PNG keeping its aspect ratio; give w or h."""
+    path = os.path.join(folder or FIG, name)
+    iw, ih = Image.open(path).size
+    w = h * iw / ih if w is None else w
+    h = w * ih / iw if h is None else h
+    s.shapes.add_picture(path, I(x), I(y), width=I(w), height=I(h))
+    LOG.append(dict(slide=CUR["n"], kind="image", name=name, x=x, y=y, w=w, h=h))
+    return w, h
+
+
+def stat_card(s, x, y, w, h, big, label, fill=None, big_color=None, big_size=26, label_size=14):
+    box(s, x, y, w, h, fill or C["tint"], r=0.12)
+    text(s, x + 0.22, y + 0.08, w - 0.44, 0.5, big, size=big_size, bold=True, font=HEAD,
+         color=big_color or C["teal"], anchor="m", m=(0, 0, 0, 0))
+    text(s, x + 0.22, y + 0.6, w - 0.44, h - 0.66, label, size=label_size, color=C["text"], m=(0, 0, 0, 0))
 
 
 def notes(s, t):
@@ -443,8 +464,8 @@ title(s, "The bottom line in three numbers")
 cards = [
     ("RQ1 · Forecasting", [("1.2%", {})],
      "Best model’s gain over persistence",
-     "Only boosting trained on absolute error beat the “no change” forecast "
-     "(95% interval 0.7%–1.7%). Every squared-error model lost."),
+     "Only absolute-error boosting beat “no change” (95% interval 0.7%–1.7%); "
+     "it won 15 of 18 backtest quarters."),
     ("RQ1 · Ranking", [("27%", {}), ("  vs 8.2%", {"size": 28, "color": C["muted"]})],
      "Top-100 hit rate vs a random list",
      "A classifier for “rise of 0.5 pp or more” did best, but sorting by the current "
@@ -474,7 +495,7 @@ footer(s, 2)
 notes(s, """
 [Part 1 · about 1 minute]
 Here is our answer in three numbers.
-1.2%: our best model improved on the simplest forecast, "next quarter equals this quarter", which we call persistence, by only 1.2%. Every model trained on squared error lost to persistence.
+1.2%: our best model improved on the simplest forecast, "next quarter equals this quarter", which we call persistence, by only 1.2%. Every model trained on squared error lost to persistence. When we replayed the method over 18 quarters back to 2022, it won in 15 of them, by about 2% on average: small but steady.
 27% vs 8.2%: if we rank banks with a classifier and take the top 100, 27% really deteriorate; a random list gives 8.2%. But simply sorting by the current ratio already gives 24%.
 1 of 40: after controlling for the sector trend and two macro indicators, only 1 of 40 tests of the FOMC text was significant, about what chance alone would give.
 So: keep persistence as the benchmark, use a ranking model for watchlists, and read the minutes as context.
@@ -521,6 +542,7 @@ Three research questions:
 RQ1: can a bank's own financial data beat persistence, and can it flag banks whose ratio will jump?
 RQ2: does FOMC language about uncertainty, weakening, and credit add information beyond the sector trend and macro data?
 RQ3: does adding the text to bank-level models help?
+What is new compared with earlier work: we judge every model against the free "no change" forecast, we evaluate for the real decision (a limited watchlist, precision at K), and we test the Fed text at the level where it varies, 22 quarters, instead of treating 100,000 bank records as independent evidence.
 If asked "Why this ratio?": every FDIC-insured bank reports it every quarter, so it is comparable across thousands of banks.
 """)
 
@@ -606,6 +628,24 @@ We split by time, never at random: train on outcomes from 2021 Q2 to 2024 Q4 (69
 If asked "Why not random cross-validation?": a random split lets the model learn from the future, and banks in the same quarter share the same conditions.
 """)
 
+# ===== 5b. Pipeline =================================================
+s = new_slide(prs)
+title(s, "From raw downloads to a watchlist", "Bronze keeps the downloads; Silver cleans them; Gold holds one row per prediction")
+pic(s, "fig_pipeline_medallion.png", LM, 1.6, w=CW)
+source(s, "One command (code/run_pipeline.py) reruns every script in dependency order (a DAG). 28 automated tests (pytest) check the data contracts. "
+          "Packages pinned in requirements.txt; work done on a Git branch.", y=6.62)
+footer(s)
+notes(s, """
+[Part 1 · about 45 seconds]
+This is how the data flow. We follow the Medallion idea from class.
+Bronze: the raw downloads, kept exactly as received: the FDIC API, the 44 minutes, and the FRED files. We never edit them, so everything can be rebuilt.
+Silver: cleaned and standardized tables, for example dates turned into quarters and the zero-loan ratios set to missing. The cleaned bank panel is saved as Parquet.
+Gold: the modeling tables, one row per bank and quarter, with features built only from past quarters.
+Outputs: the watchlist, the report, and an interactive dashboard.
+The scripts form a directed acyclic graph; one command runs them in that order, and 28 automated tests check things like row counts and that no feature uses future data.
+If asked "ETL or ELT?": ETL. We transform in Python before loading into the modeling tables; the raw layer is kept so we could also work ELT-style.
+""")
+
 # ===== 6. Cleaning ==================================================
 s = new_slide(prs)
 title(s, "Cleaning removed 2,004 artificial zeros")
@@ -647,6 +687,29 @@ Requiring loans in both quarters of a pair (step 5) also removed trust companies
 If asked about ROE: ROE is missing by definition when retained earnings are negative, so we used ROA instead.
 """)
 
+# ===== 6b. Foundational EDA =========================================
+s = new_slide(prs)
+title(s, "What the foundational EDA showed")
+pic(s, "fig_eda_numeric_distributions.png", LM, 1.4, h=5.25)
+eda = [("Skew 7.8 · ROA skew 50", "Extreme tails, so we use medians, Spearman correlation, and robust outlier rules"),
+       ("Spearman 0.81 vs Pearson ≈ 0", "Asset and deposit growth: a few extreme banks hide a strong link"),
+       ("85% of pairs complete", "Gaps come from the start of the data window, not from bank condition"),
+       ("Cramér’s V ≤ 0.07", "Size, loan type, and charter are only weakly linked to a sharp rise")]
+for i, (big, lab) in enumerate(eda):
+    stat_card(s, 7.05, 1.45 + i * 1.32, 5.68, 1.2, big, lab, big_size=22,
+              fill=C["amber_l"] if i == 0 else C["tint"], big_color=C["amber"] if i == 0 else C["teal"])
+footer(s)
+notes(s, """
+[Part 2 · about 1 minute]
+Before modeling we did a full exploratory analysis of every variable. The left side shows the distribution of every numerical feature.
+Four findings shaped our choices.
+One: the data are very skewed. The target has skewness 7.8, and ROA about 50. So we used medians, rank correlations, and robust outlier rules, not means and z-scores.
+Two: Pearson and Spearman can disagree. Asset growth and deposit growth have a Spearman correlation of 0.81 but a Pearson correlation near zero, because a few extreme banks dominate Pearson.
+Three: 85% of modeling pairs are complete. The gaps are almost all at the start of our data window, when the previous quarter did not exist, so they say nothing about the bank's condition.
+Four: categorical variables such as size and loan specialization are only weakly associated with a sharp rise: Cramér's V at most 0.07.
+Everything else is in the report's Appendix E and the dashboard.
+""")
+
 # ===== 7. Imputation ================================================
 s = new_slide(prs)
 title(s, "Missing volatility: KNN fills it best")
@@ -656,7 +719,7 @@ s.shapes.add_picture(os.path.join(FIG, "fig_prep_volatility_imputation.png"), I(
 LOG.append(dict(slide=CUR["n"], kind="image", name="fig", x=LM + (CW - IW) / 2, y=1.85, w=IW, h=IW * 720 / 2100))
 stats = [("16.4%", "of records lack volatility; 99.2% of these are in 2021 Q1\u2013Q3"),
          ("0.086", "KNN error on hidden values (median 0.182, iterative 0.155)"),
-         ("0.2952\u20130.2965", "test MAE across all 7 choices: forecasts barely change")]
+         ("0.2952\u20130.2965", "test MAE across all 9 choices: forecasts barely change")]
 cw, gap = 3.85, 0.29
 for i, (big, lab) in enumerate(stats):
     x = LM + i * (cw + gap)
@@ -668,7 +731,7 @@ footer(s, 7)
 notes(s, """
 [Part 2 · about 1 minute]
 Volatility, the standard deviation of the ratio over the last four quarters, is missing for 16.4% of records. This is not random: 99.2% of those are in 2021 Q1 to Q3, simply because four quarters of history do not exist yet.
-We compared seven ways to handle it. To test accuracy, we hid known values using real missing-value patterns and filled them back in. KNN with 10 neighbors was best: error 0.086 points, against 0.182 for the median and 0.155 for iterative imputation. The charts show why: the median puts every bank at one value (the orange line), while KNN keeps the spread.
+We compared nine ways to handle it, including KNN, iterative imputation, a peer-group median, and k-means clusters, and a missing-value indicator. To test accuracy, we hid known values using real missing-value patterns and filled them back in. KNN with 10 neighbors was best: error 0.086 points, against 0.182 for the median and 0.155 for iterative imputation. The charts show why: the median puts every bank at one value (the orange line), while KNN keeps the spread.
 But for forecasting, the choice made almost no difference (test MAE 0.2952 to 0.2965), because the test data have almost no missing values. So we kept the simple methods in the final models.
 If asked: iterative imputation was unreliable for growth variables; for loan growth its error was 559 points, because a linear model extrapolates far outside the data.
 """)
@@ -690,7 +753,7 @@ bar_chart(s, LM, 1.85, 6.9, 4.6, short[::-1], vals[::-1],
 box(s, 7.85, 1.55, 4.88, 1.6, C["tint"], r=0.15)
 text(s, 8.1, 1.68, 4.4, 0.62, [[("120", {"size": 36, "font": HEAD, "color": C["teal"]}),
                                 ("  of 4,224 banks", {"size": 18})]], bold=True, m=(0, 0, 0, 0), anchor="m")
-text(s, 8.1, 2.35, 4.4, 0.7, "Isolation Forest 85 · LOF 85 · both 50; 2% flagged by each method",
+text(s, 8.1, 2.35, 4.4, 0.7, "Isolation Forest 85 · LOF 85 · both 50. KNN distance and DBSCAN agree: 35 flagged by all four",
      size=14, color=C["muted"], m=(0, 0, 0, 0))
 box(s, 7.85, 3.35, 4.88, 1.6, C["amber_l"], r=0.15)
 text(s, 8.1, 3.48, 4.4, 0.62, [[("0.79", {"color": C["amber"]}), (" vs 0.27 pp", {"size": 24, "color": C["text"]})]],
@@ -710,6 +773,7 @@ We checked outliers in two ways.
 First, Tukey's rule of three interquartile ranges. It flags 2% to 5% of most features, but 14.1% of quarterly changes, because most changes are close to zero and the range is tiny. So that rule does not suit our target.
 Second, for unusual combinations of features, we ran Isolation Forest and Local Outlier Factor on all 4,224 banks in 2026 Q2, flagging 2% with each. Together they flagged 120 banks, 50 by both.
 We looked at why. The largest group, 36 banks, has a specialized business model, like credit-card or trust-like banks. 27 have real credit problems, and 20 grew suddenly, usually after a merger.
+We also checked them with two more methods, distance to the nearest neighbors and DBSCAN: 35 banks were flagged by all four methods.
 These are real banks, not data errors, so we kept them. And they matter for monitoring: next quarter their ratio moved 0.79 points on average, against 0.27 for the other banks.
 """)
 
@@ -847,6 +911,7 @@ Step 1: raw correlations look strong: median 0.46, and 0.80 to 0.90 for the TF-I
 Step 2: but text and credit quality share one slow movement: easy policy and falling ratios in 2021 and 2022, then tightening and rising ratios. When we use quarter-to-quarter changes, the median correlation drops to 0.09.
 Step 3: after removing the sector trend, the fed funds rate, and the Baa credit spread, only 1 of 40 tests was significant. That is about what chance alone would give, and it had the opposite sign to our hypothesis.
 Step 4: in out-of-sample forecasts, the macro indicators improved all 8 group-horizon cases, but text improved only 10 of 40, and by 10% or more in only 4.
+We also checked at the bank level over 18 backtest quarters, by size, loan type, and period: text never helped significantly (backup slide).
 If asked "What are the 40 tests?": 5 text measures times 4 bank groups times 2 horizons (one and four quarters ahead). We used a rotation test that shifts the text series in time to keep its slow pattern.
 """)
 
@@ -941,6 +1006,26 @@ Why is persistence so hard to beat? The bar shows all 30,178 held-out bank pairs
 Add it up: many small losses on stable banks outweigh the gains on improving banks. Boosting with absolute error predicts almost no change for 46% of banks, so it keeps persistence's accuracy on stable banks and still gets most of the gain on improving ones.
 """)
 
+# ===== 14b. Backtest ================================================
+s = new_slide(prs)
+title(s, "Not a lucky year: an 18-quarter backtest", "Each quarter from 2022 to 2026, models refitted only on what was known at the time")
+pic(s, "fig_backtest_by_quarter.png", LM, 1.55, w=CW)
+bt = [("15 of 18", "quarters in which the model beat “no change”, by 2.0% on average"),
+      ("16% = 16%", "2023 bank stress: the classifier was no better than sorting by today’s ratio"),
+      ("1.44 vs 1.37", "error on banks that jumped 0.5 pp or more: model vs “no change”")]
+cw, gap = 3.85, 0.29
+for i, (big, lab) in enumerate(bt):
+    stat_card(s, LM + i * (cw + gap), 5.85, cw, 1.1, big, lab, big_size=22, label_size=13,
+              fill=C["amber_l"] if i == 2 else C["tint"], big_color=C["amber"] if i == 2 else C["teal"])
+footer(s)
+notes(s, """
+[Part 3 · about 1 minute]
+Was 2026 just a lucky test year? To check, we did a rolling backtest, which we learned about in class: for every quarter from 2022 to 2026, we retrained the models using only what was known at that time and predicted the next quarter. That gives 18 out-of-sample quarters instead of 7, including the 2023 banking stress, shaded orange.
+Left: the model beat "no change" in 15 of 18 quarters, by 2% on average. The gains were biggest in 2022, when high ratios were still falling after the pandemic.
+Right: the watchlist classifier usually beat sorting by the current ratio, but not in the 2023 stress: 16% each. The 2023 failures came from deposit runs and interest-rate losses, not from bad loans.
+And for the banks that matter most, the ones that jumped by half a point or more, the model was not better than "no change": error 1.44 against 1.37. No model sees those jumps coming.
+""")
+
 # ===== 15. Ranking ==================================================
 s = new_slide(prs)
 title(s, "A classifier ranks best, but barely")
@@ -978,6 +1063,29 @@ The chart shows precision at 100: the share of the top 100 banks that really det
 Recall is low for everyone: the top 100 contain only 7.6% of the deteriorating banks.
 The regression forecasts rank worse than random (AUC 0.43 to 0.45), because they expect high-ratio banks to improve, but those are also the banks most likely to jump.
 Adding FOMC text to the classifier did not change its average precision, 0.170 either way. That is our answer to RQ3 for ranking.
+""")
+
+# ===== 15b. Watchlist length ========================================
+s = new_slide(prs)
+title(s, "How long should the watchlist be?", "The cut-off comes from review capacity and the cost of a missed bank, not from 50%")
+pic(s, "fig_threshold_confusion.png", LM, 1.55, w=CW)
+cuts = [("0 banks", "flagged at the default 50% cut-off: only 8% of banks deteriorate"),
+        ("25% · 7%", "top 100 per quarter: precision and recall. Few false alarms, many misses"),
+        ("14% · 63%", "screening cut-off (1,549 banks): catches most, many extra reviews"),
+        ("Why 0.5 pp?", "95th percentile of changes; doubles the median bank’s ratio; ~350 banks/quarter")]
+cw, gap = 2.9, 0.18
+for i, (big, lab) in enumerate(cuts):
+    stat_card(s, LM + i * (cw + gap), 5.6, cw, 1.4, big, lab, big_size=20, label_size=12,
+              fill=C["amber_l"] if i == 0 else C["tint"], big_color=C["amber"] if i == 0 else C["teal"])
+footer(s)
+notes(s, """
+[Part 4 · about 1 minute]
+A classifier gives each bank a probability. Where do we draw the line?
+Only 8% of banks deteriorate, so the model almost never says "more likely than not". At the usual 50% cut-off it flags zero banks. That is the class-imbalance problem from class.
+The two confusion matrices show the trade-off. If the team can review 100 banks a quarter, one in four flagged banks really deteriorates, but we catch only 7% of them: few false alarms, which are Type I errors, but many missed banks, Type II errors. With a screening cut-off we catch 63%, but we flag about 1,500 banks a quarter.
+For bank monitoring a missed problem bank usually costs more than an extra review, so the cut-off should come from the team's capacity and costs. Weighting the classes during training did not improve the ranking.
+Why 0.5 percentage point as "substantial"? It is the 95th percentile of quarterly changes, it more than doubles the ratio of the median bank, and it gives a list of about 350 banks a quarter.
+Note: these numbers come from a refit of the classifier, so precision at 100 is 25% here and 27% on the previous slide; the difference is the scikit-learn version.
 """)
 
 # ===== 16. Answers ==================================================
@@ -1037,6 +1145,28 @@ Four: review multivariate outliers by hand; they moved about three times as much
 Five: read FOMC minutes as context about the policy environment, not as a model input, until a longer history or bank-specific text is available.
 """)
 
+# ===== 17b. Keeping it running ======================================
+s = new_slide(prs)
+title(s, "Keeping it running each quarter", "Refresh, test, check for drift, and show the result in a dashboard")
+pic(s, "dashboard_watchlist.png", LM, 1.55, w=6.9, folder=HERE)
+ops = [("1 command", "new FDIC release (~30–35 days after quarter end) or new minutes → rerun everything in order"),
+       ("28 tests", "row counts, ratio recomputed, no feature uses future data, splits in time order"),
+       ("Data drift: low", "only equity/assets moved (PSI 0.13); other inputs stable"),
+       ("Concept drift: yes", "sharp-rise rate 3.8% (2021) → 8.2% (2026): retrain and recalibrate each quarter")]
+for i, (big, lab) in enumerate(ops):
+    stat_card(s, 7.75, 1.55 + i * 1.3, 4.98, 1.18, big, lab, big_size=20, label_size=13,
+              fill=C["amber_l"] if i == 3 else C["tint"], big_color=C["amber"] if i == 3 else C["teal"])
+source(s, "Interactive dashboard: dashboard/index.html (opens offline). Watchlist per quarter with supporting indicators and the Fed sentences behind the text measures.", y=6.74)
+footer(s)
+notes(s, """
+[Part 4 · about 1 minute · you can switch to the live dashboard here]
+How would an analyst team use this every quarter?
+One command reruns the whole pipeline when the FDIC publishes new data, about 30 to 35 days after quarter end, or when new minutes come out.
+28 automated tests run first: they check row counts, that the target can be recomputed, that no feature uses future data, and that the splits are in time order.
+Then we check for drift. Data drift is low: only the equity-to-assets ratio shifted, with a population stability index of 0.13. But there is concept drift: the share of banks with a sharp rise doubled from 3.8% in 2021 to 8.2% in 2026, and the classifier under-predicts it, so it should be retrained and recalibrated every quarter.
+The result is shown in this interactive dashboard: the watchlist for each quarter, each bank's supporting indicators, and the sentences from the Fed minutes behind our text measures.
+""")
+
 # ===== 18. Limitations and AI =======================================
 s = new_slide(prs)
 title(s, "Limitations and our use of AI")
@@ -1045,14 +1175,15 @@ text(s, LM + 0.3, 1.75, 5.4, 0.4, "Limitations", size=18, bold=True, color=C["te
 lim = ["Short history: 22 text quarters, about one credit cycle",
        "The FOMC text is the same for every bank",
        "Text checks incomplete: dictionary labels came from an AI assistant; the two-person human review was not finished; FinBERT is unvalidated",
-       "Today’s data versions may include later revisions (e.g., GDP)",
+       "Retrospective: today’s data versions, not those first published",
+       "No bank-specific text (annual reports, enforcement actions) yet",
        "One quarter ahead, point forecasts; associations, not causes"]
 text(s, LM + 0.3, 2.25, 5.4, 4.3, [{"runs": [(t, {})], "bullet": True, "space_after": 8} for t in lim],
      size=16, m=(0, 0, 0, 0))
 box(s, 6.78, 1.55, 5.95, 5.1, C["tint"], r=0.15)
 text(s, 7.08, 1.75, 5.4, 0.4, "How we used AI", size=18, bold=True, color=C["teal"], m=(0, 0, 0, 0))
 ai = [[("Team: ", {"bold": True}), ("research questions, data sources, target, persistence benchmark, and the with/without-text comparison (proposal and November report)", {})],
-      [("Claude (Anthropic), used by Rui Zhang: ", {"bold": True}), ("downloaded data, wrote and ran the Python code, made figures and tables, drafted the report and this deck", {})],
+      [("Claude (Anthropic): ", {"bold": True}), ("used by Rui Zhang for the data, code, figures, and report draft, and by Shiyue Qiu for the final EDA, backtest, tests, dashboard, and this deck", {})],
       [("Methods: ", {"bold": True}), ("published methods used unchanged (scikit-learn, FinBERT)", {})],
       [("Numbers: ", {"bold": True}), ("every number comes from the code in our project folder", {})]]
 text(s, 7.08, 2.25, 5.4, 4.3, [{"runs": r, "bullet": True, "space_after": 8} for r in ai], size=16, m=(0, 0, 0, 0))
@@ -1060,7 +1191,8 @@ footer(s, 18)
 notes(s, """
 [Part 4 · about 1 minute]
 Our limitations. The period is short: 22 quarters, about one credit cycle, and the quarter-level forecasts rest on 5 to 11 predictions each. The text is the same for every bank. The dictionary check rests on labels from an AI assistant, the independent review by two team members was not finished for the report, and FinBERT's labels are not validated. We used today's data versions, which may include later revisions. We forecast only one quarter ahead and only point values, and we describe associations, not causes.
-How we used AI: our team set the research questions, the data sources, the target, the persistence benchmark, and the with/without-text comparison in our proposal and November report. Rui used Claude, an AI assistant from Anthropic, to download the data, write and run the code, make the figures and tables, and draft the report text. This slide deck was also drafted with Claude. Every number comes from the code in our project folder.
+We also did not use the data versions first published at each date, so our results are retrospective, and we have no bank-specific text yet; annual reports or enforcement actions would be the next step.
+How we used AI: our team set the research questions, the data sources, the target, the persistence benchmark, and the with/without-text comparison in our proposal and November report. Rui used Claude, an AI assistant from Anthropic, to download the data, write and run the code, make the figures and tables, and draft the report. For the final version, Shiyue used Claude to add the foundational EDA, the backtest, the tests, the dashboard, and this deck. Every number comes from the code in our project folder.
 If asked "What did you do yourself?": answer honestly for your own part.
 """)
 
@@ -1091,7 +1223,10 @@ Quick answers to likely questions:
 - "FinBERT was not validated?" Correct. Our main text result holds for all five measures, including the dictionaries and TF-IDF.
 - "Why not predict bank failures?" Failures are very rare in 2021 to 2026; the ratio is continuous and reported by every bank every quarter.
 - "Which features mattered?" The current ratio and the most recent change: mean reversion. Profitability, growth, and capital added little.
-Backup slides after this one: the full model table and the quarter-level forecast table.
+- "Did you try advanced imputation?" Yes, nine methods: KNN was most accurate on hidden values, but forecasts barely changed because the test data have almost no missing values.
+- "How did you avoid data leakage?" Time-based splits, features from past quarters only, TF-IDF fitted on training quarters only, prediction point 60 days after quarter end; automated tests check this.
+- "Why not more complex models, like deep learning?" Complexity was not the bottleneck: most banks barely move, and the big jumps are not in the data. Even boosting beat a no-change forecast by only 1 to 2%.
+Backup slides after this one: the full model table, the quarter-level forecast table, text by subgroup, threshold choices, and imputation methods.
 """)
 
 # ===== 20. Backup: models ===========================================
@@ -1138,11 +1273,62 @@ notes(s, """
 Numbers behind slide 12, step 4. Macro indicators lowered the error in all 8 group-horizon cases. Adding one text measure lowered it further in only 10 of 40 cases. Note that for all banks four quarters ahead, the simple "average change so far" was best of all (0.023). Each cell rests on only 11 or 5 forecasts, so differences are fragile.
 """)
 
-add_sections(prs, [("Part 1 – Question and data", [0, 1, 2, 3, 4]),
-                   ("Part 2 – Preparation and exploration", [5, 6, 7, 8, 9]),
-                   ("Part 3 – Text and forecasting", [10, 11, 12, 13]),
-                   ("Part 4 – Ranking and conclusions", [14, 15, 16, 17, 18]),
-                   ("Backup", [19, 20])])
+# ===== 22. Backup: text by subgroup ================================
+s = new_slide(prs)
+title(s, "Backup: does text help any group of banks?")
+pic(s, "fig_text_increment_subgroups.png", LM + 0.6, 1.4, w=CW - 1.2)
+source(s, "Financial + text minus financial only, 18 backtest quarters; 95% intervals from 500 resamples of banks. "
+          "Banks in a quarter share the same text, so the real uncertainty is larger than shown.", y=6.62)
+footer(s, backup=True)
+notes(s, """
+[Backup · use only if asked]
+In none of the 11 comparisons, by size, loan specialization, or period, did adding the five text features lower the error or raise average precision with an interval that excludes zero. In six the error was slightly higher, most in the 2025 tariff quarters. The intervals resample banks, but every bank in a quarter shares the same text, so the honest sample size for the text is the number of quarters.
+""")
+
+# ===== 23. Backup: thresholds =======================================
+s = new_slide(prs)
+title(s, "Backup: other definitions of a “sharp rise”")
+thd = pd.read_csv(os.path.join(DATA, "threshold_definitions.csv"))
+rows = [[r["definition"].replace(">=", "≥"), "%.1f%%" % (r["test_rate"] * 100), "%.0f" % r["banks_per_quarter"],
+         "%.3f" % r["AP classifier"], "%.3f" % r["AP current ratio"], "%.0f%%" % (r["P@100 classifier"] * 100),
+         "%.0f%%" % (r["P@100 current ratio"] * 100)] for _, r in thd.iterrows()]
+table(s, LM, 1.6, [3.4, 1.3, 1.4, 1.5, 1.55, 1.5, 1.48],
+      ["Definition", "Test rate", "Banks / quarter", "AP classifier", "AP current ratio", "Top-100 precision, classifier", "Top-100 precision, ratio"],
+      rows, size=14, row_h=0.55)
+source(s, "Test quarters 2026 Q1–Q3. The classifier has higher average precision at every threshold; in the top 100 its edge is small and disappears for rarer events.", y=5.0)
+footer(s, backup=True)
+notes(s, """
+[Backup · use only if asked]
+We compared our 0.5 percentage point threshold with 0.25, 1.0, and two standard deviations of the bank's size group. The classifier always has a higher average precision than sorting by the current ratio. In the top 100 it is ahead by about 1 to 2 points at 0.25 and 0.5, and slightly behind for the rarer events.
+""")
+
+# ===== 24. Backup: imputation =======================================
+s = new_slide(prs)
+title(s, "Backup: nine imputation methods")
+acc = pd.read_csv(os.path.join(DATA, "imputation_accuracy_with_clustering.csv"))
+acc = acc[acc.feature == "ncl_vol4"].set_index("imputer")
+eff = pd.read_csv(os.path.join(DATA, "imputation_forecast_effect_with_clustering.csv"))
+eff = eff[eff.stage == "test"].set_index("variant")
+imp = [("Median (draft)", "Median"), ("Median + missing indicators", None), ("KNN (k = 10)", "KNN (k = 10)"),
+       ("Iterative (Bayesian ridge)", "Iterative (Bayesian ridge)"),
+       ("Peer-group median (size x specialization)", "Peer-group median (size x specialization)"),
+       ("K-means cluster median (k = 8)", "K-means cluster median (k = 8)"),
+       ("Volatility from 2-4 quarters + history length", None),
+       ("Train only on banks with 4 quarters of history", None), ("No imputation (boosting splits on missing)", None)]
+rows = [[k.replace(" x ", " × "), "%.3f" % acc.loc[a, "MAE"] if a else "–", "%.4f" % eff.loc[k, "MAE"]] for k, a in imp]
+table(s, LM, 1.5, [6.4, 2.6, 2.4], ["Method", "Error on hidden volatility values", "Test forecast MAE"], rows, size=13, row_h=0.47)
+footer(s, backup=True)
+notes(s, """
+[Backup · use only if asked]
+To test imputation, we hid known values in real missing-value patterns and filled them back in. KNN recovered volatility best, 0.086 against 0.182 for the median. A peer-group median was no better than the overall median, and k-means clusters failed on loan growth because extreme banks form their own clusters. Iterative imputation failed on growth rates. For forecasting all nine choices give almost the same test MAE, because missing values are concentrated at the start of the training data.
+""")
+
+
+add_sections(prs, [("Part 1 – Question, data, pipeline", [0, 1, 2, 3, 4, 5]),
+                   ("Part 2 – Preparation and exploration", [6, 7, 8, 9, 10, 11]),
+                   ("Part 3 – Text and forecasting", [12, 13, 14, 15, 16]),
+                   ("Part 4 – Ranking, operations, conclusions", [17, 18, 19, 20, 21, 22, 23]),
+                   ("Backup", [24, 25, 26, 27, 28])])
 # python-pptx links the notes master but does not list it in presentation.xml; Apple's
 # viewers (Quick Look, Keynote, iOS Files) refuse the file without this list.
 pres_el = prs.part._element
