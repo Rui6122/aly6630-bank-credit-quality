@@ -1,0 +1,27 @@
+measure,x,y,value,p_value,n
+Cramer's V (chi-square),size,specialization,0.3696448957150137,0.0,69984
+Cramer's V (chi-square),size,charter_class,0.10789607515707623,0.0,69984
+Cramer's V (chi-square),size,community_bank,0.44252727533454744,0.0,69984
+Cramer's V (chi-square),size,big_worse,0.07404473452143208,1.269930307024e-82,69984
+Cramer's V (chi-square),specialization,charter_class,0.19940837639406683,0.0,69984
+Cramer's V (chi-square),specialization,community_bank,0.24846260509596668,0.0,69984
+Cramer's V (chi-square),specialization,big_worse,0.03401119026282143,7.582340225180945e-16,69984
+Cramer's V (chi-square),charter_class,community_bank,0.7129354251856869,0.0,69984
+Cramer's V (chi-square),charter_class,big_worse,0.022857032633309893,2.5972831613793216e-07,69984
+Cramer's V (chi-square),community_bank,big_worse,0.02715861106532261,2.274183128253948e-12,69984
+Kruskal-Wallis epsilon-squared,size,ncl_ratio,0.008240811808471287,2.347061682808889e-124,69984
+Kruskal-Wallis epsilon-squared,specialization,ncl_ratio,0.008703730028292018,5.065711417066855e-128,69984
+Kruskal-Wallis epsilon-squared,charter_class,ncl_ratio,0.007212084130669885,2.4787971275378534e-106,69984
+Kruskal-Wallis epsilon-squared,community_bank,ncl_ratio,0.004889767182976586,1.8193573941633279e-75,69984
+Point-biserial r,big_worse,ncl_ratio,0.10241650424663103,1.6961985007459884e-162,69984
+Point-biserial r,big_worse,ncl_change,-0.016112656532132574,3.97576487944393e-05,65024
+Point-biserial r,big_worse,ncl_vol4,0.12008207310988286,1.4175668895898444e-176,55265
+Point-biserial r,big_worse,worse_streak,0.01825204967030538,1.373565735493623e-06,69984
+Point-biserial r,big_worse,ROA,-0.0005895040190128924,0.876074399586839,69984
+Point-biserial r,big_worse,asset_growth,-0.0019692691816339154,0.615512695645841,65042
+Point-biserial r,big_worse,deposit_growth,-0.0009454298005227251,0.8094816052533347,65033
+Point-biserial r,big_worse,loan_growth,-0.0010022740794384249,0.7982805103212086,65024
+Point-biserial r,big_worse,equity_to_assets,0.026148885073095644,4.976525121297469e-12,69734
+Point-biserial r,big_worse,loans_to_assets,-0.006028018114975144,0.1107866304572834,69984
+Point-biserial r,big_worse,deposits_to_assets,-0.01924635662681694,3.544818688067761e-07,69984
+Point-biserial r,big_worse,log_assets,-0.0737483295341454,5.427149283092414e-85,69984
