@@ -38,7 +38,7 @@ FOMC text added no reliable information beyond sector trends and macroeconomic i
 | `dashboard/` | `index.html`: interactive dashboard (opens offline in any browser) and `build_dashboard.py`, which builds it |
 | `figures/` | Report figures (SVG, PDF, PNG) |
 | `notebooks/` | `final_project_walkthrough.ipynb`: imports the helper functions and walks through the steps |
-| `presentation/` | Slides for the in-class presentation (PowerPoint, with speaker notes) and the script that builds them |
+| `presentation/` | Final slides (PowerPoint, with speaker notes), the script that builds them, speaker scripts in English and Chinese, and Q&A preparation |
 | `report/` | Draft and final reports (PDF, Word, LaTeX) and the sources used to build them |
 | `review_packets/` | Sentence review sheets for two team members |
 | `tests/` | Automated tests (pytest): data contracts, helper functions, pipeline order |

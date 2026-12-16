@@ -59,8 +59,11 @@ Report Appendix B now has three tables that map **every** feedback point to the 
    We must not fill these in ourselves or with AI.
 2. **LaTeX PDF is out of date.** The LaTeX source (`report/..._LaTeX_source/main.tex`) is regenerated, but this machine has no LaTeX.
    Whoever has LaTeX (Rui?) should run `latexmk -pdf main.tex` there and replace `report/ALY6630_Final_Report_Bank_Credit_Quality_LaTeX.pdf`.
-3. **Slides were not updated.** The instructor gives extra credit for presenting from an HTML dashboard instead of slides,
-   so we suggest presenting from `dashboard/index.html`. The old deck (`presentation/`) still has the earlier numbers.
+3. **Slides are updated.** `presentation/ALY6630_Group4_Final_Presentation.pptx` now has 29 slides (24 main + 5 backup)
+   with the new numbers, the foundational EDA, the backtest, the watchlist-length slide, and the dashboard. Speaker scripts are in
+   `presentation/speech_script_EN.md` (about 25 minutes, with a "less time" plan) and `speech_script_ZH.md`; likely questions with
+   short answers are in `presentation/QA_prep.md`. The instructor gives extra credit for showing an HTML dashboard, so we can switch
+   to `dashboard/index.html` on slide 22.
 4. **Small number difference to know about:** the watchlist classifier gives 26.7% precision in the top 100 in Table 9 (original run)
    and 25.3% when refitted on this machine (a different scikit-learn version; same data and settings). The report and dashboard say
    "about one in four" in the main story and explain the difference in the notes.
