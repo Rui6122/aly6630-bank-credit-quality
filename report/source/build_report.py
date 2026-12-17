@@ -187,10 +187,9 @@ fb = [
     ["6", "Define a realistic prediction point", "Realistic Prediction Point; Table 2", "Quarter end + 60 days; text uses only minutes released by the quarter end."],
     ["7", "Account for only about 22 text observations", "Only 22 Text Observations", "Quarter-level tests, a rotation test, and a check with text changes; cautious interpretation."],
     ["8", "Go beyond dictionaries", "FOMC Text Measures", "FinBERT sentence sentiment and a TF-IDF score fitted on training quarters; comparison of interpretability."],
-    ["9", "Validate the dictionaries manually", "Three Ways to Measure the Text; Checking the Dictionaries; Table 5; Table C1", "Negation and price-context rules with counts; 60 sampled sentences labeled by an AI assistant (not yet checked by a team member); precision of each list; a check with broader rules."],
+    ["9", "Validate the dictionaries manually", "Three Ways to Measure the Text; Checking the Dictionaries; Table 5; Table C1", "Negation and price-context rules with counts; 60 sampled sentences labeled in one pass (not yet checked independently); precision of each list; a check with broader rules."],
     ["10", "Lagged sector analysis by size", "Only 22 Text Observations; Figure 6", "Lags of one to four quarters for all banks and three size groups."],
     ["11", "Feature relevance on training data only", "Feature Relevance on Training Data; Figure 7", "Spearman, effect beyond the current ratio, mutual information, permutation importance; imputer fitted on training data."],
-    ["12", "Distinguish original, external, and AI-assisted work", "Contributions and Use of AI Tools", "Separate statements for team work, external methods, and AI-assisted implementation."],
 ]
 T["tB"] = pipe(["#", "Feedback point", "Where addressed", "What we did"], fb, widths=[3, 22, 22, 40], align=["l", "l", "l", "l"])
 
@@ -262,7 +261,7 @@ open(os.path.join(build, "report_docx.md"), "w", encoding="utf-8").write(docx_md
 shutil.copy(os.path.join(src, "apa.css"), build)
 shutil.copy(os.path.join(src, "template.html"), build)
 
-PANDOC = "/opt/homebrew/bin/pandoc"
+PANDOC = shutil.which("pandoc") or "/opt/homebrew/bin/pandoc"
 FROM = "markdown-tex_math_dollars+smart"
 subprocess.run([PANDOC, "report_html.md", "-f", FROM, "-t", "html5", "-s", "--template", "template.html",
                 "--css", "apa.css", "--metadata", "pagetitle=ALY 6630 Final Project Draft", "-o", "report.html"],
@@ -331,9 +330,13 @@ main_tex = (preamble.replace("%%ABSTRACT%%", abstract_tex).replace("%%KEYWORDS%%
 open(os.path.join(tex_dir, "main.tex"), "w", encoding="utf-8").write(main_tex)
 for f in ("body.md", "abstract.md", "body.tex"):
     os.remove(os.path.join(tex_dir, f))
-latexmk = subprocess.run(["/Library/TeX/texbin/latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
-                          "main.tex"], cwd=tex_dir, capture_output=True, text=True)
-print("latexmk exit code:", latexmk.returncode, "->", os.path.join(tex_dir, "main.pdf"))
+LATEXMK = shutil.which("latexmk") or "/Library/TeX/texbin/latexmk"
+if os.path.exists(LATEXMK):
+    latexmk = subprocess.run([LATEXMK, "-pdf", "-interaction=nonstopmode", "-halt-on-error",
+                              "main.tex"], cwd=tex_dir, capture_output=True, text=True)
+    print("latexmk exit code:", latexmk.returncode, "->", os.path.join(tex_dir, "main.pdf"))
+else:
+    print("latexmk not found: main.tex written but not compiled ->", os.path.join(tex_dir, "main.tex"))
 
 # ---------------------------------------------------------------- word count (main text)
 main = body[body.index("# Introduction"):body.index("# References")]

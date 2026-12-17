@@ -1,0 +1,1338 @@
+{
+ "numeric": {
+  "ncl_ratio": {
+   "n": 100980.0,
+   "missing_pct": 1.946,
+   "median": 0.336,
+   "skewness": 7.818,
+   "zero_pct": 13.717
+  },
+  "ncl_change": {
+   "n": 95974.0,
+   "missing_pct": 6.807,
+   "median": -0.001,
+   "skewness": 4.252,
+   "zero_pct": 10.971
+  },
+  "ncl_vol4": {
+   "n": 86080.0,
+   "missing_pct": 16.414,
+   "median": 0.098,
+   "skewness": 10.199,
+   "zero_pct": 7.937
+  },
+  "worse_streak": {
+   "n": 102984.0,
+   "missing_pct": 0.0,
+   "median": 0.0,
+   "skewness": 2.466,
+   "zero_pct": 64.603
+  },
+  "ROA": {
+   "n": 102984.0,
+   "missing_pct": 0.0,
+   "median": 1.032,
+   "skewness": 49.779,
+   "zero_pct": 0.393
+  },
+  "ROE": {
+   "n": 102466.0,
+   "missing_pct": 0.503,
+   "median": 10.57,
+   "skewness": 300.68,
+   "zero_pct": 0.031
+  },
+  "NTLNLSR": {
+   "n": 102984.0,
+   "missing_pct": 0.0,
+   "median": 0.003,
+   "skewness": 69.659,
+   "zero_pct": 18.008
+  },
+  "asset_growth": {
+   "n": 97881.0,
+   "missing_pct": 4.955,
+   "median": 0.9,
+   "skewness": 234.453,
+   "zero_pct": 0.011
+  },
+  "deposit_growth": {
+   "n": 96750.0,
+   "missing_pct": 6.053,
+   "median": 0.805,
+   "skewness": 307.733,
+   "zero_pct": 0.499
+  },
+  "loan_growth": {
+   "n": 95982.0,
+   "missing_pct": 6.799,
+   "median": 1.446,
+   "skewness": 308.974,
+   "zero_pct": 0.033
+  },
+  "equity_to_assets": {
+   "n": 102610.0,
+   "missing_pct": 0.363,
+   "median": 9.844,
+   "skewness": 5.926,
+   "zero_pct": 0.0
+  },
+  "loans_to_assets": {
+   "n": 102984.0,
+   "missing_pct": 0.0,
+   "median": 64.65,
+   "skewness": -1.06,
+   "zero_pct": 1.946
+  },
+  "deposits_to_assets": {
+   "n": 102984.0,
+   "missing_pct": 0.0,
+   "median": 86.356,
+   "skewness": -4.568,
+   "zero_pct": 1.166
+  },
+  "assets_musd": {
+   "n": 102984.0,
+   "missing_pct": 0.0,
+   "median": 335.529,
+   "skewness": 33.749,
+   "zero_pct": 0.0
+  },
+  "log_assets": {
+   "n": 102984.0,
+   "missing_pct": 0.0,
+   "median": 12.723,
+   "skewness": 0.968,
+   "zero_pct": 0.0
+  }
+ },
+ "categorical": [
+  {
+   "variable": "Asset-size group",
+   "category": "$100M-$1B",
+   "records": 63909.0,
+   "banks": 3449.0,
+   "median_ratio": 0.306,
+   "zero_ratio_pct": 13.418,
+   "ratio_missing_pct": 0.796,
+   "rise_05pp_pct": 5.738,
+   "pairs": 62964.0,
+   "records_pct": 62.057
+  },
+  {
+   "variable": "Asset-size group",
+   "category": "$10B-$250B",
+   "records": 3264.0,
+   "banks": 195.0,
+   "median_ratio": 0.534,
+   "zero_ratio_pct": 1.93,
+   "ratio_missing_pct": 0.674,
+   "rise_05pp_pct": 1.559,
+   "pairs": 3207.0,
+   "records_pct": 3.169
+  },
+  {
+   "variable": "Asset-size group",
+   "category": "$1B-$10B",
+   "records": 18990.0,
+   "banks": 1139.0,
+   "median_ratio": 0.384,
+   "zero_ratio_pct": 3.649,
+   "ratio_missing_pct": 0.99,
+   "rise_05pp_pct": 3.921,
+   "pairs": 18642.0,
+   "records_pct": 18.44
+  },
+  {
+   "variable": "Asset-size group",
+   "category": "<$100M",
+   "records": 16516.0,
+   "banks": 1034.0,
+   "median_ratio": 0.306,
+   "zero_ratio_pct": 27.319,
+   "ratio_missing_pct": 7.78,
+   "rise_05pp_pct": 8.987,
+   "pairs": 15044.0,
+   "records_pct": 16.037
+  },
+  {
+   "variable": "Asset-size group",
+   "category": ">$250B",
+   "records": 305.0,
+   "banks": 18.0,
+   "median_ratio": 0.782,
+   "zero_ratio_pct": 2.623,
+   "ratio_missing_pct": 0.0,
+   "rise_05pp_pct": 1.311,
+   "pairs": 305.0,
+   "records_pct": 0.296
+  },
+  {
+   "variable": "FDIC specialization group",
+   "category": "Agricultural",
+   "records": 22499.0,
+   "banks": 1277.0,
+   "median_ratio": 0.29,
+   "zero_ratio_pct": 18.21,
+   "ratio_missing_pct": 0.0,
+   "rise_05pp_pct": 7.269,
+   "pairs": 22327.0,
+   "records_pct": 21.847
+  },
+  {
+   "variable": "FDIC specialization group",
+   "category": "All other < $1B",
+   "records": 9247.0,
+   "banks": 943.0,
+   "median_ratio": 0.427,
+   "zero_ratio_pct": 10.749,
+   "ratio_missing_pct": 0.0,
+   "rise_05pp_pct": 5.374,
+   "pairs": 9192.0,
+   "records_pct": 8.979
+  },
+  {
+   "variable": "FDIC specialization group",
+   "category": "All other > $1B",
+   "records": 1911.0,
+   "banks": 187.0,
+   "median_ratio": 0.412,
+   "zero_ratio_pct": 8.582,
+   "ratio_missing_pct": 8.791,
+   "rise_05pp_pct": 3.466,
+   "pairs": 1731.0,
+   "records_pct": 1.856
+  },
+  {
+   "variable": "FDIC specialization group",
+   "category": "Commercial lending",
+   "records": 54823.0,
+   "banks": 3153.0,
+   "median_ratio": 0.328,
+   "zero_ratio_pct": 11.541,
+   "ratio_missing_pct": 0.0,
+   "rise_05pp_pct": 5.462,
+   "pairs": 54359.0,
+   "records_pct": 53.234
+  },
+  {
+   "variable": "FDIC specialization group",
+   "category": "Consumer lending",
+   "records": 822.0,
+   "banks": 99.0,
+   "median_ratio": 0.453,
+   "zero_ratio_pct": 6.083,
+   "ratio_missing_pct": 0.0,
+   "rise_05pp_pct": 4.785,
+   "pairs": 815.0,
+   "records_pct": 0.798
+  },
+  {
+   "variable": "FDIC specialization group",
+   "category": "Credit card",
+   "records": 227.0,
+   "banks": 13.0,
+   "median_ratio": 1.694,
+   "zero_ratio_pct": 0.0,
+   "ratio_missing_pct": 0.0,
+   "rise_05pp_pct": 4.444,
+   "pairs": 225.0,
+   "records_pct": 0.22
+  },
+  {
+   "variable": "FDIC specialization group",
+   "category": "International",
+   "records": 108.0,
+   "banks": 6.0,
+   "median_ratio": 0.547,
+   "zero_ratio_pct": 7.407,
+   "ratio_missing_pct": 0.0,
+   "rise_05pp_pct": 2.778,
+   "pairs": 108.0,
+   "records_pct": 0.105
+  },
+  {
+   "variable": "FDIC specialization group",
+   "category": "Mortgage lending",
+   "records": 6786.0,
+   "banks": 475.0,
+   "median_ratio": 0.373,
+   "zero_ratio_pct": 13.101,
+   "ratio_missing_pct": 2.785,
+   "rise_05pp_pct": 3.752,
+   "pairs": 6557.0,
+   "records_pct": 6.589
+  },
+  {
+   "variable": "FDIC specialization group",
+   "category": "Other specialized < $1B",
+   "records": 6561.0,
+   "banks": 649.0,
+   "median_ratio": 0.302,
+   "zero_ratio_pct": 20.149,
+   "ratio_missing_pct": 25.103,
+   "rise_05pp_pct": 6.312,
+   "pairs": 4848.0,
+   "records_pct": 6.371
+  },
+  {
+   "variable": "Charter class",
+   "category": "N: national bank",
+   "records": 15622.0,
+   "banks": 790.0,
+   "median_ratio": 0.38,
+   "zero_ratio_pct": 12.162,
+   "ratio_missing_pct": 1.543,
+   "rise_05pp_pct": 5.09,
+   "pairs": 15284.0,
+   "records_pct": 15.169
+  },
+  {
+   "variable": "Charter class",
+   "category": "NC: noninsured trust / other",
+   "records": 1340.0,
+   "banks": 71.0,
+   "median_ratio": 0.0,
+   "zero_ratio_pct": 7.612,
+   "ratio_missing_pct": 87.09,
+   "rise_05pp_pct": 7.558,
+   "pairs": 172.0,
+   "records_pct": 1.301
+  },
+  {
+   "variable": "Charter class",
+   "category": "NM: state, non-member",
+   "records": 58642.0,
+   "banks": 2973.0,
+   "median_ratio": 0.314,
+   "zero_ratio_pct": 15.167,
+   "ratio_missing_pct": 0.368,
+   "rise_05pp_pct": 6.368,
+   "pairs": 57903.0,
+   "records_pct": 56.943
+  },
+  {
+   "variable": "Charter class",
+   "category": "OI: U.S. branch of foreign bank",
+   "records": 198.0,
+   "banks": 9.0,
+   "median_ratio": 0.0,
+   "zero_ratio_pct": 53.535,
+   "ratio_missing_pct": 0.0,
+   "rise_05pp_pct": 5.556,
+   "pairs": 198.0,
+   "records_pct": 0.192
+  },
+  {
+   "variable": "Charter class",
+   "category": "SB: federal savings bank",
+   "records": 5195.0,
+   "banks": 272.0,
+   "median_ratio": 0.427,
+   "zero_ratio_pct": 8.874,
+   "ratio_missing_pct": 6.218,
+   "rise_05pp_pct": 4.574,
+   "pairs": 4832.0,
+   "records_pct": 5.044
+  },
+  {
+   "variable": "Charter class",
+   "category": "SI: state savings bank",
+   "records": 5510.0,
+   "banks": 282.0,
+   "median_ratio": 0.407,
+   "zero_ratio_pct": 6.261,
+   "ratio_missing_pct": 0.127,
+   "rise_05pp_pct": 4.48,
+   "pairs": 5469.0,
+   "records_pct": 5.35
+  },
+  {
+   "variable": "Charter class",
+   "category": "SL: state S&L",
+   "records": 945.0,
+   "banks": 53.0,
+   "median_ratio": 0.426,
+   "zero_ratio_pct": 13.439,
+   "ratio_missing_pct": 0.0,
+   "rise_05pp_pct": 5.42,
+   "pairs": 941.0,
+   "records_pct": 0.918
+  },
+  {
+   "variable": "Charter class",
+   "category": "SM: state, Fed member",
+   "records": 15532.0,
+   "banks": 821.0,
+   "median_ratio": 0.317,
+   "zero_ratio_pct": 12.336,
+   "ratio_missing_pct": 0.322,
+   "rise_05pp_pct": 4.843,
+   "pairs": 15363.0,
+   "records_pct": 15.082
+  },
+  {
+   "variable": "Community-bank flag",
+   "category": "Community bank",
+   "records": 91755.0,
+   "banks": 4606.0,
+   "median_ratio": 0.322,
+   "zero_ratio_pct": 14.287,
+   "ratio_missing_pct": 0.085,
+   "rise_05pp_pct": 5.978,
+   "pairs": 90977.0,
+   "records_pct": 89.096
+  },
+  {
+   "variable": "Community-bank flag",
+   "category": "Not community bank",
+   "records": 9691.0,
+   "banks": 598.0,
+   "median_ratio": 0.465,
+   "zero_ratio_pct": 5.51,
+   "ratio_missing_pct": 7.832,
+   "rise_05pp_pct": 3.256,
+   "pairs": 8815.0,
+   "records_pct": 9.41
+  },
+  {
+   "variable": "Community-bank flag",
+   "category": "Not reported",
+   "records": 1538.0,
+   "banks": 80.0,
+   "median_ratio": 0.0,
+   "zero_ratio_pct": 13.524,
+   "ratio_missing_pct": 75.878,
+   "rise_05pp_pct": 6.486,
+   "pairs": 370.0,
+   "records_pct": 1.493
+  }
+ ],
+ "associations": [
+  {
+   "measure": "Cramer's V (chi-square)",
+   "x": "size",
+   "y": "specialization",
+   "value": 0.3696,
+   "p_value": 0.0,
+   "n": 69984
+  },
+  {
+   "measure": "Cramer's V (chi-square)",
+   "x": "size",
+   "y": "charter_class",
+   "value": 0.1079,
+   "p_value": 0.0,
+   "n": 69984
+  },
+  {
+   "measure": "Cramer's V (chi-square)",
+   "x": "size",
+   "y": "community_bank",
+   "value": 0.4425,
+   "p_value": 0.0,
+   "n": 69984
+  },
+  {
+   "measure": "Cramer's V (chi-square)",
+   "x": "size",
+   "y": "big_worse",
+   "value": 0.074,
+   "p_value": 0.0,
+   "n": 69984
+  },
+  {
+   "measure": "Cramer's V (chi-square)",
+   "x": "specialization",
+   "y": "charter_class",
+   "value": 0.1994,
+   "p_value": 0.0,
+   "n": 69984
+  },
+  {
+   "measure": "Cramer's V (chi-square)",
+   "x": "specialization",
+   "y": "community_bank",
+   "value": 0.2485,
+   "p_value": 0.0,
+   "n": 69984
+  },
+  {
+   "measure": "Cramer's V (chi-square)",
+   "x": "specialization",
+   "y": "big_worse",
+   "value": 0.034,
+   "p_value": 0.0,
+   "n": 69984
+  },
+  {
+   "measure": "Cramer's V (chi-square)",
+   "x": "charter_class",
+   "y": "community_bank",
+   "value": 0.7129,
+   "p_value": 0.0,
+   "n": 69984
+  },
+  {
+   "measure": "Cramer's V (chi-square)",
+   "x": "charter_class",
+   "y": "big_worse",
+   "value": 0.0229,
+   "p_value": 0.0,
+   "n": 69984
+  },
+  {
+   "measure": "Cramer's V (chi-square)",
+   "x": "community_bank",
+   "y": "big_worse",
+   "value": 0.0272,
+   "p_value": 0.0,
+   "n": 69984
+  },
+  {
+   "measure": "Kruskal-Wallis epsilon-squared",
+   "x": "size",
+   "y": "ncl_ratio",
+   "value": 0.0082,
+   "p_value": 0.0,
+   "n": 69984
+  },
+  {
+   "measure": "Kruskal-Wallis epsilon-squared",
+   "x": "specialization",
+   "y": "ncl_ratio",
+   "value": 0.0087,
+   "p_value": 0.0,
+   "n": 69984
+  },
+  {
+   "measure": "Kruskal-Wallis epsilon-squared",
+   "x": "charter_class",
+   "y": "ncl_ratio",
+   "value": 0.0072,
+   "p_value": 0.0,
+   "n": 69984
+  },
+  {
+   "measure": "Kruskal-Wallis epsilon-squared",
+   "x": "community_bank",
+   "y": "ncl_ratio",
+   "value": 0.0049,
+   "p_value": 0.0,
+   "n": 69984
+  },
+  {
+   "measure": "Point-biserial r",
+   "x": "big_worse",
+   "y": "ncl_ratio",
+   "value": 0.1024,
+   "p_value": 0.0,
+   "n": 69984
+  },
+  {
+   "measure": "Point-biserial r",
+   "x": "big_worse",
+   "y": "ncl_change",
+   "value": -0.0161,
+   "p_value": 0.0,
+   "n": 65024
+  },
+  {
+   "measure": "Point-biserial r",
+   "x": "big_worse",
+   "y": "ncl_vol4",
+   "value": 0.1201,
+   "p_value": 0.0,
+   "n": 55265
+  },
+  {
+   "measure": "Point-biserial r",
+   "x": "big_worse",
+   "y": "worse_streak",
+   "value": 0.0183,
+   "p_value": 0.0,
+   "n": 69984
+  },
+  {
+   "measure": "Point-biserial r",
+   "x": "big_worse",
+   "y": "ROA",
+   "value": -0.0006,
+   "p_value": 0.8761,
+   "n": 69984
+  },
+  {
+   "measure": "Point-biserial r",
+   "x": "big_worse",
+   "y": "asset_growth",
+   "value": -0.002,
+   "p_value": 0.6155,
+   "n": 65042
+  },
+  {
+   "measure": "Point-biserial r",
+   "x": "big_worse",
+   "y": "deposit_growth",
+   "value": -0.0009,
+   "p_value": 0.8095,
+   "n": 65033
+  },
+  {
+   "measure": "Point-biserial r",
+   "x": "big_worse",
+   "y": "loan_growth",
+   "value": -0.001,
+   "p_value": 0.7983,
+   "n": 65024
+  },
+  {
+   "measure": "Point-biserial r",
+   "x": "big_worse",
+   "y": "equity_to_assets",
+   "value": 0.0261,
+   "p_value": 0.0,
+   "n": 69734
+  },
+  {
+   "measure": "Point-biserial r",
+   "x": "big_worse",
+   "y": "loans_to_assets",
+   "value": -0.006,
+   "p_value": 0.1108,
+   "n": 69984
+  },
+  {
+   "measure": "Point-biserial r",
+   "x": "big_worse",
+   "y": "deposits_to_assets",
+   "value": -0.0192,
+   "p_value": 0.0,
+   "n": 69984
+  },
+  {
+   "measure": "Point-biserial r",
+   "x": "big_worse",
+   "y": "log_assets",
+   "value": -0.0737,
+   "p_value": 0.0,
+   "n": 69984
+  }
+ ],
+ "correlation": {
+  "largest_spearman_minus_pearson": {
+   "asset_growth | deposit_growth": 0.789,
+   "worse_streak | ncl_change": 0.519,
+   "asset_growth | loan_growth": 0.197,
+   "ncl_vol4 | ncl_change": -0.184,
+   "ncl_change | ncl_ratio": -0.175
+  },
+  "spearman_next_change": {
+   "ncl_ratio": -0.296,
+   "ncl_change": -0.07,
+   "ncl_vol4": -0.169,
+   "worse_streak": -0.103,
+   "ROA": -0.0,
+   "asset_growth": 0.011,
+   "deposit_growth": 0.004,
+   "loan_growth": 0.012,
+   "equity_to_assets": -0.006,
+   "loans_to_assets": 0.04,
+   "deposits_to_assets": -0.032,
+   "log_assets": -0.002
+  },
+  "pearson_next_change": {
+   "ncl_ratio": -0.234,
+   "ncl_change": -0.129,
+   "ncl_vol4": -0.093,
+   "worse_streak": -0.051,
+   "ROA": -0.003,
+   "asset_growth": -0.006,
+   "deposit_growth": -0.0,
+   "loan_growth": -0.0,
+   "equity_to_assets": 0.003,
+   "loans_to_assets": 0.028,
+   "deposits_to_assets": -0.012,
+   "log_assets": 0.003
+  }
+ },
+ "missing_combinations_top": {
+  "(complete)": {
+   "pairs": 85093,
+   "pct": 84.96
+  },
+  "ncl_vol4": {
+   "pairs": 9743,
+   "pct": 9.73
+  },
+  "ncl_change + ncl_vol4 + asset_growth + deposit_growth + loan_growth": {
+   "pairs": 4932,
+   "pct": 4.92
+  },
+  "equity_to_assets": {
+   "pairs": 304,
+   "pct": 0.3
+  },
+  "ncl_vol4 + equity_to_assets": {
+   "pairs": 32,
+   "pct": 0.03
+  },
+  "ncl_change + ncl_vol4 + loan_growth": {
+   "pairs": 24,
+   "pct": 0.02
+  },
+  "ncl_change + ncl_vol4 + asset_growth + deposit_growth + loan_growth + equity_to_assets": {
+   "pairs": 17,
+   "pct": 0.02
+  },
+  "deposit_growth + equity_to_assets": {
+   "pairs": 13,
+   "pct": 0.01
+  }
+ },
+ "missing_by_quarter_max": {
+  "ncl_ratio": 2.16,
+  "ROA": 0.0,
+  "ROE": 0.79,
+  "EQ": 0.39,
+  "NTLNLSR": 0.0,
+  "ncl_change": 100.0,
+  "ncl_vol4": 100.0,
+  "asset_growth": 100.0,
+  "deposit_growth": 100.0,
+  "loan_growth": 100.0,
+  "equity_to_assets": 0.39
+ },
+ "outliers_univariate": [
+  {
+   "feature": "ncl_ratio",
+   "records": 100980,
+   "skewness": 7.818,
+   "zscore_gt3_pct": 1.637,
+   "iqr_1.5_pct": 8.153,
+   "iqr_3_pct": 3.659,
+   "robust_z_gt3.5_pct": 8.798,
+   "zscore_upper_fence": 4.805,
+   "iqr3_upper_fence": 3.282,
+   "p99": 6.013
+  },
+  {
+   "feature": "ncl_change",
+   "records": 95974,
+   "skewness": 4.252,
+   "zscore_gt3_pct": 1.722,
+   "iqr_1.5_pct": 22.896,
+   "iqr_3_pct": 14.127,
+   "robust_z_gt3.5_pct": 18.304,
+   "zscore_upper_fence": 1.874,
+   "iqr3_upper_fence": 0.381,
+   "p99": 1.868
+  },
+  {
+   "feature": "ncl_vol4",
+   "records": 86080,
+   "skewness": 10.199,
+   "zscore_gt3_pct": 1.612,
+   "iqr_1.5_pct": 9.507,
+   "iqr_3_pct": 4.676,
+   "robust_z_gt3.5_pct": 11.346,
+   "zscore_upper_fence": 1.644,
+   "iqr3_upper_fence": 0.948,
+   "p99": 2.037
+  },
+  {
+   "feature": "ROA",
+   "records": 102984,
+   "skewness": 49.779,
+   "zscore_gt3_pct": 0.569,
+   "iqr_1.5_pct": 6.381,
+   "iqr_3_pct": 3.11,
+   "robust_z_gt3.5_pct": 4.404,
+   "zscore_upper_fence": 21.838,
+   "iqr3_upper_fence": 3.902,
+   "p99": 9.432
+  },
+  {
+   "feature": "asset_growth",
+   "records": 97881,
+   "skewness": 234.453,
+   "zscore_gt3_pct": 0.037,
+   "iqr_1.5_pct": 6.743,
+   "iqr_3_pct": 2.379,
+   "robust_z_gt3.5_pct": 4.162,
+   "zscore_upper_fence": 142.808,
+   "iqr3_upper_fence": 15.419,
+   "p99": 22.187
+  },
+  {
+   "feature": "deposit_growth",
+   "records": 96750,
+   "skewness": 307.733,
+   "zscore_gt3_pct": 0.003,
+   "iqr_1.5_pct": 6.351,
+   "iqr_3_pct": 2.174,
+   "robust_z_gt3.5_pct": 3.866,
+   "zscore_upper_fence": 7395.979,
+   "iqr3_upper_fence": 17.925,
+   "p99": 24.883
+  },
+  {
+   "feature": "loan_growth",
+   "records": 95982,
+   "skewness": 308.974,
+   "zscore_gt3_pct": 0.004,
+   "iqr_1.5_pct": 6.835,
+   "iqr_3_pct": 2.363,
+   "robust_z_gt3.5_pct": 4.15,
+   "zscore_upper_fence": 6238.974,
+   "iqr3_upper_fence": 16.501,
+   "p99": 23.385
+  },
+  {
+   "feature": "equity_to_assets",
+   "records": 102610,
+   "skewness": 5.926,
+   "zscore_gt3_pct": 1.952,
+   "iqr_1.5_pct": 7.684,
+   "iqr_3_pct": 3.686,
+   "robust_z_gt3.5_pct": 5.815,
+   "zscore_upper_fence": 44.438,
+   "iqr3_upper_fence": 23.312,
+   "p99": 85.24
+  },
+  {
+   "feature": "loans_to_assets",
+   "records": 102984,
+   "skewness": -1.06,
+   "zscore_gt3_pct": 2.228,
+   "iqr_1.5_pct": 3.025,
+   "iqr_3_pct": 0.0,
+   "robust_z_gt3.5_pct": 2.194,
+   "zscore_upper_fence": 117.205,
+   "iqr3_upper_fence": 145.839,
+   "p99": 89.924
+  },
+  {
+   "feature": "deposits_to_assets",
+   "records": 102984,
+   "skewness": -4.568,
+   "zscore_gt3_pct": 2.22,
+   "iqr_1.5_pct": 5.865,
+   "iqr_3_pct": 2.979,
+   "robust_z_gt3.5_pct": 4.679,
+   "zscore_upper_fence": 123.477,
+   "iqr3_upper_fence": 111.668,
+   "p99": 95.333
+  },
+  {
+   "feature": "log_assets",
+   "records": 102984,
+   "skewness": 0.968,
+   "zscore_gt3_pct": 1.293,
+   "iqr_1.5_pct": 3.481,
+   "iqr_3_pct": 0.486,
+   "robust_z_gt3.5_pct": 1.566,
+   "zscore_upper_fence": 17.546,
+   "iqr3_upper_fence": 18.984,
+   "p99": 17.838
+  }
+ ],
+ "outliers_multivariate": {
+  "banks": 4224,
+  "dbscan_eps": 4.327059509159946,
+  "dbscan_min_samples": 22,
+  "dbscan_clusters": 1,
+  "flagged_by_any": 130,
+  "flagged_by_all_four": 35,
+  "summary": [
+   {
+    "method": "Isolation Forest",
+    "banks_flagged": 85,
+    "next_abs_change_flagged": 1.021,
+    "next_abs_change_others": 0.273,
+    "specialized_share_pct": 31.765
+   },
+   {
+    "method": "LOF",
+    "banks_flagged": 85,
+    "next_abs_change_flagged": 0.608,
+    "next_abs_change_others": 0.282,
+    "specialized_share_pct": 29.412
+   },
+   {
+    "method": "KNN distance",
+    "banks_flagged": 85,
+    "next_abs_change_flagged": 0.856,
+    "next_abs_change_others": 0.277,
+    "specialized_share_pct": 32.941
+   },
+   {
+    "method": "DBSCAN",
+    "banks_flagged": 43,
+    "next_abs_change_flagged": 0.922,
+    "next_abs_change_others": 0.282,
+    "specialized_share_pct": 44.186
+   },
+   {
+    "method": "Flagged by 2+ methods",
+    "banks_flagged": 80,
+    "next_abs_change_flagged": 0.815,
+    "next_abs_change_others": 0.278,
+    "specialized_share_pct": 35.0
+   }
+  ]
+ },
+ "imputation_same_hidden_cells_as_step7": true,
+ "imputation_accuracy": [
+  {
+   "feature": "ncl_change",
+   "imputer": "Median",
+   "hidden_values": 6663,
+   "MAE": 0.1998,
+   "median_abs_error": 0.049,
+   "MAE_in_IQR": 1.9918,
+   "sd_imputed_over_sd_true": 0.0,
+   "spearman_with_true": NaN
+  },
+  {
+   "feature": "ncl_change",
+   "imputer": "KNN (k = 10)",
+   "hidden_values": 6663,
+   "MAE": 0.1274,
+   "median_abs_error": 0.0294,
+   "MAE_in_IQR": 1.27,
+   "sd_imputed_over_sd_true": 0.6241,
+   "spearman_with_true": 0.8811
+  },
+  {
+   "feature": "ncl_change",
+   "imputer": "Iterative (Bayesian ridge)",
+   "hidden_values": 6663,
+   "MAE": 0.2237,
+   "median_abs_error": 0.1303,
+   "MAE_in_IQR": 2.2304,
+   "sd_imputed_over_sd_true": 0.3434,
+   "spearman_with_true": 0.5275
+  },
+  {
+   "feature": "ncl_vol4",
+   "imputer": "Median",
+   "hidden_values": 19729,
+   "MAE": 0.1824,
+   "median_abs_error": 0.0749,
+   "MAE_in_IQR": 0.8918,
+   "sd_imputed_over_sd_true": 0.0,
+   "spearman_with_true": NaN
+  },
+  {
+   "feature": "ncl_vol4",
+   "imputer": "KNN (k = 10)",
+   "hidden_values": 19729,
+   "MAE": 0.0859,
+   "median_abs_error": 0.0249,
+   "MAE_in_IQR": 0.4202,
+   "sd_imputed_over_sd_true": 0.8189,
+   "spearman_with_true": 0.7631
+  },
+  {
+   "feature": "ncl_vol4",
+   "imputer": "Iterative (Bayesian ridge)",
+   "hidden_values": 19729,
+   "MAE": 0.155,
+   "median_abs_error": 0.0817,
+   "MAE_in_IQR": 0.7579,
+   "sd_imputed_over_sd_true": 0.6921,
+   "spearman_with_true": 0.6272
+  },
+  {
+   "feature": "asset_growth",
+   "imputer": "Median",
+   "hidden_values": 6637,
+   "MAE": 3.191,
+   "median_abs_error": 2.0839,
+   "MAE_in_IQR": 0.7495,
+   "sd_imputed_over_sd_true": 0.0,
+   "spearman_with_true": NaN
+  },
+  {
+   "feature": "asset_growth",
+   "imputer": "KNN (k = 10)",
+   "hidden_values": 6637,
+   "MAE": 2.2359,
+   "median_abs_error": 0.9124,
+   "MAE_in_IQR": 0.5252,
+   "sd_imputed_over_sd_true": 0.7417,
+   "spearman_with_true": 0.4713
+  },
+  {
+   "feature": "asset_growth",
+   "imputer": "Iterative (Bayesian ridge)",
+   "hidden_values": 6637,
+   "MAE": 3.4404,
+   "median_abs_error": 2.41,
+   "MAE_in_IQR": 0.8081,
+   "sd_imputed_over_sd_true": 0.2404,
+   "spearman_with_true": 0.0399
+  },
+  {
+   "feature": "deposit_growth",
+   "imputer": "Median",
+   "hidden_values": 6649,
+   "MAE": 3.7813,
+   "median_abs_error": 2.5136,
+   "MAE_in_IQR": 0.7492,
+   "sd_imputed_over_sd_true": 0.0,
+   "spearman_with_true": NaN
+  },
+  {
+   "feature": "deposit_growth",
+   "imputer": "KNN (k = 10)",
+   "hidden_values": 6649,
+   "MAE": 2.7135,
+   "median_abs_error": 1.1016,
+   "MAE_in_IQR": 0.5376,
+   "sd_imputed_over_sd_true": 0.9923,
+   "spearman_with_true": 0.457
+  },
+  {
+   "feature": "deposit_growth",
+   "imputer": "Iterative (Bayesian ridge)",
+   "hidden_values": 6649,
+   "MAE": 99.7852,
+   "median_abs_error": 71.9825,
+   "MAE_in_IQR": 19.7711,
+   "sd_imputed_over_sd_true": 23.4408,
+   "spearman_with_true": -0.0377
+  },
+  {
+   "feature": "loan_growth",
+   "imputer": "Median",
+   "hidden_values": 6663,
+   "MAE": 3.5101,
+   "median_abs_error": 2.17,
+   "MAE_in_IQR": 0.7765,
+   "sd_imputed_over_sd_true": 0.0,
+   "spearman_with_true": NaN
+  },
+  {
+   "feature": "loan_growth",
+   "imputer": "KNN (k = 10)",
+   "hidden_values": 6663,
+   "MAE": 12.2636,
+   "median_abs_error": 0.8899,
+   "MAE_in_IQR": 2.7131,
+   "sd_imputed_over_sd_true": 107.2457,
+   "spearman_with_true": 0.5334
+  },
+  {
+   "feature": "loan_growth",
+   "imputer": "Iterative (Bayesian ridge)",
+   "hidden_values": 6663,
+   "MAE": 559.0526,
+   "median_abs_error": 400.9897,
+   "MAE_in_IQR": 123.6778,
+   "sd_imputed_over_sd_true": 118.6251,
+   "spearman_with_true": -0.1068
+  },
+  {
+   "feature": "equity_to_assets",
+   "imputer": "Median",
+   "hidden_values": 345,
+   "MAE": 2.6623,
+   "median_abs_error": 1.7186,
+   "MAE_in_IQR": 0.7401,
+   "sd_imputed_over_sd_true": 0.0,
+   "spearman_with_true": NaN
+  },
+  {
+   "feature": "equity_to_assets",
+   "imputer": "KNN (k = 10)",
+   "hidden_values": 345,
+   "MAE": 1.2997,
+   "median_abs_error": 0.4546,
+   "MAE_in_IQR": 0.3613,
+   "sd_imputed_over_sd_true": 0.8222,
+   "spearman_with_true": 0.7422
+  },
+  {
+   "feature": "equity_to_assets",
+   "imputer": "Iterative (Bayesian ridge)",
+   "hidden_values": 345,
+   "MAE": 2.385,
+   "median_abs_error": 1.6592,
+   "MAE_in_IQR": 0.663,
+   "sd_imputed_over_sd_true": 0.7172,
+   "spearman_with_true": 0.5544
+  },
+  {
+   "feature": "ncl_change",
+   "imputer": "Peer-group median (size x specialization)",
+   "hidden_values": 6663,
+   "MAE": 0.1996,
+   "median_abs_error": 0.0489,
+   "MAE_in_IQR": 1.9904,
+   "sd_imputed_over_sd_true": 0.0094,
+   "spearman_with_true": 0.0098
+  },
+  {
+   "feature": "ncl_vol4",
+   "imputer": "Peer-group median (size x specialization)",
+   "hidden_values": 19729,
+   "MAE": 0.1809,
+   "median_abs_error": 0.0734,
+   "MAE_in_IQR": 0.8844,
+   "sd_imputed_over_sd_true": 0.0669,
+   "spearman_with_true": 0.1004
+  },
+  {
+   "feature": "asset_growth",
+   "imputer": "Peer-group median (size x specialization)",
+   "hidden_values": 6637,
+   "MAE": 3.1692,
+   "median_abs_error": 2.0478,
+   "MAE_in_IQR": 0.7444,
+   "sd_imputed_over_sd_true": 0.0697,
+   "spearman_with_true": 0.1132
+  },
+  {
+   "feature": "deposit_growth",
+   "imputer": "Peer-group median (size x specialization)",
+   "hidden_values": 6649,
+   "MAE": 3.7613,
+   "median_abs_error": 2.478,
+   "MAE_in_IQR": 0.7453,
+   "sd_imputed_over_sd_true": 0.0658,
+   "spearman_with_true": 0.0917
+  },
+  {
+   "feature": "loan_growth",
+   "imputer": "Peer-group median (size x specialization)",
+   "hidden_values": 6663,
+   "MAE": 3.4871,
+   "median_abs_error": 2.117,
+   "MAE_in_IQR": 0.7714,
+   "sd_imputed_over_sd_true": 0.0546,
+   "spearman_with_true": 0.0969
+  },
+  {
+   "feature": "equity_to_assets",
+   "imputer": "Peer-group median (size x specialization)",
+   "hidden_values": 345,
+   "MAE": 2.6672,
+   "median_abs_error": 1.7205,
+   "MAE_in_IQR": 0.7415,
+   "sd_imputed_over_sd_true": 0.1904,
+   "spearman_with_true": 0.1032
+  },
+  {
+   "feature": "ncl_change",
+   "imputer": "K-means cluster median (k = 8)",
+   "hidden_values": 6663,
+   "MAE": 0.2366,
+   "median_abs_error": 0.0518,
+   "MAE_in_IQR": 2.3591,
+   "sd_imputed_over_sd_true": 0.7196,
+   "spearman_with_true": 0.3006
+  },
+  {
+   "feature": "ncl_vol4",
+   "imputer": "K-means cluster median (k = 8)",
+   "hidden_values": 19729,
+   "MAE": 0.1661,
+   "median_abs_error": 0.07,
+   "MAE_in_IQR": 0.812,
+   "sd_imputed_over_sd_true": 0.6858,
+   "spearman_with_true": 0.2195
+  },
+  {
+   "feature": "asset_growth",
+   "imputer": "K-means cluster median (k = 8)",
+   "hidden_values": 6637,
+   "MAE": 46.0684,
+   "median_abs_error": 2.0614,
+   "MAE_in_IQR": 10.8208,
+   "sd_imputed_over_sd_true": 129.3847,
+   "spearman_with_true": 0.1176
+  },
+  {
+   "feature": "deposit_growth",
+   "imputer": "K-means cluster median (k = 8)",
+   "hidden_values": 6649,
+   "MAE": 51.3275,
+   "median_abs_error": 2.4941,
+   "MAE_in_IQR": 10.1699,
+   "sd_imputed_over_sd_true": 122.0323,
+   "spearman_with_true": 0.0731
+  },
+  {
+   "feature": "loan_growth",
+   "imputer": "K-means cluster median (k = 8)",
+   "hidden_values": 6663,
+   "MAE": 62.7923,
+   "median_abs_error": 2.149,
+   "MAE_in_IQR": 13.8914,
+   "sd_imputed_over_sd_true": 137.3065,
+   "spearman_with_true": 0.1191
+  },
+  {
+   "feature": "equity_to_assets",
+   "imputer": "K-means cluster median (k = 8)",
+   "hidden_values": 345,
+   "MAE": 2.712,
+   "median_abs_error": 1.729,
+   "MAE_in_IQR": 0.7539,
+   "sd_imputed_over_sd_true": 0.6124,
+   "spearman_with_true": 0.2207
+  }
+ ],
+ "imputation_forecast": [
+  {
+   "variant": "Median (draft)",
+   "stage": "validation",
+   "MAE": 0.275,
+   "RMSE": 0.6894,
+   "AP_big_worse": 0.0846,
+   "train_rows": 69984
+  },
+  {
+   "variant": "Median (draft)",
+   "stage": "test",
+   "MAE": 0.296,
+   "RMSE": 0.9533,
+   "AP_big_worse": 0.0924,
+   "train_rows": 87498
+  },
+  {
+   "variant": "Median + missing indicators",
+   "stage": "validation",
+   "MAE": 0.2751,
+   "RMSE": 0.6894,
+   "AP_big_worse": 0.0849,
+   "train_rows": 69984
+  },
+  {
+   "variant": "Median + missing indicators",
+   "stage": "test",
+   "MAE": 0.2963,
+   "RMSE": 0.9531,
+   "AP_big_worse": 0.0909,
+   "train_rows": 87498
+  },
+  {
+   "variant": "KNN (k = 10)",
+   "stage": "validation",
+   "MAE": 0.2745,
+   "RMSE": 0.6902,
+   "AP_big_worse": 0.0827,
+   "train_rows": 69984
+  },
+  {
+   "variant": "KNN (k = 10)",
+   "stage": "test",
+   "MAE": 0.2952,
+   "RMSE": 0.9534,
+   "AP_big_worse": 0.0904,
+   "train_rows": 87498
+  },
+  {
+   "variant": "Iterative (Bayesian ridge)",
+   "stage": "validation",
+   "MAE": 0.2746,
+   "RMSE": 0.6901,
+   "AP_big_worse": 0.0838,
+   "train_rows": 69984
+  },
+  {
+   "variant": "Iterative (Bayesian ridge)",
+   "stage": "test",
+   "MAE": 0.2955,
+   "RMSE": 0.9533,
+   "AP_big_worse": 0.0917,
+   "train_rows": 87498
+  },
+  {
+   "variant": "Volatility from 2-4 quarters + history length",
+   "stage": "validation",
+   "MAE": 0.2749,
+   "RMSE": 0.6896,
+   "AP_big_worse": 0.0845,
+   "train_rows": 69984
+  },
+  {
+   "variant": "Volatility from 2-4 quarters + history length",
+   "stage": "test",
+   "MAE": 0.2961,
+   "RMSE": 0.9531,
+   "AP_big_worse": 0.0907,
+   "train_rows": 87498
+  },
+  {
+   "variant": "Train only on banks with 4 quarters of history",
+   "stage": "validation",
+   "MAE": 0.2753,
+   "RMSE": 0.6894,
+   "AP_big_worse": 0.0847,
+   "train_rows": 55265
+  },
+  {
+   "variant": "Train only on banks with 4 quarters of history",
+   "stage": "test",
+   "MAE": 0.2965,
+   "RMSE": 0.9524,
+   "AP_big_worse": 0.0906,
+   "train_rows": 72762
+  },
+  {
+   "variant": "No imputation (boosting splits on missing)",
+   "stage": "validation",
+   "MAE": 0.2731,
+   "RMSE": 0.6834,
+   "AP_big_worse": 0.084,
+   "train_rows": 69984
+  },
+  {
+   "variant": "No imputation (boosting splits on missing)",
+   "stage": "test",
+   "MAE": 0.2955,
+   "RMSE": 0.9543,
+   "AP_big_worse": 0.0916,
+   "train_rows": 87498
+  },
+  {
+   "variant": "Peer-group median (size x specialization)",
+   "stage": "validation",
+   "MAE": 0.2748,
+   "RMSE": 0.6896,
+   "AP_big_worse": 0.0847,
+   "train_rows": 69984
+  },
+  {
+   "variant": "Peer-group median (size x specialization)",
+   "stage": "test",
+   "MAE": 0.2958,
+   "RMSE": 0.9534,
+   "AP_big_worse": 0.0918,
+   "train_rows": 87498
+  },
+  {
+   "variant": "K-means cluster median (k = 8)",
+   "stage": "validation",
+   "MAE": 0.2747,
+   "RMSE": 0.6896,
+   "AP_big_worse": 0.0843,
+   "train_rows": 69984
+  },
+  {
+   "variant": "K-means cluster median (k = 8)",
+   "stage": "test",
+   "MAE": 0.2957,
+   "RMSE": 0.9531,
+   "AP_big_worse": 0.0915,
+   "train_rows": 87498
+  }
+ ],
+ "timeline": {
+  "min_days_minutes_before_point": 61,
+  "all_minutes_released_before_quarter_end": true,
+  "minutes_released_after_qend_but_before_point_not_used": 41
+ }
+}

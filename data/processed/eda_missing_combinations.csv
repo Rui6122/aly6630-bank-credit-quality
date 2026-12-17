@@ -1,0 +1,12 @@
+,pairs,pct
+(complete),85093,84.95537229687906
+ncl_vol4,9743,9.727241868173559
+ncl_change + ncl_vol4 + asset_growth + deposit_growth + loan_growth,4932,4.924023082606178
+equity_to_assets,304,0.30350831652722593
+ncl_vol4 + equity_to_assets,32,0.03194824384497115
+ncl_change + ncl_vol4 + loan_growth,24,0.02396118288372836
+ncl_change + ncl_vol4 + asset_growth + deposit_growth + loan_growth + equity_to_assets,17,0.01697250454264092
+deposit_growth + equity_to_assets,13,0.012978974062019527
+ncl_vol4 + deposit_growth + equity_to_assets,2,0.001996765240310697
+ncl_change + ncl_vol4 + deposit_growth + loan_growth + equity_to_assets,1,0.0009983826201553484
+ncl_change + ncl_vol4 + deposit_growth + loan_growth,1,0.0009983826201553484

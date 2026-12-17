@@ -1,0 +1,34 @@
+{
+ "reproduces_step8_test_AP": {
+  "boosting_here": 0.17157386595874405,
+  "boosting_step8": 0.170399981978617,
+  "logistic_here": 0.16692270204299522,
+  "logistic_step8": 0.1669227020429952
+ },
+ "thresholds": {
+  "f1_best": 0.08219963323878456,
+  "screening_recall50": 0.06833117731126666
+ },
+ "drift_max_psi_test": {
+  "ncl_ratio": 0.052,
+  "ncl_change": 0.052,
+  "ncl_vol4": 0.058,
+  "worse_streak": 0.049,
+  "ROA": 0.064,
+  "asset_growth": 0.013,
+  "deposit_growth": 0.013,
+  "loan_growth": 0.035,
+  "equity_to_assets": 0.134,
+  "loans_to_assets": 0.093,
+  "deposits_to_assets": 0.07,
+  "log_assets": 0.018
+ },
+ "rise_rate_by_year": {
+  "2021": 0.0381,
+  "2022": 0.0369,
+  "2023": 0.0497,
+  "2024": 0.0664,
+  "2025": 0.0766,
+  "2026": 0.0823
+ }
+}

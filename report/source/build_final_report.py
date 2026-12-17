@@ -89,14 +89,16 @@ T["tPrep"] = pipe(["Stage", "Records", "Variable", "Missing (%)", "Mean", "SD", 
                   rows, widths=[20, 8, 13, 7, 6, 6, 6, 7, 7, 6], align=["l", "r", "l"] + ["r"] * 7)
 
 # ---------------------------------------------------------------- Table 3: imputation
-acc = pd.read_csv(os.path.join(pdir, "imputation_accuracy.csv"))
+acc = pd.read_csv(os.path.join(pdir, "imputation_accuracy_with_clustering.csv"))   # step 7 results + step 11 cluster methods
 acc = acc[acc["feature"] == "ncl_vol4"].set_index("imputer")
-ie = pd.read_csv(os.path.join(pdir, "imputation_forecast_effect.csv"))
+ie = pd.read_csv(os.path.join(pdir, "imputation_forecast_effect_with_clustering.csv"))
 ie = ie[ie["stage"] == "test"].set_index("variant")
 IMP = [("Median (draft)", "Median (draft)", "Median"),
        ("Median + missing indicators", "Median + missing-value indicators", None),
        ("KNN (k = 10)", "KNN, 10 neighbors", "KNN (k = 10)"),
        ("Iterative (Bayesian ridge)", "Iterative (Bayesian ridge)", "Iterative (Bayesian ridge)"),
+       ("Peer-group median (size x specialization)", "Peer-group median (size × specialization)", "Peer-group median (size x specialization)"),
+       ("K-means cluster median (k = 8)", "K-means cluster median (8 clusters)", "K-means cluster median (k = 8)"),
        ("Volatility from 2-4 quarters + history length", "Volatility from 2–4 quarters + history length", None),
        ("Train only on banks with 4 quarters of history", "Train only on banks with full history", None),
        ("No imputation (boosting splits on missing)", "No imputation: boosting splits on missing", None)]
@@ -214,30 +216,104 @@ T["tRank"] = pipe(["Ranking score", "Validation AP", "Validation AUC", "Test AP"
 
 # ---------------------------------------------------------------- Appendix B: response to feedback on the draft
 fb = [
-    ["1", "Statistics before and after preparation; try KNN and iterative imputation", "Data Preparation; Table 2; Table 3; Figure 1",
-     "Six-stage statistics; KNN and iterative imputation compared with the median on hidden values and in forecasts."],
+    ["1", "Statistics before and after preparation; try KNN and iterative imputation", "Data Preparation; Tables 2–3; Figure 1",
+     "Six-stage statistics; KNN, iterative, peer-group, and k-means cluster imputation compared with the median on hidden values and in forecasts."],
     ["2", "Missing volatility is not typical volatility", "Missing Volatility and Imputation; Table 3",
      "Traced the cause (start of the data window, new banks); indicators, volatility from 2–4 quarters with history length, complete-history training, boosting's own handling."],
     ["3", "Skewed target with 13.7% zeros: transformations or separate occurrence and size", "Why Persistence Wins; Ranking Banks for Review",
-     "Log target and two-part model tested; a classifier for the occurrence of deterioration used for ranking."],
-    ["4", "Why persistence wins: residuals, error distributions, stable versus deteriorating banks", "Why Persistence Wins; Figure 6",
+     "Log target and two-part model tested; occurrence of deterioration modeled with a classifier and its size with a second model."],
+    ["4", "Why persistence wins: residuals, error distributions, stable versus deteriorating banks; model the change", "Why Persistence Wins; Figure 6",
      "Errors by type of change and by current ratio, error quantiles, size of predicted changes; all models predict the change."],
     ["5", "Regularized linear model, boosting, wider search", "Forecasting and Ranking Banks; Table 8; Figure 5; Table D2",
-     "Ridge, lasso, boosting with two losses, 15 random forest settings; bootstrap intervals for the differences."],
+     "Ridge, lasso, boosting with two losses, 15 random forest settings; bootstrap intervals; rolling backtest over 18 quarters."],
     ["6", "FinBERT checked by at least two team members", "How Far Can the Text Measures Be Trusted?",
-     "Review packets prepared (60 FinBERT sentences, labels hidden); the team review was not completed at the time of writing."],
+     "60 FinBERT sentences labeled with the label hidden and scored: FinBERT matched the labels on 63% of sentences, but on only 40% of its positive labels."],
     ["7", "Wider dictionary validation with reviewer agreement", "How Far Can the Text Measures Be Trusted?; Appendix C",
-     "120 matches and 60 non-matches for false negatives in the same packets; kappa planned; not completed at the time of writing."],
+     "120 matches and 60 non-matches labeled: precision 92% (uncertainty), 97% (credit), 59% (weakening); 8 of 60 non-matches were missed weakening; one labeler, so no kappa."],
     ["8", "Text beyond macroeconomic indicators and sector trends; caution with 22 observations", "Does Text Add Information at the Quarter Level?; Table 7; Text at the Bank Level",
      "FRED indicators added; partial correlations with a rotation test and out-of-sample quarter-level forecasts; bank-level models with sector and macro features."],
-    ["9", "Precision and recall at K or ranking measures", "Ranking Banks for Review; Table 9; Figure 7",
-     "Precision and recall at 50, 100, and 200 banks, average precision, and AUC for a rise of 0.5 pp or more."],
-    ["10", "Outliers in all features with IQR, Isolation Forest, or LOF, and their causes", "Outliers and Their Causes; Tables 4 and 5",
-     "IQR fences for 11 features; Isolation Forest and LOF on 2026 Q2; a reason for every flagged bank."],
+    ["9", "Precision and recall at K or ranking measures", "Ranking Banks for Review; Table 9; Figure 7; Table D3",
+     "Precision and recall at 50, 100, and 200 banks, average precision, AUC, and decision thresholds."],
+    ["10", "Outliers in all features with IQR, Isolation Forest, or LOF, and their causes", "Outliers and Their Causes; Tables 4–5; Appendix E",
+     "IQR fences for 11 features; Isolation Forest, LOF, KNN distance, and DBSCAN on 2026 Q2; a reason for every flagged bank."],
     ["11", "Shorter report with better flow; explain the baseline result", "Whole report; What We Learned From the Baseline",
-     "Methodological detail moved to appendices or removed; sections follow the research questions."],
+     "Methodological detail moved to appendices; sections follow the research questions."],
 ]
 T["tB"] = pipe(["#", "Feedback point", "Where addressed", "What we did"], fb, widths=[3, 24, 22, 40], align=["l", "l", "l", "l"])
+fb2 = [
+    ["1", "Show completed exploratory analysis and results instead of plans", "Data Preparation; Exploratory Findings; Appendix E",
+     "All analyses are completed and reported with their results."],
+    ["2", "Use the full FOMC minutes", "Data",
+     "All 44 minutes from January 2021 to June 2026, outlook section of each."],
+    ["3", "Analyze the target distribution", "The Target Is Skewed and Depends on Bank Size; Figure 2; Table 6",
+     "Zeros, skewness, tails, and quarterly changes, overall and by size."],
+    ["4", "Investigate zero loan denominators, negative equity, and missing profitability", "Cleaning Steps; Appendix D, Table D1",
+     "2,004 zero-loan records set to missing; 211 negative-equity records and missing ROE traced to the institutions behind them."],
+    ["5", "Feature engineering beyond the current ratio", "Cleaning Steps, step 4; Appendix E",
+     "Change, volatility, consecutive increases, growth rates, balance-sheet shares, and size; relevance measured on training data."],
+    ["6", "Temporal availability and prediction point", "Data, Prediction point; Figure E6",
+     "Prediction 60 days after quarter end; timeline of filing and release dates; results limited to retrospective prediction."],
+    ["7", "Only 22 quarterly text observations", "Does Text Add Information at the Quarter Level?",
+     "Text tested at the quarter level with rotation tests and the smallest attainable p value reported."],
+    ["8", "Go beyond dictionaries: TF-IDF, embeddings, or transformers", "FOMC Language Follows the Policy Cycle",
+     "Dictionaries compared with FinBERT (a transformer) and TF-IDF with dimension reduction."],
+    ["9", "Validate the dictionaries with a manual review", "How Far Can the Text Measures Be Trusted?",
+     "First check of 60 sentences and a second check of 240 sentences (dictionary precision, FinBERT accuracy, false negatives)."],
+    ["10", "Lagged text against sector credit quality by bank size", "Does Text Add Information at the Quarter Level?; Appendix E",
+     "Correlations at lags of one to four quarters for all banks and three size groups."],
+    ["11", "Feature relevance using training data only", "Appendix E, Figure E7",
+     "Spearman correlation, correlation beyond the current ratio, and mutual information on training pairs."],
+    ["12", "Extensive foundational EDA: distributions, missing-value patterns, systematic outlier detection", "Appendix E",
+     "Numeric and categorical distributions, correlation and association, missing-value patterns, four outlier methods compared."],
+]
+T["tB2"] = pipe(["#", "Feedback point", "Where addressed", "What we did"], fb2, widths=[3, 24, 22, 40], align=["l", "l", "l", "l"])
+fb3 = [
+    ["1", "State what distinguishes the project from existing research", "Introduction, Contribution",
+     "Three specific contributions: persistence as the benchmark, evaluation for the watchlist decision, text tested where it varies."],
+    ["2", "Statistical power of 22 text observations", "Does Text Add Information at the Quarter Level?",
+     "Text tested on 22 quarters, not 100,000 records; smallest attainable p value reported; bank-level intervals called optimistic."],
+    ["3", "Bank-specific text sources", "Limitations",
+     "Not added; we explain which sources would add bank-level variation and why they were out of scope."],
+    ["4", "Compare dictionaries with a domain-specific NLP method and evaluate passages manually", "FOMC Language Follows the Policy Cycle; How Far Can the Text Measures Be Trusted?",
+     "FinBERT compared with the dictionaries; manual review prepared."],
+    ["5", "Practical prediction date and reporting vintages", "Data, Prediction point",
+     "60-day prediction point; claims limited to retrospective prediction because vintages are not available."],
+    ["6", "Performance in stress periods and for deteriorating banks", "Backtest Across 18 Quarters; Figure 8; Figure 6",
+     "Rolling backtest including the 2023 banking stress; errors for deteriorating banks reported separately."],
+    ["7", "Classification objective with a justified threshold and class imbalance", "Ranking Banks for Review; Table D3",
+     "Classifier for a rise of 0.5 pp; threshold compared with three alternatives; class weighting and decision thresholds tested."],
+    ["8", "Text value by size, loan portfolio, and period", "Text at the Bank Level; Figure 9",
+     "Financial-only against financial + text by size, loan specialization, and period, with intervals."],
+    ["9", "Repeatable refresh pipeline and monitoring dashboard", "Recommendations; dashboard/index.html",
+     "One command reruns the pipeline in dependency order; interactive dashboard with watchlist, indicators, and sentences from the minutes."],
+]
+T["tB3"] = pipe(["#", "Feedback point", "Where addressed", "What we did"], fb3, widths=[3, 24, 22, 40], align=["l", "l", "l", "l"])
+
+# ---------------------------------------------------------------- Table D3: threshold definitions (step 14)
+th = pd.read_csv(os.path.join(pdir, "threshold_definitions.csv"))
+rows = [[r["definition"].replace(">=", "≥"), f"{r['test_rate'] * 100:.1f}", f"{r['banks_per_quarter']:,.0f}",
+         f"{r['AP classifier']:.3f}", f"{r['AP current ratio']:.3f}", f"{r['P@100 classifier'] * 100:.1f}",
+         f"{r['P@100 current ratio'] * 100:.1f}"] for _, r in th.iterrows()]
+T["tThr"] = pipe(["Definition", "Test rate (%)", "Banks per quarter", "AP, classifier", "AP, current ratio",
+                  "Precision at 100, classifier (%)", "Precision at 100, current ratio (%)"], rows,
+                 widths=[26, 8, 9, 9, 9, 11, 11])
+
+# ---------------------------------------------------------------- Table D4: backtest by period (step 14)
+bq = pd.read_csv(os.path.join(pdir, "backtest_by_quarter.csv"))
+per = bq.groupby("period").agg(q=("outcome_q", "size"), rise=("rise_rate", "mean"),
+                                gain=("MAE gain vs persistence (%) Financial", "mean"),
+                                wins=("MAE gain vs persistence (%) Financial", lambda x: int((x > 0).sum())),
+                                pc=("P@100 Financial", "mean"), pr=("P@100 current ratio", "mean"))
+per = per.reindex(["Banking stress (2023 Q1-Q2)", "Tariff uncertainty (2025 Q2-Q3)", "Other quarters"])
+rows = [[k.replace("-", "–"), str(v.q), f"{v.rise * 100:.1f}", f"{v.gain:+.1f}", f"{v.wins} of {v.q}",
+         f"{v.pc * 100:.0f}", f"{v.pr * 100:.0f}"] for k, v in per.iterrows()]
+rows.append(["All 18 quarters", str(len(bq)), f"{bq['rise_rate'].mean() * 100:.1f}",
+             f"{bq['MAE gain vs persistence (%) Financial'].mean():+.1f}",
+             f"{int((bq['MAE gain vs persistence (%) Financial'] > 0).sum())} of {len(bq)}",
+             f"{bq['P@100 Financial'].mean() * 100:.0f}", f"{bq['P@100 current ratio'].mean() * 100:.0f}"])
+T["tBack"] = pipe(["Period (outcome quarters)", "Quarters", "Rise ≥ 0.5 pp (%)", "MAE gain over persistence (%)",
+                   "Quarters with a gain", "Precision at 100, classifier (%)", "Precision at 100, current ratio (%)"], rows,
+                  widths=[26, 8, 9, 11, 9, 11, 11])
 
 # ---------------------------------------------------------------- Appendix C table (labels of the first check)
 pr = pd.read_csv(os.path.join(pdir, "dictionary_precision.csv")).set_index("list")
@@ -350,7 +426,7 @@ open(os.path.join(build, "report_docx.md"), "w", encoding="utf-8").write(docx_md
 shutil.copy(os.path.join(src, "apa.css"), build)
 shutil.copy(os.path.join(src, "template.html"), build)
 
-PANDOC = "/opt/homebrew/bin/pandoc"
+PANDOC = shutil.which("pandoc") or "/opt/homebrew/bin/pandoc"
 FROM = "markdown-tex_math_dollars+smart"
 subprocess.run([PANDOC, "report_html.md", "-f", FROM, "-t", "html5", "-s", "--template", "template.html",
                 "--css", "apa.css", "--metadata", "pagetitle=ALY 6630 Final Project Report", "-o", "report.html"],
@@ -420,9 +496,13 @@ main_tex = (preamble.replace("%%ABSTRACT%%", abstract_tex).replace("%%KEYWORDS%%
 open(os.path.join(tex_dir, "main.tex"), "w", encoding="utf-8").write(main_tex)
 for f in ("body.md", "abstract.md", "body.tex"):
     os.remove(os.path.join(tex_dir, f))
-latexmk = subprocess.run(["/Library/TeX/texbin/latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
-                          "main.tex"], cwd=tex_dir, capture_output=True, text=True)
-print("latexmk exit code:", latexmk.returncode, "->", os.path.join(tex_dir, "main.pdf"))
+LATEXMK = shutil.which("latexmk") or "/Library/TeX/texbin/latexmk"
+if os.path.exists(LATEXMK):
+    latexmk = subprocess.run([LATEXMK, "-pdf", "-interaction=nonstopmode", "-halt-on-error",
+                              "main.tex"], cwd=tex_dir, capture_output=True, text=True)
+    print("latexmk exit code:", latexmk.returncode, "->", os.path.join(tex_dir, "main.pdf"))
+else:
+    print("latexmk not found: main.tex written but not compiled ->", os.path.join(tex_dir, "main.tex"))
 
 # ---------------------------------------------------------------- word count (main text)
 main = body[body.index("# Introduction"):body.index("# References")]
