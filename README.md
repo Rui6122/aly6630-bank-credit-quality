@@ -66,6 +66,5 @@ python presentation/source/build_deck.py . presentation/ALY6630_Group4_Final_Pre
 `step3_finbert_tfidf.py` uses the `ProsusAI/finbert` model from Hugging Face.
 
 ## Use of AI tools
-
-W We used Claude (Opus 5.5 version; Anthropic, 2026) to help analyze
+We used Claude (Opus 5.5 version; Anthropic, 2026) to help analyze
 the data, and to edit its grammar and wording.
