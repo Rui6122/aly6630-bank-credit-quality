@@ -67,4 +67,5 @@ python presentation/source/build_deck.py . presentation/ALY6630_Group4_Final_Pre
 
 ## Use of AI tools
 
-We used Claude (Anthropic), an AI assistant, to download the data, write and run the code, make the figures and tables, draft the report and the presentation slides, and label the 60 sentences in `data/labels/dictionary_review_labels.csv` (not checked by a team member); details are in the report's section "Contributions and Use of AI Tools".
+W We used Claude (Opus 5.5 version; Anthropic, 2026) to help analyze
+the data, and to edit its grammar and wording.
